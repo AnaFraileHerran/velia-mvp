@@ -5,164 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velia · Prototipo Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap">
 <style>
 /*
-  VOICE: herramienta de gestión serena para una directora que entra dos minutos entre otras tareas.
-  IDEA: el Inicio de Velia (Figma «Residencias · Cambio flujos», 30/11) con los comentarios de Pablo, Antonio y Ana aplicados.
-  PICTURE: la propia pantalla; la IA aparece donde está la tarea, en una línea y a petición.
-  COLOUR and TYPE: acción #0F3D95, IA violeta #6D28D9, fondo #F4F5F9; Albert Sans.
-  LAYOUT: menú lateral, barra con buscador y «Crear», resumen de Velia, Hoy + Próximamente, Turno, Cómo va tu residencia.
+  VOICE: el diseño de Ana en Figma («Residencias · Cambio flujos», Dirección · Inicio, cta buscador Velia integrada), sin reinterpretar.
+  IDEA: prototipo navegable fiel a Figma; solo cambia lo acordado en los hilos de comentarios del 30/11.
+  PICTURE: la propia pantalla de 1280 × 1060.
+  COLOUR and TYPE: Albert Sans 500; tinta #1A1B21, gris #4B4E59, acción #0F3D95, IA #6D28D9, fondo #F4F5F9.
+  LAYOUT: menú 224 px · barra 64 px · tarjetas de radio 20: cabecera, Hoy + Próximamente, Turno, Cómo va tu residencia.
 */
-:root{--bg:#F4F5F9;--card:#fff;--tinta:#1A1B21;--gris:#4B4E59;--suave:#747683;--borde:#E5E7EE;--azul:#0F3D95;--azul-h:#0B2F75;--azul-s:#F4F6FF;--azul-l:#CCD8FA;
---ia:#6D28D9;--ia-s:#F5F3FF;--ia-l:#DDD6FE;--verde:#15803D;--verde-s:#F0FDF4;--verde-t:#14532D;--rojo:#BA1A1A;--rojo-s:#FFF2F1;--rojo-t:#93000A;--ambar-s:#FEF9EC;--ambar-t:#78350F;--sombra:0 1px 2px rgba(16,24,40,.04),0 6px 20px -10px rgba(16,24,40,.12)}
+:root{--fondo:#F4F5F9;--tinta:#1A1B21;--gris:#4B4E59;--gris2:#747683;--linea:#F0F0F2;--borde:#E5E7EE;--azul:#0F3D95;--azul-h:#0B2F75;--azul-s:#F4F6FF;--azul-l:#CCD8FA;
+--ia:#6D28D9;--ia-s:#F5F3FF;--ia-l:#DDD6FE;--verde:#15803D;--verde-s:#F0FDF4;--verde-t:#14532D;--rojo:#BA1A1A;--rojo-s:#FFF2F1;--rojo-t:#93000A;--ambar-s:#FEF9EC;--ambar-t:#78350F;
+--sombra:0 1px 2px rgba(16,24,40,.04),0 4px 16px -8px rgba(16,24,40,.10)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{font:14px/1.5 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:var(--bg);overflow-x:clip}
+body{font:500 14px/1.45 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo);overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:8px}
-svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
-/* Menú lateral */
-.lateral{background:#fff;border-right:1px solid var(--borde);display:flex;flex-direction:column;padding:24px 12px 16px;position:sticky;top:0;height:100vh}
-.logo{font-weight:700;font-size:28px;letter-spacing:-.02em;padding:0 10px 32px;color:#141413}
+.lateral{background:#fff;border-right:1px solid var(--borde);display:flex;flex-direction:column;padding:20px 12px 16px;position:sticky;top:0;height:100vh}
+.logo{font-weight:600;font-size:30px;letter-spacing:-.02em;padding:0 10px 46px;color:#141413}
 .nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px;color:#373C46}
-.nav a[aria-current=page]{background:var(--azul-s);color:var(--azul)}
-.nav a:hover{background:#F4F5F9}
-.lateral-pie{margin-top:auto;display:flex;flex-direction:column;gap:12px}
-.cambio-res{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:500}
-.usuaria{display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--borde)}
-.avatar{width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex:none}
-/* Barra superior */
+.nav a{display:flex;align-items:center;gap:14px;height:40px;padding:0 12px;border-radius:999px;font-size:15px;color:#373C46}
+.nav a svg.i{width:22px;height:22px;color:#4B4E59}
+.nav a[aria-current=page]{background:#EEF1FB;color:var(--azul);width:176px}
+.nav a[aria-current=page] svg.i{color:var(--azul)}
+.nav a:hover:not([aria-current]){background:#F7F8FB}
+.lateral-pie{margin-top:auto;display:flex;flex-direction:column;gap:16px}
+.cambio-res{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;border-radius:999px;background:#F4F5F9;font-size:13px}
+.cambio-res svg.i{color:var(--azul);width:16px;height:16px}
+.usuaria{display:flex;align-items:center;gap:10px;padding:16px 8px 0;border-top:1px solid var(--borde)}
+.avatar{width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex:none}
 .principal{display:flex;flex-direction:column}
-.barra{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:20}
-.buscador{display:flex;align-items:center;gap:10px;width:min(340px,100%);height:40px;padding:0 8px 0 6px;border:1px solid var(--ia-l);border-radius:999px;background:#fff;color:var(--suave);text-align:left}
+.barra{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:64px;padding:0 24px;background:#fff;position:sticky;top:0;z-index:20}
+.buscador{display:flex;align-items:center;gap:10px;width:316px;height:40px;padding:0 10px 0 6px;border:1px solid var(--ia-l);border-radius:999px;background:#fff;color:var(--gris);text-align:left;font-size:14px}
 .buscador:hover{border-color:var(--ia)}
-.ia-punto{width:28px;height:28px;border-radius:999px;background:var(--ia);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ia-punto{width:26px;height:26px;border-radius:999px;background:var(--ia);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ia-punto svg.i{width:15px;height:15px}
-.kbd{font:500 11px "Source Code Pro",ui-monospace,monospace;color:var(--suave);border:1px solid var(--borde);border-radius:6px;padding:1px 5px}
-.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.kbd{font:500 11px "Source Code Pro",ui-monospace,monospace;color:var(--gris2)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap}
 .boton-primario{background:var(--azul);color:#fff}.boton-primario:hover{background:var(--azul-h)}
-.boton-secundario{border:1px solid var(--azul);color:var(--azul);background:#fff}.boton-secundario:hover{background:var(--azul-s)}
-.boton-texto{color:var(--azul);font-weight:600;min-height:32px;padding:0 6px}
+.boton-borde{border:1px solid var(--azul);color:var(--azul);background:#fff;min-height:38px;padding:0 14px;font-size:13px}.boton-borde:hover{background:var(--azul-s)}
+.boton-crear{min-height:40px;padding:0 18px;font-size:16px}
 .crear-envoltura{position:relative}
-.menu{position:absolute;right:0;top:48px;width:300px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 16px 40px -12px rgba(16,24,40,.25);padding:8px;display:none;z-index:30}
+.menu{position:absolute;right:0;top:48px;width:320px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 16px 40px -12px rgba(16,24,40,.25);padding:8px;display:none;z-index:30}
 .menu[data-abierto=true]{display:block}
-.menu p{margin:6px 10px 4px;font-size:12px;color:var(--suave)}
-.menu button{display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px;border-radius:10px;text-align:left}
-.menu button:hover{background:var(--bg)}
-.menu b{display:block;font-weight:600;font-size:14px}.menu small{color:var(--suave);font-size:12px}
-/* Lienzo */
-.lienzo{padding:24px;display:flex;flex-direction:column;gap:16px;max-width:1240px;width:100%;margin:0 auto}
-.tarjeta{background:var(--card);border-radius:20px;box-shadow:var(--sombra);border:1px solid #EEF0F4}
-.tarjeta-cab{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #F0F0F2}
+.menu-titulo{margin:8px 10px 4px;font-size:12px;color:var(--gris2)}
+.menu button{display:flex;gap:10px;align-items:flex-start;width:100%;padding:9px 10px;border-radius:10px;text-align:left}
+.menu button:hover{background:#F7F8FB}
+.menu b{display:block;font-weight:500;font-size:14px}.menu small{color:var(--gris2);font-size:12px;font-weight:400}
+.menu hr{border:0;border-top:1px solid var(--linea);margin:6px 4px}
+.lienzo{padding:24px;display:flex;flex-direction:column;gap:16px}
+.tarjeta{background:#fff;border-radius:20px;box-shadow:var(--sombra)}
+.cab{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid var(--linea)}
 .icono-c{width:32px;height:32px;border-radius:999px;background:var(--azul-s);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.tarjeta-cab h2{margin:0;font-size:18px;font-weight:500}
-.ver{margin-left:auto;color:var(--azul);font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cab h2{margin:0;font-size:18px;font-weight:500;color:var(--tinta)}
+.ver{margin-left:auto;color:var(--azul);font-size:12px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .ver:hover{text-decoration:underline}
-/* Etiquetas: sin borde ni sombra, para no confundirse con botones (comentario de Pablo) */
-.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
-.tag-rojo{background:var(--rojo-s);color:var(--rojo-t)}.tag-ambar{background:var(--ambar-s);color:var(--ambar-t)}.tag-azul{background:var(--azul-s);color:#00286D}
-.tag-verde{background:var(--verde-s);color:var(--verde-t)}.tag-gris{background:#F0F0F2;color:var(--gris)}.tag-ia{background:var(--ia-s);color:var(--ia)}
-.contador{font-size:12px;font-weight:500;color:var(--rojo-t);background:var(--rojo-s);padding:2px 8px;border-radius:999px}
-/* Resumen de Velia (hero) */
-.hero{padding:20px 24px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#FBFAFF 0%,#fff 100%)}
-.hero-saludo{display:flex;gap:14px;align-items:flex-start}
-.hero h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em}
-.hero-texto{margin:4px 0 0;font-size:15px;color:#373C46;max-width:70ch}
-.hero-texto strong{font-weight:600;color:var(--tinta)}
-.hero-pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.lista-ia{display:none;flex-direction:column;gap:6px;padding:4px 0 0}
+.pild{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.pild-rojo{background:var(--rojo-s);color:var(--rojo-t)}.pild-ambar{background:var(--ambar-s);color:var(--ambar-t)}.pild-azul{background:var(--azul-s);color:#00286D}
+.pild-verde{background:var(--verde-s);color:var(--verde-t)}.pild-gris{background:#F0F0F2;color:var(--gris)}.pild-ia{background:var(--ia-s);color:var(--ia)}
+.nota{font-size:12px;color:var(--gris);font-weight:400}
+.hero-arriba{padding:16px 16px 14px}
+.hero h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.hero h1 .ayuda{width:20px;height:20px;border:1.5px solid var(--gris);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris)}
+.hero-sub{margin:6px 0 0;font-size:14px;color:var(--gris);font-weight:400}
+.priorizado{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;background:#F8F7FF;border-radius:0 0 20px 20px;font-size:12px;color:var(--gris);width:100%;text-align:left}
+.priorizado b{font-weight:500;font-size:14px;color:var(--tinta)}
+.priorizado .desplegar{margin-left:auto;color:var(--ia);display:inline-flex;align-items:center;gap:6px}
+.priorizado[aria-expanded=true]{border-radius:0}
+.priorizado[aria-expanded=true] .desplegar svg{transform:rotate(180deg)}
+.lista-ia{display:none;flex-direction:column;gap:8px;padding:8px 16px 16px;background:#F8F7FF;border-radius:0 0 20px 20px}
 .lista-ia[data-abierto=true]{display:flex}
-.fila-ia{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--ia-l)}
-.fila-ia span.texto{flex:1}
-/* Hoy + Próximamente */
-.fila-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
-.avisos{list-style:none;margin:0;padding:8px 12px 12px}
-.aviso{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.aviso:hover{background:#FAFAFC}
-.aviso-linea{display:flex;align-items:center;gap:12px}
-.aviso-tipo{width:76px;flex:none}
+.fila-ia{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--ia-l);font-size:14px}
+.fila-ia .texto{flex:1}
+.fila-2{display:grid;grid-template-columns:minmax(0,668fr) minmax(0,324fr);gap:16px}
+.avisos{list-style:none;margin:0;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.aviso{border-radius:16px;transition:box-shadow .15s,background .15s}
+.aviso:hover,.aviso[data-activo=true]{background:#fff;box-shadow:0 0 0 1px #EEF0F4,0 6px 18px -8px rgba(16,24,40,.18)}
+.aviso-linea{display:flex;align-items:center;gap:16px;padding:12px;min-height:62px}
+.aviso-tipo{width:72px;flex:none}
 .aviso-cuerpo{flex:1;min-width:0}
-.aviso-titulo{font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.aviso-sub{font-size:12px;color:var(--gris)}
-.sugiere{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;color:var(--ia);font-size:12px;font-weight:600;border:1px solid var(--ia-l);background:#fff;white-space:nowrap}
-.sugiere:hover,.sugiere[aria-expanded=true]{background:var(--ia-s)}
-.sugiere svg.i{width:15px;height:15px}
-.sugerencia{display:none;margin-left:88px;padding:10px 12px;border-radius:12px;background:var(--ia-s);font-size:13px;color:#373C46}
+.aviso-titulo{font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aviso-sub{font-size:12px;color:var(--gris);font-weight:400;margin-top:2px}
+.bombilla{width:24px;height:24px;border-radius:999px;background:var(--ia-s);color:var(--ia);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.bombilla svg.i{width:14px;height:14px}
+.bombilla[aria-expanded=true]{background:var(--ia);color:#fff}
+.sugerencia{display:none;margin:0 12px 12px 100px;padding:10px 12px;border-radius:12px;background:var(--ia-s);font-size:13px;font-weight:400;color:#373C46}
 .sugerencia[data-abierto=true]{display:block}
+.sugerencia b{color:var(--ia);font-weight:600}
 .sugerencia .acciones{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.chip-accion{min-height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--ia-l);color:var(--ia)}
+.chip-accion{height:30px;padding:0 12px;border-radius:999px;font-size:12px;background:#fff;border:1px solid var(--ia-l);color:var(--ia)}
 .chip-accion.primario{background:var(--ia);color:#fff;border-color:var(--ia)}
-.prox{list-style:none;margin:0;padding:6px 20px}
-.prox li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F0F0F2;font-size:14px}
-.prox li:last-child{border-bottom:0}
-.prox .fecha{margin-left:auto;font-size:13px;color:var(--gris);white-space:nowrap}
+.prox{list-style:none;margin:0;padding:6px 16px 0}
+.prox li a{display:flex;align-items:center;gap:8px;height:44px;border-bottom:1px solid var(--linea);font-size:14px}
+.prox li:last-child a{border-bottom:0}
+.prox .fecha{margin-left:auto;font-size:13px;color:var(--gris);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .prox .fecha.vencida{color:var(--rojo)}
-.prox-pie{display:flex;justify-content:space-between;gap:8px;padding:10px 20px 14px;font-size:12px;color:var(--suave);border-top:1px solid #F0F0F2}
-/* Turno */
-.turno-rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 20px 20px}
-.area{border:1px solid #EEF0F4;border-radius:14px;background:#FAFAFC;padding:12px 14px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.prox .fecha svg.i{width:14px;height:14px}
+.prox-pie{margin:0;padding:8px 16px 14px;font-size:12px;color:var(--gris);font-weight:400}
+.turno-rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+.area{border-radius:14px;background:#F7F8FB;padding:12px 14px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;border:1px solid transparent}
 .area:hover{border-color:var(--azul-l);background:var(--azul-s)}
-.area-cab{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
-.area-cab .tag{margin-left:auto}
-.progreso{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gris)}
-.barrita{flex:1;height:6px;border-radius:999px;background:#E5E7EE;overflow:hidden}.barrita span{display:block;height:100%;background:var(--azul);border-radius:999px}
-.personas{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
-.pila{display:flex}.pila .avatar{width:24px;height:24px;font-size:10px;border:2px solid #fff;margin-left:-6px}.pila .avatar:first-child{margin-left:0}
-/* Cómo va */
-.segmentado{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg)}
-.segmentado button{min-height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--gris)}
+.area-cab{display:flex;align-items:center;gap:8px;font-size:15px;padding-bottom:10px;border-bottom:1px solid #E5E7EE}
+.area-cab svg.i{width:15px;height:15px;color:#3F81EA}
+.area-dato{margin-left:auto;font-size:12px;color:var(--gris);font-weight:400;display:inline-flex;align-items:center;gap:4px}
+.area-dato.listo{color:var(--verde)}
+.area-dato svg.i{color:var(--verde)}
+.personas{display:flex;align-items:center;gap:8px;font-size:13px}
+.pila{display:flex}.pila .avatar{width:24px;height:24px;font-size:9px;border:2px solid #fff;margin-left:-8px}.pila .avatar:first-child{margin-left:0}
+.segmentado{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#F4F5F9;margin-left:auto}
+.segmentado button{height:30px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--gris)}
 .segmentado button[aria-pressed=true]{background:#fff;color:var(--azul);box-shadow:0 0 0 1px var(--azul-l)}
-.metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 20px}
-.metrica{border:1px solid #EEF0F4;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.metrica-arriba{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
+.metrica{background:#F7F8FB;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
 .metrica-nombre{font-size:13px;color:var(--gris)}
-.metrica-cifra{font-size:26px;font-weight:600;line-height:1.1}
-.var{font-size:12px;font-weight:600;margin-left:6px}.var.bien{color:var(--verde)}.var.mal{color:var(--rojo)}
-.spark{position:relative;width:96px;height:36px;flex:none}
-.spark svg{width:100%;height:100%;overflow:visible}
-.spark polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.spark circle{opacity:0}
-.spark:hover circle,.spark circle.activo{opacity:1}
-.tip{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#141413;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none}
-.metrica-velia{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#373C46;padding-top:8px;border-top:1px dashed #E5E7EE}
-.metrica-velia svg.i{color:var(--ia);width:16px;height:16px;margin-top:2px}
-.nota{font-size:12px;color:var(--suave)}
-/* Tooltip para la primera vez (sin texto a primer nivel: comentario de Pablo) */
+.metrica-fila{display:flex;align-items:baseline;gap:12px}
+.metrica-cifra{font-size:22px;font-weight:500}
+.delta{font-size:12px;display:inline-flex;align-items:center;gap:3px}.delta.bien{color:var(--verde)}.delta.mal{color:var(--rojo)}.delta.azul{color:var(--azul)}
+.grafica{position:relative;height:72px;margin-top:4px}
+.grafica svg{width:100%;height:100%;overflow:visible;display:block}
+.grafica polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.grafica .area-g{stroke:none;opacity:.08}
+.grafica circle{opacity:0}.grafica circle.activo{opacity:1}
+.grafica .base{stroke:#E5E7EE;stroke-width:1;vector-effect:non-scaling-stroke}
+.tip{position:absolute;top:-30px;transform:translateX(-50%);background:#1A1B21;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none}
+.velia-linea{display:flex;align-items:center;gap:10px;margin-top:4px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #EDE9FE;font-size:12px;color:var(--gris);font-weight:400}
+.velia-linea b{font-size:14px;color:var(--tinta);font-weight:500}
+.velia-linea .icono-ia{width:24px;height:24px;border-radius:999px;background:var(--ia-s);color:var(--ia);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.velia-linea .icono-ia svg.i{width:14px;height:14px}
+.pie-velia{display:flex;align-items:center;gap:8px;margin:0;padding:0 16px 16px;font-size:12px;color:var(--gris);font-weight:400}
 [data-tip]{position:relative}
-[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:40;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:260px;background:#141413;color:#fff;font-size:12px;font-weight:400;line-height:1.4;padding:6px 10px;border-radius:8px;text-align:left;white-space:normal}
-/* Panel lateral y buscador */
-.velo{position:fixed;inset:0;background:rgba(20,20,30,.35);display:none;z-index:50}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;z-index:40;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:240px;background:#1A1B21;color:#fff;font-size:12px;font-weight:400;line-height:1.4;padding:6px 10px;border-radius:8px;text-align:left;white-space:normal}
+.velo{position:fixed;inset:0;background:rgba(26,27,33,.35);display:none;z-index:50}
 .velo[data-abierto=true]{display:block}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:-12px 0 40px -12px rgba(16,24,40,.3);transform:translateX(100%);transition:transform .2s ease;z-index:60;display:flex;flex-direction:column}
 .panel[data-abierto=true]{transform:none}
-.panel-cab{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--borde)}
-.panel-cab h3{margin:0;font-size:18px;font-weight:600;flex:1}
-.panel-cuerpo{padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:16px}
-.cerrar{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}.cerrar:hover{background:var(--bg)}
+.panel-cab{display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;border-bottom:1px solid var(--borde)}
+.panel-cab h3{margin:0;font-size:18px;font-weight:500;flex:1}
+.panel-cuerpo{padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.cerrar{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}.cerrar:hover{background:var(--fondo)}
 .lista-res{list-style:none;margin:0;padding:0}
-.lista-res li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F0F0F2;font-size:14px}
-.lista-res li .tag{margin-left:auto}
-.modal{position:fixed;top:56px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px -16px rgba(16,24,40,.35);z-index:60;display:none;overflow:hidden}
+.lista-res li{display:flex;align-items:center;gap:10px;height:44px;border-bottom:1px solid var(--linea);font-size:14px}
+.lista-res li .pild{margin-left:auto}
+.modal{position:fixed;top:60px;left:50%;transform:translateX(-50%);width:min(638px,calc(100% - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px -16px rgba(16,24,40,.35);z-index:60;display:none;overflow:hidden}
 .modal[data-abierto=true]{display:block}
-.modal-busca{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--borde)}
-.modal-busca input{flex:1;border:0;font-size:16px;outline:none;min-height:36px}
-.respuesta{margin:16px;padding:14px 16px;border-radius:14px;background:var(--ia-s);border:1px solid var(--ia-l)}
-.respuesta-cab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ia);font-weight:600}
-.respuesta-cab .nota{margin-left:auto;color:var(--gris);font-weight:400}
-.accesos{list-style:none;margin:0;padding:0 16px 8px}
-.accesos li a{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px}
-.accesos li a:hover{background:var(--bg)}
-.prueba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;background:#FAFAFC;border-top:1px solid var(--borde);font-size:12px;color:var(--gris)}
+.modal-busca{display:flex;align-items:center;gap:12px;height:60px;padding:0 16px;border-bottom:1px solid var(--borde)}
+.modal-busca input{flex:1;border:0;font-size:16px;outline:none}
+.mic{width:34px;height:34px;border-radius:999px;background:#F4F5F9;color:var(--azul);display:inline-flex;align-items:center;justify-content:center}
+.esc{font:500 11px "Source Code Pro",monospace;background:#F4F5F9;border-radius:8px;padding:6px 8px;color:var(--gris)}
+.respuesta{margin:16px;padding:14px 16px;border-radius:16px;background:#F8F7FF;border:1px solid var(--ia-l)}
+.respuesta-cab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ia)}
+.respuesta-cab .ia-punto{width:22px;height:22px}
+.respuesta-cab .nota{margin-left:auto}
+.respuesta p{margin:10px 0 12px;font-size:14px;font-weight:400;color:#373C46;line-height:1.6}
+.respuesta p strong{font-weight:600;color:var(--tinta)}
+.boton-blanco{background:#fff;border:1px solid var(--borde);color:var(--tinta);font-size:13px;min-height:34px}
+.accesos{list-style:none;margin:0;padding:0 8px 8px}
+.accesos li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px}
+.accesos li a:hover{background:#F7F8FB}
+.prueba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;background:#FAFAFC;border-top:1px solid var(--borde);font-size:12px;color:var(--gris);font-weight:400}
 .prueba button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
-.aviso-proto{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141413;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:calc(100% - 32px)}
+.aviso-proto{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1A1B21;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:calc(100% - 32px)}
 @media(max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}.turno-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}.metricas{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.lateral{display:none}.barra{padding:10px 12px}.lienzo{padding:12px}.aviso-linea{flex-wrap:wrap}.aviso-tipo{width:auto}.sugerencia{margin-left:0}.turno-rejilla{grid-template-columns:minmax(0,1fr)}.buscador .kbd{display:none}}
-@media (prefers-reduced-motion:reduce){.panel{transition:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.lateral{display:none}.barra{padding:0 12px}.buscador{width:auto;flex:1}.buscador .kbd{display:none}.lienzo{padding:12px}.aviso-linea{flex-wrap:wrap}.sugerencia{margin-left:12px}.turno-rejilla{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.panel,.aviso{transition:none}}
 </style>
 </head>
 <body>
@@ -174,13 +184,13 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
   <symbol id="i-edificio" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M9 8h2M9 12h2M9 16h2"/></symbol>
   <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
-  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
-  <symbol id="i-lupa-ia" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/><path d="M18 3v3M16.5 4.5h3"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3c.5 3.5 2.5 5.5 6 6-3.5.5-5.5 2.5-6 6-.5-3.5-2.5-5.5-6-6 3.5-.5 5.5-2.5 6-6zM19 15c.2 1.3 1 2 2 2.2-1 .2-1.8 1-2 2.3-.2-1.3-1-2.1-2-2.3 1-.2 1.8-.9 2-2.2z"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
   <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -189,12 +199,16 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <symbol id="i-cambiar" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
   <symbol id="i-salir" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-  <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></symbol>
-  <symbol id="i-cruz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
-  <symbol id="i-tendencia" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 21V10l4-3 4 3 4-3 4 3v11"/></symbol>
+  <symbol id="i-cruz" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M12 9v6M9 12h6"/></symbol>
+  <symbol id="i-esteto" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></symbol>
+  <symbol id="i-res-casa" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 20v-5h8v5M9 9h2M13 9h2"/></symbol>
   <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-pregunta" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol>
-  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-avion" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-cuadro" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4"/></symbol>
+  <symbol id="i-tend" viewBox="0 0 24 24"><path d="m3 17 5-5 4 4 8-8"/><path d="M15 8h5v5"/></symbol>
 </svg>
 
 <div class="app">
@@ -210,267 +224,267 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
       <a href="#" data-proto><svg class="i"><use href="#i-ayuda"/></svg>Ayuda</a>
     </nav>
     <div class="lateral-pie">
-      <button class="cambio-res" data-proto data-tip="Si gestionas varias residencias, cambia aquí. Afecta a toda la app.">Residencia Los Almendros <svg class="i"><use href="#i-cambiar"/></svg></button>
-      <div class="usuaria"><span class="avatar" style="background:#8B5E3C">MG</span><span style="flex:1"><b style="font-weight:500">Marta Gómez</b><br><span class="nota">Dirección</span></span><button class="cerrar" aria-label="Salir" data-proto><svg class="i"><use href="#i-salir"/></svg></button></div>
+      <button class="cambio-res" data-proto data-tip="Cambia de residencia si gestionas más de una">Residencia Los Almendros <svg class="i"><use href="#i-cambiar"/></svg></button>
+      <div class="usuaria"><span class="avatar" style="background:#8B5E3C">MG</span><span style="flex:1;font-size:14px">Marta Gómez<br><span class="nota">Dirección</span></span><button class="cerrar" aria-label="Salir" data-proto><svg class="i"><use href="#i-salir"/></svg></button></div>
     </div>
   </aside>
 
   <div class="principal">
     <header class="barra">
-      <!-- Buscador visible con el icono de lupa con chispa (comentario de Pablo, 30/11) -->
       <button class="buscador" id="abrirBuscador" aria-label="Busca o pregunta a Velia (⌘K)">
-        <span class="ia-punto"><svg class="i"><use href="#i-lupa-ia"/></svg></span>
+        <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
         <span style="flex:1">Busca o pregunta a Velia…</span>
-        <svg class="i" style="color:var(--ia)"><use href="#i-mic"/></svg>
+        <svg class="i" style="color:var(--ia);width:16px;height:16px"><use href="#i-mic"/></svg>
         <span class="kbd">⌘K</span>
       </button>
-      <!-- «Crear»: un solo botón global; el menú dice qué se puede crear (comentario de Pablo) -->
+      <!-- «Crear»: lo que se puede crear, con lo que sugiere Velia arriba (Ana: «aparecen sugerencias y diferentes acciones») -->
       <div class="crear-envoltura">
-        <button class="boton boton-primario" id="botonCrear" aria-haspopup="menu" aria-expanded="false" aria-controls="menuCrear"><svg class="i"><use href="#i-mas"/></svg>Crear</button>
-        <div class="menu" id="menuCrear" role="menu" aria-label="Qué quieres crear">
-          <p>Desde cualquier pantalla</p>
-          <button role="menuitem" data-proto><svg class="i"><use href="#i-res"/></svg><span><b>Residente</b><small>Dicta o sube sus documentos y Velia rellena la ficha</small></span></button>
-          <button role="menuitem" data-proto><svg class="i"><use href="#i-equipo"/></svg><span><b>Persona del equipo</b><small>Con su rol y su PIN de acceso</small></span></button>
+        <button class="boton boton-primario boton-crear" id="botonCrear" aria-haspopup="menu" aria-expanded="false" aria-controls="menuCrear"><svg class="i"><use href="#i-mas"/></svg>Crear</button>
+        <div class="menu" id="menuCrear" role="menu" aria-label="Crear">
+          <p class="menu-titulo">Velia sugiere</p>
+          <button role="menuitem" data-proto><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span><b>Comunicación a la familia de Carmen Ruiz</b><small>Tras la caída de ayer · borrador listo</small></span></button>
+          <hr>
+          <p class="menu-titulo">Crear</p>
+          <button role="menuitem" data-proto><svg class="i"><use href="#i-res"/></svg><span><b>Residente</b><small>Ficha de cuidados y contactos</small></span></button>
+          <button role="menuitem" data-proto><svg class="i"><use href="#i-equipo"/></svg><span><b>Persona del equipo</b><small>Con su rol y su PIN</small></span></button>
           <button role="menuitem" data-proto><svg class="i"><use href="#i-pregunta"/></svg><span><b>Pregunta al turno</b><small>La auxiliar la ve al entrar</small></span></button>
-          <button role="menuitem" data-proto><svg class="i"><use href="#i-sobre"/></svg><span><b>Comunicación con una familia</b><small>Fecha, qué y a quién: queda como evidencia</small></span></button>
+          <button role="menuitem" data-proto><svg class="i"><use href="#i-sobre"/></svg><span><b>Comunicación con una familia</b><small>Fecha, qué y a quién</small></span></button>
         </div>
       </div>
     </header>
 
     <main class="lienzo">
-      <!-- 1 · Resumen de Velia: sin nombre de residencia ni fecha (comentario de Pablo). El saludo cuenta lo importante. -->
-      <section class="tarjeta hero" aria-label="Resumen de Velia">
-        <div class="hero-saludo">
-          <span class="ia-punto" style="width:36px;height:36px"><svg class="i"><use href="#i-chispa"/></svg></span>
-          <div>
-            <h1>Buenos días, Marta</h1>
-            <p class="hero-texto">Todo sigue con normalidad. Desde ayer: <strong>dos caídas leves</strong> (Carmen Ruiz y Teresa Blanco), ya registradas y sin herida; <strong>2 resúmenes para familias</strong> listos para revisar y <strong>11 de 20 plazas</strong> ocupadas, igual que la semana pasada.</p>
-          </div>
+      <!-- 1 · Cabecera como en Figma; «Desplegar» abre lo que Velia ha priorizado sin salir del Inicio -->
+      <section class="tarjeta hero" aria-label="Residencia">
+        <div class="hero-arriba">
+          <h1>Residencia Los Almendros <span class="ayuda" tabindex="0" data-tip="Inicio: lo que necesita tu decisión hoy, lo próximo y cómo va el turno">?</span></h1>
+          <p class="hero-sub">Buenos días, Marta · Viernes, 27 de noviembre · 11 de 20 plazas ocupadas</p>
         </div>
-        <div class="hero-pie">
-          <button class="boton boton-texto" id="botonPriorizado" aria-expanded="false" aria-controls="listaPriorizado">Velia ha priorizado 3 tareas · ver <svg class="i" id="chevPriorizado"><use href="#i-abajo"/></svg></button>
-          <span class="tag tag-gris" data-tip="La IA está simulada hasta elegir proveedor. Nada se guarda ni se envía sin tu aprobación.">Ejemplo</span>
-        </div>
+        <button class="priorizado" id="botonPriorizado" aria-expanded="false" aria-controls="listaPriorizado">
+          <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
+          <b>Velia ha priorizado</b>
+          <span class="pild pild-ia">3 tareas</span>
+          <span>1 resumen listo · 2 borradores para familias</span>
+          <span class="desplegar"><span id="textoDesplegar">Desplegar</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></span>
+        </button>
         <div class="lista-ia" id="listaPriorizado">
-          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-sobre"/></svg><span class="texto">2 resúmenes semanales para familias, redactados con los registros confirmados</span><button class="boton boton-secundario" data-proto>Revisar</button></div>
-          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-corazon"/></svg><span class="texto">Borrador para avisar a Lucía (hija de Carmen Ruiz) de la caída de ayer</span><button class="boton boton-secundario" data-proto>Revisar</button></div>
-          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-equipo"/></svg><span class="texto">Asignar la revisión del plan de Pilar Navarro a Rosa, su profesional de referencia</span><button class="boton boton-secundario" data-proto>Revisar</button></div>
+          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-sobre"/></svg><span class="texto">Resumen semanal de Planta 1, listo para revisar</span><button class="boton boton-borde" data-proto>Revisar</button></div>
+          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-corazon"/></svg><span class="texto">Borrador para Lucía, hija de Carmen Ruiz: caída leve de ayer</span><button class="boton boton-borde" data-proto>Revisar</button></div>
+          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-corazon"/></svg><span class="texto">Borrador para la familia de Teresa Blanco: resumen de la semana</span><button class="boton boton-borde" data-proto>Revisar</button></div>
         </div>
       </section>
 
       <div class="fila-2">
-        <!-- 2 · Hoy necesita tu decisión -->
         <section class="tarjeta" aria-labelledby="t-hoy">
-          <div class="tarjeta-cab">
+          <div class="cab">
             <span class="icono-c"><svg class="i"><use href="#i-reloj"/></svg></span>
             <h2 id="t-hoy">Hoy necesita tu decisión</h2>
-            <span class="contador">3 pendientes</span>
-            <a href="#" class="ver" data-proto>Ver todas <svg class="i" style="width:14px;height:14px"><use href="#i-flecha"/></svg></a>
+            <span class="pild pild-rojo">5 pendientes</span>
+            <a href="#" class="ver" data-proto>Ver todas <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
           </div>
           <ul class="avisos" id="avisos"></ul>
         </section>
 
-        <!-- 3 · Próximamente: sin selector (semana por defecto, se cambia en Ajustes); la auditoría es un ítem más -->
+        <!-- Próximamente: sin selector (semana por defecto), «Ver todos» arriba a la derecha, la auditoría como un ítem más -->
         <section class="tarjeta" aria-labelledby="t-prox">
-          <div class="tarjeta-cab">
+          <div class="cab">
             <span class="icono-c"><svg class="i"><use href="#i-cal"/></svg></span>
             <h2 id="t-prox">Próximamente</h2>
-            <a href="#" class="ver" data-proto>Ver calendario <svg class="i" style="width:14px;height:14px"><use href="#i-flecha"/></svg></a>
+            <a href="#" class="ver" data-proto data-tip="Abre el calendario completo">Ver todos <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
           </div>
           <ul class="prox" id="prox"></ul>
-          <div class="prox-pie"><span>Esta semana · 2 planes, 1 resumen y la auditoría</span><a href="#" class="boton-texto" style="min-height:0;padding:0" data-proto data-tip="El horizonte por defecto es la semana. Puedes cambiarlo en Ajustes.">Cambiar horizonte</a></div>
+          <p class="prox-pie">Esta semana · 3 avisos</p>
         </section>
       </div>
 
-      <!-- 4 · Turno: qué pasa ahora, de un vistazo. Cada área se abre en un panel con el detalle -->
       <section class="tarjeta" aria-labelledby="t-turno">
-        <div class="tarjeta-cab">
-          <span class="icono-c"><svg class="i"><use href="#i-luna"/></svg></span>
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-cama"/></svg></span>
           <h2 id="t-turno">Turno de noche</h2>
-          <span class="nota" style="font-size:14px">22:00 – 08:00</span>
-          <span class="tag tag-verde">● En curso</span>
-          <a href="#" class="ver" data-proto>Ver todo el turno <svg class="i" style="width:14px;height:14px"><use href="#i-flecha"/></svg></a>
+          <span style="font-size:15px;color:var(--gris)">22:00 — 08:00</span>
+          <span class="pild pild-verde" style="margin-left:auto">● En curso</span>
         </div>
         <div class="turno-rejilla" id="areas"></div>
       </section>
 
-      <!-- 5 · Cómo va tu residencia: el valor de Velia dentro de cada cifra (propuesta de Pablo) -->
+      <!-- Cómo va tu residencia: sin «últimos 7 días», gráfica más grande con detalle al pasar el ratón y lo que ha hecho Velia dentro de cada cifra -->
       <section class="tarjeta" aria-labelledby="t-como">
-        <div class="tarjeta-cab">
-          <span class="icono-c"><svg class="i"><use href="#i-tendencia"/></svg></span>
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-res-casa"/></svg></span>
           <h2 id="t-como">Cómo va tu residencia</h2>
-          <span class="tag tag-gris" data-tip="Cifras de ejemplo hasta calcularlas con tus registros (regla 11).">Ejemplo</span>
-          <div class="segmentado" role="group" aria-label="Periodo" style="margin-left:auto" id="periodo">
+          <div class="segmentado" role="group" aria-label="Periodo" id="periodo">
             <button aria-pressed="true" data-d="7">7 días</button><button aria-pressed="false" data-d="30">30 días</button><button aria-pressed="false" data-d="90">90 días</button>
           </div>
-          <a href="#" class="ver" style="margin-left:4px" data-proto>Ver indicadores <svg class="i" style="width:14px;height:14px"><use href="#i-flecha"/></svg></a>
         </div>
         <div class="metricas" id="metricas"></div>
+        <p class="pie-velia"><span class="pild pild-gris">Ejemplo</span>Lo que ha hecho Velia se calcula con los registros del periodo. <span class="pild pild-ia" style="margin-left:auto"><svg class="i" style="width:12px;height:12px"><use href="#i-rayo"/></svg> <span id="turnosAhorrados">≈ 1 turno ahorrado</span></span></p>
       </section>
     </main>
   </div>
 </div>
 
-<!-- Panel lateral de un área del turno -->
 <div class="velo" id="velo"></div>
 <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo">
   <div class="panel-cab"><h3 id="panelTitulo">Planta</h3><button class="cerrar" id="cerrarPanel" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="panel-cuerpo" id="panelCuerpo"></div>
 </aside>
 
-<!-- Buscador inteligente (⌘K) -->
+<!-- Buscador (Figma 76:23052, «así lo planteamos») -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Busca o pregunta a Velia">
   <div class="modal-busca">
-    <svg class="i" style="color:var(--ia)"><use href="#i-lupa-ia"/></svg>
+    <svg class="i" style="color:var(--ia)"><use href="#i-lupa"/></svg>
     <input id="campoBusca" value="¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?" aria-label="Pregunta">
-    <svg class="i" style="color:var(--ia)"><use href="#i-mic"/></svg>
-    <button class="kbd" id="cerrarModal">ESC</button>
+    <span class="mic"><svg class="i"><use href="#i-mic"/></svg></span>
+    <button class="esc" id="cerrarModal">ESC</button>
   </div>
   <div class="respuesta">
-    <div class="respuesta-cab"><svg class="i"><use href="#i-chispa"/></svg>Respuesta de Velia <span class="nota">Basado en los registros del turno · Ejemplo</span></div>
-    <p style="margin:10px 0 12px;font-size:14px;color:#373C46">Ayer a las <strong>18:10</strong> Carmen Ruiz tuvo una <strong>caída leve en el pasillo</strong>, sin herida (lo registró Andrea Morales). Esta noche ha descansado bien. <strong>Falta informar a su hija Lucía</strong>, y ya tienes un borrador.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="boton boton-primario" data-proto>Revisar el borrador para Lucía</button><button class="boton boton-secundario" data-proto>Abrir la ficha de Carmen</button></div>
+    <div class="respuesta-cab"><span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>Respuesta de Velia <span class="nota">Basado en registros del turno</span></div>
+    <p>Ayer a las <strong>18:10</strong> Carmen Ruiz sufrió una <strong>caída leve en el pasillo</strong> sin lesión ni hematoma (registrado por Andrea Morales). Esta noche ha descansado bien. <strong>Falta informar a su hija Lucía</strong>, pero ya tienes un borrador listo.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="boton boton-primario" style="min-height:34px;font-size:13px" data-proto><svg class="i" style="width:14px;height:14px"><use href="#i-avion"/></svg>Revisar borrador para Lucía</button><button class="boton boton-blanco" data-proto>Abrir ficha de Carmen Ruiz</button></div>
   </div>
-  <p class="nota" style="margin:0 16px 4px">Accesos directos</p>
+  <p class="nota" style="margin:0 20px 4px">Accesos directos relacionados</p>
   <ul class="accesos">
-    <li><a href="#" data-proto><span class="avatar" style="background:#9C6B4E">CR</span><span style="flex:1"><b style="font-weight:500">Carmen Ruiz · Residente</b><br><span class="nota">Hab. 104 · Planta 1 · plan al día</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
-    <li><a href="#" data-proto><span class="icono-c" style="background:var(--ambar-s);color:var(--ambar-t)"><svg class="i"><use href="#i-mic"/></svg></span><span style="flex:1"><b style="font-weight:500">Caída leve en el pasillo · registro por voz</b><br><span class="nota">Andrea Morales · ayer 18:10</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
-    <li><a href="#" data-proto><span class="icono-c"><svg class="i"><use href="#i-corazon"/></svg></span><span style="flex:1"><b style="font-weight:500">Lucía Ruiz (hija) · contacto de la familia</b><br><span class="nota">Sin informar todavía</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
+    <li><a href="#" data-proto><span class="avatar" style="background:#9C6B4E">CR</span><span style="flex:1">Carmen Ruiz · Residente<br><span class="nota">82 años · Hab. 104 · Planta 1 · PAI al día</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
+    <li><a href="#" data-proto><span class="icono-c" style="background:var(--ambar-s);color:#B45309"><svg class="i"><use href="#i-mic"/></svg></span><span style="flex:1">Caída leve en pasillo · Nota de voz<br><span class="nota">Andrea Morales · Ayer 18:10</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
+    <li><a href="#" data-proto><span class="icono-c"><svg class="i"><use href="#i-corazon"/></svg></span><span style="flex:1">Lucía Ruiz (Hija) · Contacto familiar<br><span class="nota">645 312 890 · Por informar</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
   </ul>
-  <div class="prueba">Prueba a preguntar: <button data-proto>Plantas sin actividad hoy</button><button data-proto>Planes vencidos</button><button data-proto>Resúmenes para familias</button></div>
+  <div class="prueba">Prueba a preguntar: <button data-proto>Turnos sin cubrir hoy</button><button data-proto>Planes PAI vencidos</button><button data-proto>Resumen semanal familias</button></div>
 </div>
 
-<div class="aviso-proto" id="avisoProto" role="status">En el prototipo solo funciona el Inicio.</div>
+<div class="aviso-proto" id="avisoProto" role="status"></div>
 
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic = (id, st='') => `<svg class="i" style="${st}"><use href="#i-${id}"/></svg>`;
+const ic = (id, st = '') => `<svg class="i" style="${st}"><use href="#i-${id}"/></svg>`;
 
-/* Hoy necesita tu decisión: tipo en texto (no solo color), una acción principal y, a petición, lo que sugiere Velia */
+/* Hoy necesita tu decisión: contenido de Figma. La bombilla explica qué hace al pasar el ratón; al pulsarla, la sugerencia con sus acciones */
 const avisos = [
-  {tipo:'Urgente', cls:'tag-rojo', tip:'Algo que afecta a la seguridad de los residentes', titulo:'Caídas de noche en Planta 2', repite:true, sub:'3 esta semana · la última hace 2 h',
-   accion:'Revisar', sug:'Coinciden con el cambio de turno de las 22:00. Velia sugiere preguntar al turno de noche si la iluminación del pasillo funciona.', acciones:['Preguntar al turno','Asignar a Rosa','Descartar']},
-  {tipo:'Equipo', cls:'tag-ambar', tip:'Algo de organización del equipo, no de un residente', titulo:'Planta 1 termina el turno con pendientes', repite:true, sub:'4 de los últimos 7 turnos · casi siempre 2 o 3 residentes',
-   accion:'Ver turnos', sug:'Los pendientes son siempre de las habitaciones 105–107. Velia sugiere revisar el reparto de habitaciones entre las auxiliares.', acciones:['Preguntar al turno','Ya lo he revisado','Descartar']},
-  {tipo:'Familia', cls:'tag-azul', tip:'Una comunicación con la familia que hay que dejar anotada', titulo:'Informar a la familia de Carmen Ruiz', repite:false, sub:'Caída leve ayer · falta dejar constancia', accion:'Anotar que se ha informado', sug:null},
+  {tipo:'Urgente', cls:'pild-rojo', titulo:'Caídas de noche en Planta 2', repite:true, sub:'3 esta semana · Hace 2 h', accion:'Revisar', primario:true,
+   sug:'Las 3 caídas fueron entre las 2:00 y las 4:00. Revisa con el turno de noche la iluminación del pasillo.', acciones:['Preguntar al turno','Asignar seguimiento','No procede']},
+  {tipo:'Equipo', cls:'pild-ambar', titulo:'Carga de trabajo elevada en Planta 1', repite:true, sub:'Cierra con pendientes 4 de 7 días', accion:'Reorganizar',
+   sug:'Los pendientes se concentran en las habitaciones 105–107.', acciones:['Ver los turnos','Ya lo he revisado','No procede']},
+  {tipo:'Familia', cls:'pild-azul', titulo:'Informar a la familia de Carmen Ruiz', repite:false, sub:'Tras caída leve ayer · Pendiente de constancia', accion:'Anotar que se ha informado'},
 ];
 $('#avisos').innerHTML = avisos.map((a, i) => `
-  <li class="aviso">
+  <li class="aviso" ${i === 0 ? 'data-activo="true"' : ''}>
     <div class="aviso-linea">
-      <span class="aviso-tipo"><span class="tag ${a.cls}" tabindex="0" data-tip="${esc(a.tip)}">${esc(a.tipo)}</span></span>
+      <span class="aviso-tipo"><span class="pild ${a.cls}">${esc(a.tipo)}</span></span>
       <div class="aviso-cuerpo">
-        <div class="aviso-titulo">${esc(a.titulo)} ${a.repite ? '<span class="tag tag-gris" data-tip="Ha pasado más de una vez en pocos días">Se repite</span>' : ''}</div>
+        <div class="aviso-titulo">${esc(a.titulo)}${a.repite ? ' <span class="pild pild-gris">Se repite</span>' : ''}</div>
         <div class="aviso-sub">${esc(a.sub)}</div>
       </div>
-      ${a.sug ? `<button class="sugiere" aria-expanded="false" aria-controls="sug${i}" data-sug="${i}">${ic('bombilla')}Velia sugiere</button>` : ''}
-      <button class="boton ${i === 0 ? 'boton-primario' : 'boton-secundario'}" data-proto>${esc(a.accion)}</button>
+      ${a.sug ? `<button class="bombilla" aria-expanded="false" aria-controls="sug${i}" data-sug="${i}" aria-label="Ver lo que sugiere Velia" data-tip="Velia sugiere qué hacer">${ic('bombilla')}</button>` : ''}
+      <button class="boton ${a.primario ? 'boton-primario' : 'boton-borde'}" data-proto>${esc(a.accion)}</button>
     </div>
-    ${a.sug ? `<div class="sugerencia" id="sug${i}">${esc(a.sug)}<div class="acciones">${a.acciones.map((t, j) => `<button class="chip-accion ${j === 0 ? 'primario' : ''}" data-proto>${esc(t)}</button>`).join('')}</div></div>` : ''}
+    ${a.sug ? `<div class="sugerencia" id="sug${i}"><b>Velia sugiere ·</b> ${esc(a.sug)}<div class="acciones">${a.acciones.map((t, j) => `<button class="chip-accion ${j === 0 ? 'primario' : ''}" data-proto>${esc(t)}</button>`).join('')}</div></div>` : ''}
   </li>`).join('');
 document.querySelectorAll('[data-sug]').forEach(b => b.addEventListener('click', () => {
   const p = document.getElementById('sug' + b.dataset.sug), abierto = p.dataset.abierto === 'true';
   p.dataset.abierto = !abierto; b.setAttribute('aria-expanded', !abierto);
 }));
 
-/* Próximamente: la auditoría, un ítem más de la planificación */
+/* Próximamente: lo de Figma + la auditoría como un ítem más */
 const prox = [
-  {t:'Plan personal vencido · Pilar Navarro', f:'13 nov.', v:true},
-  {t:'Revisión del plan · Francisco Moreno', f:'2 dic.'},
-  {t:'Resúmenes semanales para familias', f:'5 dic.'},
-  {t:'Auditoría UNE 158101', f:'28 feb.', tag:'UNE · 90 días'},
+  {t:'Plan vencido · Pilar Navarro', f:'13 nov.', v:true},
+  {t:'Plan vencido · Francisco Moreno', f:'25 nov.', v:true},
+  {t:'Resumen familias por revisar', f:'29 nov.'},
+  {t:'Auditoría UNE 158101', f:'94 días', une:true},
 ];
-$('#prox').innerHTML = prox.map(p => `<li>${p.tag ? ic('escudo', 'color:var(--azul)') : '<span class="tag" style="width:8px;height:8px;padding:0;border-radius:99px;background:' + (p.v ? 'var(--rojo)' : '#B0B4C0') + '"></span>'}
-  <a href="#" data-proto style="flex:1">${esc(p.t)}</a>${p.tag ? `<span class="tag tag-ambar">${esc(p.tag)}</span>` : ''}<span class="fecha ${p.v ? 'vencida' : ''}">${esc(p.f)}</span></li>`).join('');
+$('#prox').innerHTML = prox.map(p => `<li><a href="#" data-proto>${p.une ? '<span class="pild pild-ambar">UNE</span>' : ''}${esc(p.t)}<span class="fecha ${p.v ? 'vencida' : ''}">${esc(p.f)}${ic('chev')}</span></a></li>`).join('');
 
-/* Turno: registros completados con su texto, quién está y qué más importa en cada área */
+/* Turno de noche: Figma, con el dato explicado y cada área abre su detalle */
 const areas = [
-  {id:'p1', nombre:'Planta 1', icono:'planta', hechos:8, total:8, personas:[['AM','#B5651D','Andrea'],['CH','#6B8E23','Charo']], estado:['Al día','tag-verde'], extra:'Sin incidencias esta noche'},
-  {id:'p2', nombre:'Planta 2', icono:'planta', hechos:1, total:2, personas:[['IN','#4682B4','Inés'],['AN','#A0522D','Ana']], estado:['1 incidencia','tag-rojo'], extra:'Caída leve a las 23:40, registrada'},
-  {id:'enf', nombre:'Enfermería', icono:'cruz', personas:[['MI','#2F4F4F','Miguel']], estado:null, extra:'En el centro hasta las 08:00'},
-  {id:'med', nombre:'Medicina', icono:'cruz', personas:[['AM','#8B4513','Amelia']], estado:null, extra:'Localizable por teléfono · pasa a las 10:00'},
+  {id:'p1', nombre:'Planta 1', icono:'planta', dato:'Listo', listo:true, tip:'Todos los residentes registrados', personas:[['AN','#B5651D'],['CH','#6B8E23']], nombres:'Andrea, Charo'},
+  {id:'p2', nombre:'Planta 2', icono:'planta', dato:'0/2 registros', tip:'Residentes registrados en este turno', personas:[['IN','#4682B4'],['AN','#A0522D']], nombres:'Inés, Ana'},
+  {id:'enf', nombre:'Enfermería', icono:'cruz', dato:'hasta 8:00', tip:'En el centro hasta las 8:00', personas:[['MI','#2F4F4F']], nombres:'Miguel'},
+  {id:'med', nombre:'Medicina', icono:'esteto', dato:'a las 10:00', tip:'Pasa consulta a las 10:00', personas:[['AM','#8B4513']], nombres:'Amelia'},
 ];
 $('#areas').innerHTML = areas.map(a => `
   <button class="area" data-area="${a.id}" aria-label="Ver ${esc(a.nombre)} en detalle">
-    <span class="area-cab">${ic(a.icono, 'color:var(--azul);width:16px;height:16px')}${esc(a.nombre)}${a.estado ? `<span class="tag ${a.estado[1]}">${esc(a.estado[0])}</span>` : ''}</span>
-    ${a.total !== undefined ? `<span class="progreso"><span class="barrita"><span style="width:${Math.round(a.hechos / a.total * 100)}%"></span></span>${a.hechos} de ${a.total} registrados</span>` : `<span class="progreso">${esc(a.extra)}</span>`}
-    <span class="personas"><span class="pila">${a.personas.map(p => `<span class="avatar" style="background:${p[1]}">${p[0]}</span>`).join('')}</span>${a.personas.map(p => esc(p[2])).join(', ')}</span>
-    ${a.total !== undefined ? `<span class="nota">${esc(a.extra)}</span>` : ''}
+    <span class="area-cab">${ic(a.icono)}${esc(a.nombre)}<span class="area-dato ${a.listo ? 'listo' : ''}" data-tip="${esc(a.tip)}">${a.listo ? ic('check', 'width:13px;height:13px') : ''}${esc(a.dato)}</span></span>
+    <span class="personas"><span class="pila">${a.personas.map(p => `<span class="avatar" style="background:${p[1]}">${p[0]}</span>`).join('')}</span>${esc(a.nombres)}</span>
   </button>`).join('');
-
 const detalles = {
-  p1: {res:[['Carmen Ruiz · 104','Registrado','tag-verde'],['Rosario Méndez · 101','Registrado','tag-verde'],['Antonio Gil · 102','Sin novedad','tag-gris']], nota:'Andrea y Charo han entrado en Velia a las 22:05.'},
-  p2: {res:[['Ramón Iglesias · 201','Pendiente','tag-ambar'],['Teresa Blanco · 202','Incidencia','tag-rojo']], nota:'Inés registró la caída de Teresa a las 23:40. Enfermería ya lo sabe.'},
-  enf: {res:[], nota:'Miguel está en el centro hasta las 08:00. Teléfono 600 000 000.'},
-  med: {res:[], nota:'Amelia no está en el centro. Pasa consulta a las 10:00.'},
+  p1: {nota:'Andrea y Charo entraron en Velia a las 22:05. Todos los residentes tienen registro.', res:[['Carmen Ruiz · 104','Registrado','pild-verde'],['Rosario Méndez · 101','Registrado','pild-verde'],['Antonio Gil · 102','Sin novedad','pild-gris']]},
+  p2: {nota:'Inés y Ana entraron a las 22:10. Quedan 2 residentes por registrar.', res:[['Ramón Iglesias · 201','Pendiente','pild-ambar'],['Teresa Blanco · 202','Pendiente','pild-ambar']]},
+  enf: {nota:'Miguel está en el centro hasta las 8:00.', res:[]},
+  med: {nota:'Amelia pasa consulta a las 10:00. Localizable por teléfono.', res:[]},
 };
 const abrirPanel = id => {
   const a = areas.find(x => x.id === id), d = detalles[id];
-  $('#panelTitulo').textContent = a.nombre + ' · ahora';
-  $('#panelCuerpo').innerHTML = `<p class="nota" style="font-size:14px">${esc(d.nota)}</p>${d.res.length ? `<ul class="lista-res">${d.res.map(r => `<li>${esc(r[0])}<span class="tag ${r[2]}">${esc(r[1])}</span></li>`).join('')}</ul><a href="#" class="ver" style="margin:0" data-proto>Ver los residentes de ${esc(a.nombre)} →</a>` : ''}`;
+  $('#panelTitulo').textContent = a.nombre + ' · turno de noche';
+  $('#panelCuerpo').innerHTML = `<p class="nota" style="font-size:14px">${esc(d.nota)}</p>${d.res.length ? `<ul class="lista-res">${d.res.map(r => `<li>${esc(r[0])}<span class="pild ${r[2]}">${esc(r[1])}</span></li>`).join('')}</ul><a href="#" class="ver" style="margin:0" data-proto>Ver los residentes de ${esc(a.nombre)} →</a>` : ''}`;
   $('#panel').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#cerrarPanel').focus();
 };
 document.querySelectorAll('[data-area]').forEach(b => b.addEventListener('click', () => abrirPanel(b.dataset.area)));
 
-/* Cómo va tu residencia: gráfica pequeña con detalle al pasar el ratón, y lo que ha hecho Velia dentro de cada cifra */
-const serie = (n, base, ruido, sube) => Array.from({length:n}, (_, i) => Math.max(0, Math.round(base + (sube ? i * sube : 0) + Math.sin(i * 1.7) * ruido)));
+/* Cómo va tu residencia: las tres cifras de Figma, gráfica a todo el ancho con el detalle al pasar el ratón,
+   y lo que ha hecho Velia (bloque de Figma) repartido dentro de cada cifra */
 const datos = {
-  7:  {turnos:[85, 2], inc:[4, -1], res:[82, 3], horas:'1,2', det:2, red:12},
-  30: {turnos:[81, -1], inc:[15, 3], res:[78, 5], horas:'4,8', det:6, red:46},
-  90: {turnos:[79, 4], inc:[41, -6], res:[74, 9], horas:'14,5', det:17, red:131},
+  7:  {etq:['L','M','X','J','V','S','D'], turnos:[78,80,79,82,83,84,85], inc:[6,6,5,5,5,4,4], res:[76,77,79,80,80,81,82], d:[2,-1,3], horas:'4,5 h', registros:12, patrones:2, satis:'96 %', ah:'≈ 1 turno ahorrado'},
+  30: {etq:['Semana 1','Semana 2','Semana 3','Semana 4'], turnos:[79,81,83,85], inc:[7,6,5,4], res:[74,77,80,82], d:[4,-3,6], horas:'18 h', registros:49, patrones:5, satis:'95 %', ah:'≈ 2 turnos ahorrados'},
+  90: {etq:['Septiembre','Octubre','Noviembre'], turnos:[76,81,85], inc:[8,6,4], res:[70,77,82], d:[9,-4,12], horas:'52 h', registros:146, patrones:11, satis:'94 %', ah:'≈ 6 turnos ahorrados'},
 };
-const pintarMetricas = d => {
-  const x = datos[d], n = d === 7 ? 7 : d === 30 ? 15 : 13;
+const pintar = dias => {
+  const x = datos[dias];
+  $('#turnosAhorrados').textContent = x.ah;
   const m = [
-    {nombre:'Turnos completos', cifra:x.turnos[0] + ' %', dif:x.turnos[1], bueno:x.turnos[1] >= 0, unidad:' puntos', col:'#15803D', s:serie(n, x.turnos[0] - 4, 4, .6), velia:`Velia ha ahorrado ≈ ${x.horas} h por auxiliar al registrar hablando`},
-    {nombre:'Incidencias abiertas', cifra:String(x.inc[0]), dif:x.inc[1], bueno:x.inc[1] <= 0, unidad:'', col:'#3F81EA', s:serie(n, 2, 1.5, 0), velia:`Velia ha detectado ${x.det} de ellas como patrón (caídas de noche, pendientes en Planta 1)`},
-    {nombre:'Resúmenes para familias completados', cifra:x.res[0] + ' %', dif:x.res[1], bueno:x.res[1] >= 0, unidad:' puntos', col:'#6D28D9', s:serie(n, x.res[0] - 6, 3, .8), velia:`Velia ha redactado ${x.red} borradores; la dirección los revisa y aprueba`},
+    {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, fmt:v => v + '%',
+     velia:[x.horas, 'Tiempo ganado', 'Redacción y cierres'], icono:'reloj'},
+    {nombre:'Incidencias abiertas', cifra:String(x.inc.at(-1)), d:x.d[1], cls:x.d[1] <= 0 ? 'bien' : 'mal', suf:'', col:'#0F3D95', s:x.inc, fmt:v => v + ' abiertas',
+     velia:[String(x.patrones), 'Patrones', 'Caídas y sobrecarga'], icono:'tend'},
+    {nombre:'Resúmenes completados', cifra:x.res.at(-1) + '%', d:x.d[2], cls:'azul', suf:'%', col:'#0F3D95', s:x.res, fmt:v => v + '%',
+     velia:[String(x.registros), 'Registros listos', 'Resúmenes y avisos · ' + x.satis + ' de valoración del equipo'], icono:'cuadro'},
   ];
   $('#metricas').innerHTML = m.map((k, i) => {
-    const max = Math.max(...k.s), min = Math.min(...k.s), pts = k.s.map((v, j) => [Math.round(j / (k.s.length - 1) * 92 + 2), Math.round(32 - (v - min) / Math.max(1, max - min) * 26)]);
+    const W = 300, H = 72, min = Math.min(...k.s), max = Math.max(...k.s), n = k.s.length;
+    const pts = k.s.map((v, j) => [Math.round(8 + j / (n - 1) * (W - 16)), Math.round(H - 10 - (v - min) / Math.max(1, max - min) * (H - 26))]);
+    const linea = pts.map(p => p.join(',')).join(' ');
     return `<div class="metrica">
-      <div class="metrica-arriba">
-        <div><div class="metrica-nombre">${esc(k.nombre)}</div><div class="metrica-cifra">${esc(k.cifra)}<span class="var ${k.bueno ? 'bien' : 'mal'}">${k.dif > 0 ? '↑' : k.dif < 0 ? '↓' : '='} ${Math.abs(k.dif)}${k.unidad}</span></div></div>
-        <div class="spark" data-spark="${i}" data-vals="${k.s.join(',')}" data-pts="${pts.map(p => p.join(',')).join(' ')}">
-          <svg viewBox="0 0 96 36" role="img" aria-label="Tendencia de ${esc(k.nombre)}"><polyline points="${pts.map(p => p.join(',')).join(' ')}" stroke="${k.col}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="${k.col}"/>`).join('')}</svg>
-          <span class="tip"></span>
-        </div>
+      <div class="metrica-nombre">${esc(k.nombre)}</div>
+      <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ ' : ''}${k.d}${k.suf}</span></div>
+      <div class="grafica" data-g="${i}" data-vals="${k.s.map(k.fmt).join('|')}" data-etq="${x.etq.join('|')}" data-xs="${pts.map(p => p[0]).join(',')}">
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Evolución de ${esc(k.nombre)}">
+          <line class="base" x1="0" y1="${H - 4}" x2="${W}" y2="${H - 4}"/>
+          <polygon class="area-g" points="${pts[0][0]},${H - 4} ${linea} ${pts[n - 1][0]},${H - 4}" fill="${k.col}"/>
+          <polyline points="${linea}" stroke="${k.col}"/>
+        </svg>
+        ${pts.map((p, j) => `<span class="punto" style="position:absolute;left:${p[0] / W * 100}%;top:${p[1] / H * 100}%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:99px;background:#fff;border:2px solid ${k.col};opacity:${j === n - 1 ? 1 : 0}"></span>`).join('')}
+        <span class="tip"></span>
       </div>
-      <div class="metrica-velia">${ic('chispa')}<span>${esc(k.velia)}</span></div>
+      <div class="velia-linea"><span class="icono-ia">${ic(k.icono)}</span><span><b>${esc(k.velia[0])}</b> ${esc(k.velia[1])}<br>${esc(k.velia[2])}</span></div>
     </div>`;
   }).join('');
-  document.querySelectorAll('[data-spark]').forEach(sp => {
-    const vals = sp.dataset.vals.split(','), tip = sp.querySelector('.tip'), cs = sp.querySelectorAll('circle');
-    sp.addEventListener('mousemove', e => {
-      const r = sp.getBoundingClientRect(), j = Math.min(vals.length - 1, Math.max(0, Math.round((e.clientX - r.left) / r.width * (vals.length - 1))));
-      cs.forEach((c, k) => c.classList.toggle('activo', k === j));
-      tip.textContent = (vals.length - 1 - j === 0 ? 'Hoy' : 'Hace ' + (vals.length - 1 - j) + (d === 7 ? ' días' : ' periodos')) + ': ' + vals[j];
-      tip.style.display = 'block';
+  document.querySelectorAll('[data-g]').forEach(g => {
+    const vals = g.dataset.vals.split('|'), etq = g.dataset.etq.split('|'), xs = g.dataset.xs.split(',').map(Number), tip = g.querySelector('.tip'), ps = g.querySelectorAll('.punto');
+    g.addEventListener('mousemove', e => {
+      const r = g.getBoundingClientRect(), rel = (e.clientX - r.left) / r.width * 300;
+      let j = 0; xs.forEach((x, k) => { if (Math.abs(x - rel) < Math.abs(xs[j] - rel)) j = k; });
+      ps.forEach((p, k) => p.style.opacity = k === j ? 1 : 0);
+      tip.textContent = etq[j] + ' · ' + vals[j]; tip.style.left = (xs[j] / 300 * 100) + '%'; tip.style.display = 'block';
     });
-    sp.addEventListener('mouseleave', () => { tip.style.display = 'none'; cs.forEach(c => c.classList.remove('activo')); });
+    g.addEventListener('mouseleave', () => { tip.style.display = 'none'; ps.forEach((p, k) => p.style.opacity = k === ps.length - 1 ? 1 : 0); });
   });
 };
-pintarMetricas(7);
+pintar(7);
 document.querySelectorAll('#periodo button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#periodo button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  pintarMetricas(Number(b.dataset.d));
+  pintar(Number(b.dataset.d));
 }));
 
-/* Desplegable «Velia ha priorizado» */
 $('#botonPriorizado').addEventListener('click', () => {
   const l = $('#listaPriorizado'), a = l.dataset.abierto === 'true';
   l.dataset.abierto = !a; $('#botonPriorizado').setAttribute('aria-expanded', !a);
-  $('#chevPriorizado').style.transform = a ? '' : 'rotate(180deg)';
+  $('#textoDesplegar').textContent = a ? 'Desplegar' : 'Plegar';
 });
 
-/* Menú «Crear» */
 const menu = $('#menuCrear');
 $('#botonCrear').addEventListener('click', e => { e.stopPropagation(); const a = menu.dataset.abierto === 'true'; menu.dataset.abierto = !a; $('#botonCrear').setAttribute('aria-expanded', !a); });
 document.addEventListener('click', e => { if (!menu.contains(e.target)) { menu.dataset.abierto = 'false'; $('#botonCrear').setAttribute('aria-expanded', 'false'); } });
 
-/* Buscador ⌘K, panel y cierre con Escape */
-const cerrarTodo = () => { ['#modal', '#panel', '#velo'].forEach(s => $(s).dataset.abierto = 'false'); };
+const cerrarTodo = () => ['#modal', '#panel', '#velo'].forEach(s => $(s).dataset.abierto = 'false');
 const abrirBuscador = () => { $('#modal').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#campoBusca').focus(); };
 $('#abrirBuscador').addEventListener('click', abrirBuscador);
 $('#cerrarModal').addEventListener('click', cerrarTodo);
@@ -481,11 +495,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') cerrarTodo();
 });
 
-/* Lo que aún no existe en el prototipo */
 let t;
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-proto]');
-  if (!el) return;
+  const el = e.target.closest('[data-proto]'); if (!el) return;
   e.preventDefault();
   const av = $('#avisoProto'); av.textContent = 'Prototipo: «' + el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) + '» aún no está montado.';
   av.style.display = 'block'; clearTimeout(t); t = setTimeout(() => av.style.display = 'none', 2200);
