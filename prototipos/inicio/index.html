@@ -1090,7 +1090,7 @@ const elegirCab = c => {
     const h = alturaDe(id);
     $('#medida').textContent = c === 'F' ? `Ocupa ${h} px` : `Ocupa ${h} px · Figma ${alturaFigma} px (${h - alturaFigma > 0 ? '+' : ''}${h - alturaFigma} px)`;
   });
-  if (!location.hash.startsWith('#equipo')) { try { history.replaceState(null, '', '#cabecera-' + c); } catch (err) {} }
+  if (!location.hash.startsWith('#equipo') && !location.hash.startsWith('#buscador')) { try { history.replaceState(null, '', '#cabecera-' + c); } catch (err) {} }
 };
 document.querySelectorAll('#grupoCab button').forEach(b => b.addEventListener('click', () => elegirCab(b.dataset.cab)));
 document.querySelectorAll('#grupoEstado button').forEach(b => b.addEventListener('click', () => {
