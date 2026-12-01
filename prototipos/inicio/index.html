@@ -338,6 +338,30 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .franja-fija{border-radius:16px;background:#F7F8FB;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:1100px){.tabla-eq .col-sec{display:none}}
+/* Versiones de gráficas */
+.grafica-v{position:relative;margin-top:6px}
+.grafica-v svg{width:100%;height:100%;display:block;overflow:visible}
+.grafica-v .ns{vector-effect:non-scaling-stroke}
+.col-h{position:absolute;top:0;bottom:0;border-radius:6px}
+.col-h.col-act{background:rgba(15,61,149,.045)}
+.grafica-v .tip{position:absolute;top:-30px;transform:translateX(-50%);background:#1A1B21;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none;z-index:5}
+.leyenda-g{display:flex;gap:14px;font-size:12px;color:var(--gris);font-weight:400}
+.leyenda-g i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.objetivo-fila{display:flex;align-items:center;gap:8px}
+.etq-obj{position:absolute;left:0;transform:translateY(-120%);font-size:11px;color:var(--gris2)}
+.ver-planta{margin:0;font-size:12px;align-self:flex-start}
+.lista-planta{list-style:none;margin:0;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--borde);font-size:13px}
+.lista-planta li{display:flex;justify-content:space-between;padding:4px 0}
+.lista-planta b{font-weight:500}
+.metricas-d{grid-template-columns:minmax(0,1fr)}
+.tiles-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile-d{text-align:left;background:#F7F8FB;border-radius:16px;padding:14px;border:1.5px solid transparent;display:flex;flex-direction:column;gap:6px}
+.tile-d:hover{border-color:var(--azul-l)}
+.tile-d.on{background:#fff;border-color:var(--azul);box-shadow:0 4px 14px -8px rgba(15,61,149,.35)}
+.metrica-d{background:#F7F8FB}
+.ejes-d{display:flex;justify-content:space-between;padding:6px 30px 0;font-size:12px;color:var(--gris2)}
+.marca-velia{position:absolute;width:22px;height:22px;margin:-30px 0 0 -11px;border-radius:99px;background:var(--ia);color:#fff;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 0 0 3px #fff}
+.marca-velia svg.i{width:12px;height:12px}
 .fuera-v1{padding:28px;text-align:center;color:var(--gris);font-weight:400}
 @media(max-width:1100px){.ficha-rejilla{grid-template-columns:minmax(0,1fr)}.franjas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cab-pagina,.ficha-cab{flex-wrap:wrap}.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.campos-2{grid-template-columns:1fr}.persona-fila{flex-wrap:wrap}.tabs{margin-left:0;overflow-x:auto;max-width:100%}}
@@ -671,6 +695,8 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
   <span class="grupo" id="grupoCab"><button data-cab="F" aria-pressed="false">Figma</button><button data-cab="A" aria-pressed="true">A · Section</button><button data-cab="B" aria-pressed="false">B · Stats</button><button data-cab="C" aria-pressed="false">C · Una línea</button></span>
   <span>Estado</span>
   <span class="grupo" id="grupoEstado"><button data-estado="normal" aria-pressed="true">Todo normal</button><button data-estado="urgente" aria-pressed="false">Hay algo urgente</button></span>
+  <span>Gráficas</span>
+  <span class="grupo" id="grupoGraf"><button data-graf="A" aria-pressed="true">A · Líneas</button><button data-graf="B" aria-pressed="false">B · Barras</button><button data-graf="C" aria-pressed="false">C · Objetivo</button><button data-graf="D" aria-pressed="false">D · Una grande</button></span>
   <span class="medida" id="medida"></span>
 </div>
 <aside class="nota-cab" id="notaCab" aria-live="polite"><button class="plegar" id="plegarNota" aria-label="Plegar nota"><svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></button><h4 id="notaTit"></h4><div class="cuerpo" id="notaCuerpo"></div></aside>
@@ -773,9 +799,9 @@ const frasesVelia = {
   30: ['Velia ha ahorrado 18 h por trabajador a lo largo del mes.', 'Velia ha detectado 3 de ellas (2 caídas y 1 sobrecarga).', 'Velia ha ahorrado 24 h en crear los resúmenes y avisos.'],
   90: ['Velia ha ahorrado 52 h por trabajador a lo largo del trimestre.', 'Velia ha detectado 3 de ellas (2 caídas y 1 sobrecarga).', 'Velia ha ahorrado 70 h en crear los resúmenes y avisos.'],
 };
-const pintar = dias => {
+const pintarA = dias => {
   const x = datos[dias];
-  $('#turnosAhorrados').textContent = x.ah;
+  $('#metricas').className = 'metricas';
   const m = [
     {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, fmt:v => v + '%',
      velia:frasesVelia[dias][0], icono:'reloj'},
@@ -814,6 +840,106 @@ const pintar = dias => {
     g.addEventListener('mouseleave', () => { tip.style.display = 'none'; ps.forEach((p, k) => p.style.opacity = k === ps.length - 1 ? 1 : 0); });
   });
 };
+/* ===== Versiones de las gráficas de «Cómo va tu residencia» (01/12) ===== */
+datos[7].etq = ['Sáb 21','Dom 22','Lun 23','Mar 24','Mié 25','Jue 26','Vie 27'];
+datos[30].etq = ['31 oct – 6 nov','7 – 13 nov','14 – 20 nov','21 – 27 nov'];
+datos[7].prev = {turnos:[75,77,76,79,80,80,81], inc:[7,7,6,6,6,5,5], res:[72,74,75,77,77,78,79]};
+datos[30].prev = {turnos:[75,77,78,81], inc:[9,8,7,7], res:[70,72,74,76]};
+datos[90].prev = {turnos:[72,74,76], inc:[10,9,8], res:[64,68,70]};
+const nombrePrev = {7:'semana anterior', 30:'mes anterior', 90:'trimestre anterior'};
+const objetivos = [{v:90, tipo:'min', txt:'Objetivo 90 %'}, {v:3, tipo:'max', txt:'Objetivo: 3 o menos'}, {v:85, tipo:'min', txt:'Objetivo 85 %'}];
+const plantas = [[['Planta 1','88 %'],['Planta 2','82 %']], [['Planta 1','1 abierta'],['Planta 2','3 abiertas']], [['Planta 1','86 %'],['Planta 2','78 %']]];
+const marcasVelia = {
+  7:  [[{i:4, t:'Velia redactó los cierres de 3 turnos'}], [{i:3, t:'Velia detectó una sobrecarga en Planta 1'}, {i:5, t:'Velia detectó un patrón de caídas de noche en Planta 2'}], [{i:6, t:'Velia preparó 12 resúmenes y avisos'}]],
+  30: [[{i:3, t:'Velia redactó los cierres de 14 turnos'}], [{i:2, t:'Velia detectó 2 patrones de caídas'}, {i:3, t:'Velia detectó una sobrecarga en Planta 1'}], [{i:3, t:'Velia preparó 49 resúmenes y avisos'}]],
+  90: [[{i:2, t:'Velia redactó los cierres de 40 turnos'}], [{i:1, t:'Velia detectó 6 patrones'}, {i:2, t:'Velia detectó 5 patrones'}], [{i:2, t:'Velia preparó 146 resúmenes y avisos'}]],
+};
+let varGraf = 'A', diasAct = 7, metD = 0;
+const metricasDe = dias => { const x = datos[dias]; return [
+  {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, p:x.prev.turnos, fmt:v => v + ' %', velia:frasesVelia[dias][0], icono:'reloj'},
+  {nombre:'Incidencias abiertas', cifra:String(x.inc.at(-1)), d:x.d[1], cls:x.d[1] <= 0 ? 'bien' : 'mal', suf:'', col:'#0F3D95', s:x.inc, p:x.prev.inc, fmt:v => v + (v === 1 ? ' abierta' : ' abiertas'), velia:frasesVelia[dias][1], icono:'tend'},
+  {nombre:'Resúmenes completados', cifra:x.res.at(-1) + '%', d:x.d[2], cls:'azul', suf:'%', col:'#0F3D95', s:x.res, p:x.prev.res, fmt:v => v + ' %', velia:frasesVelia[dias][2], icono:'cuadro'},
+]; };
+const cabMetrica = k => `<div class="metrica-nombre">${esc(k.nombre)}</div>
+  <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ ' : ''}${k.d}${k.suf}</span></div>`;
+const lineaVelia = k => `<div class="velia-linea"><span class="icono-ia">${ic(k.icono)}</span><span>${esc(k.velia)}</span></div>`;
+const columnas = (xs, W, textos) => xs.map((x, i) => { const a = i === 0 ? 0 : (xs[i - 1] + x) / 2, b = i === xs.length - 1 ? W : (xs[i + 1] + x) / 2;
+  return `<span class="col-h" data-t="${esc(textos[i])}" data-x="${x / W * 100}" style="left:${a / W * 100}%;width:${(b - a) / W * 100}%"></span>`; }).join('');
+const activarTips = () => document.querySelectorAll('#metricas .grafica-v').forEach(g => {
+  const tip = g.querySelector('.tip');
+  g.querySelectorAll('[data-t]').forEach(c => c.addEventListener('mouseenter', () => {
+    g.querySelectorAll('.col-act').forEach(z => z.classList.remove('col-act')); c.classList.add('col-act');
+    tip.textContent = c.dataset.t; tip.style.left = c.dataset.x + '%'; tip.style.display = 'block';
+  }));
+  g.addEventListener('mouseleave', () => { tip.style.display = 'none'; g.querySelectorAll('.col-act').forEach(z => z.classList.remove('col-act')); });
+});
+/* B · Barras frente al periodo anterior (las barras empiezan en cero) */
+const pintarB = dias => {
+  const x = datos[dias], W = 300, H = 110, n = x.etq.length;
+  $('#metricas').className = 'metricas';
+  $('#metricas').innerHTML = metricasDe(dias).map(k => {
+    const max = Math.max(...k.s, ...k.p) * 1.08, gw = (W - 16) / n, bw = Math.min(14, gw * .3);
+    const xs = k.s.map((_, i) => 8 + gw * i + gw / 2);
+    const barras = k.s.map((v, i) => { const hp = k.p[i] / max * (H - 14), hc = v / max * (H - 14);
+      return `<rect x="${xs[i] - bw - 1}" y="${H - hp}" width="${bw}" height="${hp}" rx="3" fill="#D9DCE6"/><rect x="${xs[i] + 1}" y="${H - hc}" width="${bw}" height="${hc}" rx="3" fill="${k.col}"/>`; }).join('');
+    const textos = k.s.map((v, i) => `${x.etq[i]} · ${k.fmt(v)} (${nombrePrev[dias]}: ${k.fmt(k.p[i])})`);
+    return `<div class="metrica">${cabMetrica(k)}
+      <div class="leyenda-g"><span><i style="background:${k.col}"></i>Este periodo</span><span><i style="background:#D9DCE6"></i>${nombrePrev[dias][0].toUpperCase() + nombrePrev[dias].slice(1)}</span></div>
+      <div class="grafica-v" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(k.nombre)} frente al ${nombrePrev[dias]}">${barras}</svg>${columnas(xs, W, textos)}<span class="tip"></span></div>
+      ${lineaVelia(k)}</div>`;
+  }).join('');
+  activarTips();
+};
+/* C · Con objetivo y desglose por planta */
+const pintarC = dias => {
+  const x = datos[dias], W = 300, H = 96, P = 8, n = x.etq.length;
+  $('#metricas').className = 'metricas';
+  $('#metricas').innerHTML = metricasDe(dias).map((k, mi) => {
+    const o = objetivos[mi], min = Math.min(...k.s, o.v) - 1, max = Math.max(...k.s, o.v) + 1;
+    const y = v => H - P - (v - min) / (max - min) * (H - 2 * P);
+    const xs = k.s.map((_, i) => P + i * (W - 2 * P) / (n - 1)), linea = k.s.map((v, i) => xs[i] + ',' + y(v)).join(' ');
+    const ult = k.s.at(-1), ok = o.tipo === 'min' ? ult >= o.v : ult <= o.v;
+    const dif = Math.abs(ult - o.v), estado = ok ? 'Cumple el objetivo' : (o.tipo === 'min' ? `Faltan ${dif} puntos` : `${dif} por encima`);
+    const textos = k.s.map((v, i) => `${x.etq[i]} · ${k.fmt(v)}`);
+    return `<div class="metrica">${cabMetrica(k)}
+      <div class="objetivo-fila"><span class="pild ${ok ? 'pild-verde' : 'pild-ambar'}">${estado}</span><span class="nota">${o.txt}</span></div>
+      <div class="grafica-v" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(k.nombre)} y su objetivo">
+        <line x1="0" x2="${W}" y1="${y(o.v)}" y2="${y(o.v)}" stroke="#747683" stroke-dasharray="4 4" class="ns"/>
+        <polyline points="${linea}" stroke="${k.col}" class="ns" fill="none" stroke-width="2"/></svg>
+        <span class="etq-obj" style="top:${y(o.v) / H * 100}%">objetivo</span>${columnas(xs, W, textos)}<span class="tip"></span></div>
+      <button class="ver ver-planta" data-planta="${mi}" aria-expanded="false">Ver por planta ⌄</button>
+      <ul class="lista-planta" id="planta${mi}" hidden>${plantas[mi].map(p => `<li>${p[0]}<b>${p[1]}</b></li>`).join('')}</ul>
+      ${lineaVelia(k)}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-planta]').forEach(b => b.addEventListener('click', () => {
+    const l = document.getElementById('planta' + b.dataset.planta), a = !l.hidden; l.hidden = a; b.setAttribute('aria-expanded', !a); b.textContent = a ? 'Ver por planta ⌄' : 'Ocultar por planta ⌃';
+  }));
+  activarTips();
+};
+/* D · Una gráfica grande: las cifras son el selector y lo que hizo Velia va marcado sobre la línea */
+const pintarD = dias => {
+  const x = datos[dias], ms = metricasDe(dias), k = ms[metD], W = 900, H = 200, P = 24, n = x.etq.length;
+  const min = Math.min(...k.s) - 1, max = Math.max(...k.s) + 1, y = v => H - P - (v - min) / (max - min) * (H - 2 * P);
+  const xs = k.s.map((_, i) => 40 + i * (W - 80) / (n - 1)), linea = k.s.map((v, i) => xs[i] + ',' + y(v)).join(' ');
+  const marcas = marcasVelia[dias][metD];
+  $('#metricas').className = 'metricas metricas-d';
+  $('#metricas').innerHTML = `
+    <div class="tiles-d" role="tablist" aria-label="Elige qué ver">${ms.map((m, i) => `<button role="tab" aria-selected="${i === metD}" class="tile-d ${i === metD ? 'on' : ''}" data-met="${i}">${cabMetrica(m)}</button>`).join('')}</div>
+    <div class="metrica metrica-d">
+      <div class="grafica-v" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Evolución de ${esc(k.nombre)}">
+        ${[0, 1, 2].map(j => `<line x1="0" x2="${W}" y1="${P + j * (H - 2 * P) / 2}" y2="${P + j * (H - 2 * P) / 2}" stroke="#E5E7EE" class="ns"/>`).join('')}
+        <polygon points="${xs[0]},${H - P} ${linea} ${xs[n - 1]},${H - P}" fill="${k.col}" opacity=".07"/>
+        <polyline points="${linea}" stroke="${k.col}" fill="none" stroke-width="2.5" class="ns"/></svg>
+        ${marcas.map(mk => `<span class="marca-velia" style="left:${xs[mk.i] / W * 100}%;top:${y(k.s[mk.i]) / H * 100}%" aria-hidden="true">${ic('chispa')}</span>`).join('')}
+        ${columnas(xs, W, k.s.map((v, i) => `${x.etq[i]} · ${k.fmt(v)}${marcas.filter(mk => mk.i === i).map(mk => ' · ' + mk.t).join('')}`))}<span class="tip"></span></div>
+      <div class="ejes-d">${x.etq.map(e => `<span>${esc(e)}</span>`).join('')}</div>
+      <div class="leyenda-g" style="margin-top:4px"><span><i style="background:#6D28D9;border-radius:99px"></i>Lo que hizo Velia ese día (pasa el ratón)</span></div>
+      ${lineaVelia(k)}
+    </div>`;
+  document.querySelectorAll('[data-met]').forEach(b => b.addEventListener('click', () => { metD = Number(b.dataset.met); pintarD(diasAct); }));
+  activarTips();
+};
+const pintar = dias => { diasAct = dias; $('#turnosAhorrados').textContent = datos[dias].ah; ({A:pintarA, B:pintarB, C:pintarC, D:pintarD})[varGraf](dias); };
 pintar(7);
 document.querySelectorAll('#periodo button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#periodo button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -906,6 +1032,17 @@ document.querySelectorAll('[data-detalle]').forEach(b => b.addEventListener('cli
     <div class="bloque"><span class="bloque-tit" style="color:var(--ia)">Preparado por Velia</span><ul><li>Resumen semanal de Planta 1, listo</li><li>2 borradores para familias</li></ul><a href="#" data-proto>Revisar →</a></div>
     <p class="nota"><span class="pild pild-gris">Ejemplo</span> Resumen generado con los registros del turno. Tú decides qué se envía.</p>`;
   $('#panel').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#cerrarPanel').focus();
+}));
+const notasGraf = {
+  A: {t:'Gráficas A · Líneas con detalle (tu frame)', c:'<p style="margin:4px 0 0">«¿Hacia dónde va?» Tendencia de un vistazo y el dato de cada día al pasar el ratón.</p><ul><li><b>A favor:</b> ligera, se lee rápido.</li><li><b>En contra:</b> tres gráficas pequeñas; no dice si el dato es bueno o malo.</li></ul>'},
+  B: {t:'Gráficas B · Barras frente al periodo anterior', c:'<p style="margin:4px 0 0">«¿Voy mejor que la semana pasada?» Cada día, este periodo frente al anterior.</p><ul><li><b>A favor:</b> la comparación es directa.</li><li><b>En contra:</b> las barras empiezan en cero (si no, engañan), así que entre 80 % y 84 % apenas se ve diferencia. Mejor para cifras pequeñas como las incidencias.</li></ul>'},
+  C: {t:'Gráficas C · Con objetivo', c:'<p style="margin:4px 0 0">«¿Llego a donde quiero?» Línea de objetivo, cuánto falta y desglose por planta.</p><ul><li><b>A favor:</b> convierte el dato en decisión, y encaja con los objetivos de calidad de la UNE.</li><li><b>En contra:</b> hay que definir objetivos con cada residencia (los de aquí son de ejemplo).</li></ul>'},
+  D: {t:'Gráficas D · Una gráfica grande <span class="pild pild-verde">Recomendada</span>', c:'<p style="margin:4px 0 0">«¿Qué ha pasado y por qué?» Las tres cifras son el selector; una sola gráfica ancha con lo que hizo Velia marcado en el día en que pasó.</p><ul><li><b>A favor:</b> integra el valor de Velia en el dato (lo que pidió Pablo) y se lee mucho mejor.</li><li><b>En contra:</b> solo se ve una cifra a la vez en grande.</li></ul>'},
+};
+document.querySelectorAll('#grupoGraf button').forEach(b => b.addEventListener('click', () => {
+  varGraf = b.dataset.graf; document.querySelectorAll('#grupoGraf button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  pintar(diasAct); $('#notaTit').innerHTML = notasGraf[varGraf].t; $('#notaCuerpo').innerHTML = notasGraf[varGraf].c;
+  $('#t-como').scrollIntoView({behavior:'smooth', block:'start'});
 }));
 $('#plegarNota').addEventListener('click', () => { const n = $('#notaCab'); n.dataset.plegada = n.dataset.plegada !== 'true'; });
 document.body.dataset.estado = 'normal';
