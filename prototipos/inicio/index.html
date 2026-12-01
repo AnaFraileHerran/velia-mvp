@@ -553,20 +553,20 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
             <h1>Equipo <span class="ayuda" tabindex="0" data-tip="Quién trabaja en la residencia, quién está hoy y su acceso a Velia" style="width:20px;height:20px;border:1.5px solid var(--gris);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris)">?</span> <span class="pild pild-azul" id="totalEquipo"></span></h1>
             <p class="sub" id="subEquipo"></p>
           </div>
-          <!-- Pablo: crear en bloque desde un documento con todo el equipo -->
-          <div class="acciones"><button class="boton boton-borde" id="botonImportar"><svg class="i" style="width:15px;height:15px"><use href="#i-cuadro"/></svg>Importar desde un documento</button></div>
         </div>
         <!-- Espacio de Velia para lo general de la sección (Pablo), no para sugerencias de un caso -->
         <button class="priorizado" data-desplegable="listaEquipo" aria-expanded="true" aria-controls="listaEquipo">
           <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
           <b>Velia ha preparado</b>
-          <span class="pild pild-ia">2 avisos</span>
-          <span>Inés Navarro no puede entrar · 1 primer acceso pendiente</span>
+          <span class="pild pild-ia" id="cuentaVeliaEq">2 avisos · 1 sugerencia</span>
+          <span id="textoVeliaEq">Inés Navarro no puede entrar · 1 primer acceso pendiente · ¿Subes tu Excel?</span>
           <span class="desplegar"><span data-texto>Plegar</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></span>
         </button>
         <div class="lista-ia" id="listaEquipo" data-abierto="true">
           <div class="fila-ia"><svg class="i" style="color:var(--rojo)"><use href="#i-escudo"/></svg><span class="texto"><b style="font-weight:500">Inés Navarro no puede entrar.</b> Avisó a las 14:52 desde la tablet de Planta 2. Ana Torres, responsable de turno, no lo ha resuelto en 15 minutos.</span><button class="boton boton-primario" data-restablecer="ines">Restablecer PIN</button></div>
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-equipo"/></svg><span class="texto">Laura Méndez se dio de alta hace 2 días y aún no ha entrado en Velia. Recuérdale que en la tablet pulse «Es mi primer día».</span><button class="boton boton-borde" data-ficha="laura">Ver ficha</button></div>
+          <!-- Sugerencia inteligente: solo mientras el equipo está por montar; «Ahora no» la quita y no vuelve -->
+          <div class="fila-ia" id="sugImportar"><span class="ia-punto" style="width:24px;height:24px"><svg class="i" style="width:13px;height:13px"><use href="#i-chispa"/></svg></span><span class="texto"><b style="font-weight:500">¿Tienes a tu equipo en un Excel?</b> Súbelo tal como lo tienes y relleno las fichas por ti. Tú revisas antes de guardar.</span><button class="boton boton-borde" id="botonImportar">Subir Excel</button><button class="ver" id="sugAhoraNo" style="margin-left:4px">Ahora no</button></div>
         </div>
       </section>
 
@@ -1000,6 +1000,7 @@ const pintarFicha = id => {
 
 /* Añadir persona y Editar datos: panel lateral (Figma 68:22494) */
 const formPersona = (p, editar) => `
+  ${editar ? '' : '<p class="nota" style="margin:0;font-size:14px">¿Son varias personas? <button class="ver" style="display:inline" data-importar>Sube un Excel y Velia las añade</button></p>'}
   <div class="info-velia"><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span>${editar ? 'Los cambios quedan registrados con la fecha y quién los hizo.' : 'El primer día, pulsa «Es mi primer día» en la tablet o el móvil y crea su PIN. No hace falta que le mandes nada.'}</span></div>
   <label class="campo">Nombre y apellidos<input value="${p ? esc(p.n) : ''}" placeholder="Por ejemplo, Laura Méndez García"></label>
   <div class="campos-2"><label class="campo">Rol<select><option>Auxiliar de geriatría</option><option>Enfermería</option><option>Medicina</option>${tabsE.filter(t => t[0].startsWith('r-')).map(t => `<option>${esc(t[1])}</option>`).join('')}<option>Otro</option></select></label><label class="campo">Planta o área<select><option>Planta 1</option><option>Planta 2</option><option>General</option></select></label></div>
@@ -1072,6 +1073,8 @@ const vistaPreviaImportar = () => {
   abrirPanelPie('Importar 5 personas', null);
 };
 $('#botonImportar').addEventListener('click', abrirImportar);
+document.addEventListener('click', e => { if (e.target.closest('[data-importar]')) abrirImportar(); });
+$('#sugAhoraNo').addEventListener('click', () => { $('#sugImportar').remove(); $('#cuentaVeliaEq').textContent = '2 avisos'; $('#textoVeliaEq').textContent = 'Inés Navarro no puede entrar · 1 primer acceso pendiente'; });
 /* Restablecer PIN (desde el aviso, la fila, el menú «…» o la ficha) */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-restablecer]'); if (!b) return;
