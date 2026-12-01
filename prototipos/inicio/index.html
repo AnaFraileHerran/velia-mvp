@@ -368,6 +368,45 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .franja-fija{border-radius:16px;background:#F7F8FB;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:1100px){.tabla-eq .col-sec{display:none}}
+/* Indicadores (Calidad y auditoría) */
+.ind-barra{display:flex;align-items:center;gap:12px;padding:0 20px 16px}
+.ind-barra .segmentado{margin-left:0}
+.ind-barra .boton{margin-left:auto}
+.segmentado button{white-space:nowrap}
+.ind-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 20px}
+.ind-tiles .tile-d{gap:8px}
+.ind-tiles .tile-d .pild{align-self:flex-start}
+.ind-detalle{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:20px}
+.ind-grafica{position:relative;height:240px;margin:28px 0 0 44px}
+.ind-grafica svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ind-grafica polyline{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ind-grafica .area-g{stroke:none;opacity:.07}
+.ind-linea-y{position:absolute;left:0;right:0;border-top:1px solid #EEF0F4}
+.ind-linea-y span{position:absolute;right:calc(100% + 10px);top:-8px;white-space:nowrap;font-size:11px;color:var(--gris2);font-weight:400}
+.ind-objetivo{position:absolute;left:0;right:0;border-top:1.5px dashed #9AA0AD}
+.ind-objetivo span{position:absolute;left:8px;bottom:4px;font-size:12px;color:var(--gris);font-weight:500;background:#fff;padding:0 4px}
+.ind-punto{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:99px;background:#fff;border:2px solid var(--azul);cursor:default}
+.ind-punto.ultimo{width:12px;height:12px;margin:-6px 0 0 -6px}
+.ind-punto .tip{top:-34px;left:50%}
+.ind-punto:hover .tip,.ind-punto:focus .tip{display:block}
+.ind-ejes{position:relative;height:20px;margin:10px 0 0 44px}
+.ind-ejes span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--gris2);font-weight:400;white-space:nowrap}
+.ind-lado{display:flex;flex-direction:column;gap:12px}
+.caja-gris{background:#F7F8FB;border-radius:16px;padding:14px 16px}
+.caja-gris h3{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--tinta)}
+.caja-gris p{margin:0;font-size:13px;color:var(--gris);font-weight:400;line-height:1.5}
+.barra-planta{display:grid;grid-template-columns:64px minmax(0,1fr) 74px;align-items:center;gap:10px;width:100%;padding:8px;border-radius:10px;font-size:13px;text-align:left;color:var(--tinta)}
+.barra-planta:hover{background:#fff}
+.barra-planta[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px var(--azul-l)}
+.barra-planta .pista{height:8px;border-radius:99px;background:#E5E7EE;position:relative;overflow:hidden}
+.barra-planta .relleno{position:absolute;top:0;bottom:0;left:0;border-radius:99px}
+.barra-planta .valor{text-align:right;font-weight:500}
+.ind-velia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 20px 20px}
+.ind-velia .velia-linea{margin-top:0}
+.tabla-eq .estado-reg{display:inline-flex}
+.tabla-eq td.col-fin{text-align:right;white-space:nowrap}
+.tabla-eq .vacio-tabla td{text-align:center;color:var(--gris);padding:24px}
+@media(max-width:1100px){.ind-detalle{grid-template-columns:minmax(0,1fr)}.ind-velia,.ind-tiles{grid-template-columns:minmax(0,1fr)}}
 /* Versiones de gráficas */
 .grafica-v{position:relative;margin-top:6px}
 .grafica-v svg{width:100%;height:100%;display:block;overflow:visible}
@@ -443,7 +482,7 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
       <a href="#inicio" id="navInicio" aria-current="page"><svg class="i"><use href="#i-casa"/></svg>Inicio</a>
       <a href="#equipo" id="navEquipo"><svg class="i"><use href="#i-equipo"/></svg>Equipo</a>
       <a href="#" data-proto><svg class="i"><use href="#i-res"/></svg>Residentes</a>
-      <a href="#" data-proto><svg class="i"><use href="#i-escudo"/></svg>Calidad y auditoría</a>
+      <a href="#indicadores" id="navCalidad"><svg class="i"><use href="#i-escudo"/></svg>Calidad y auditoría</a>
       <a href="#" data-proto><svg class="i"><use href="#i-corazon"/></svg>Familias</a>
       <a href="#" data-proto><svg class="i"><use href="#i-edificio"/></svg>Mi residencia</a>
       <a href="#" data-proto><svg class="i"><use href="#i-ayuda"/></svg>Ayuda</a>
@@ -590,7 +629,7 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
           <div class="segmentado" role="group" aria-label="Periodo" id="periodo">
             <button aria-pressed="true" data-d="7">7 días</button><button aria-pressed="false" data-d="30">30 días</button><button aria-pressed="false" data-d="90">90 días</button>
           </div>
-          <a href="#" class="ver" style="margin-left:12px" data-proto>Ver indicadores <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
+          <a href="#indicadores" class="ver" style="margin-left:12px" id="verIndicadores">Ver indicadores <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
         </div>
         <div class="metricas" id="metricas"></div>
         <p class="pie-velia">Lo que ha hecho Velia se calcula con los registros del periodo. <span class="pild pild-ia" style="margin-left:auto"><svg class="i" style="width:12px;height:12px"><use href="#i-rayo"/></svg> <span id="turnosAhorrados">≈ 1 turno ahorrado</span></span></p>
@@ -641,6 +680,49 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
     </main>
 
     <!-- ===================== FICHA DE UNA PERSONA (Figma 68:22697) ===================== -->
+    <!-- ===================== INDICADORES (Calidad y auditoría) · desde «Ver indicadores» del Inicio ===================== -->
+    <main class="lienzo vista" id="viewIndicadores" hidden>
+      <nav class="migas" aria-label="Migas de pan"><a href="#inicio"><svg class="i" style="width:16px;height:16px;transform:rotate(180deg)"><use href="#i-flecha"/></svg>Volver a Inicio</a><span>/</span><span>Calidad y auditoría</span><span>/</span><span style="color:var(--tinta)">Indicadores</span></nav>
+      <section class="tarjeta">
+        <div class="cab-pagina">
+          <div>
+            <h1>Indicadores <span class="pild pild-gris" tabindex="0" data-tip="Son datos de ejemplo hasta comprobar que se calculan bien con los registros de las auxiliares.">Ejemplo</span></h1>
+            <p class="sub">Se calculan con lo que registran las auxiliares en cada turno. Son la evidencia para la auditoría UNE 158101.</p>
+          </div>
+        </div>
+        <div class="ind-barra">
+            <div class="segmentado" role="group" aria-label="Periodo" id="indPeriodo"><button data-d="7">7 días</button><button data-d="30">30 días</button><button data-d="90">90 días</button></div>
+            <div class="segmentado" role="group" aria-label="Planta" id="indPlanta"><button data-p="todas">Todas</button><button data-p="Planta 1">Planta 1</button><button data-p="Planta 2">Planta 2</button></div>
+            <button class="boton boton-borde" data-proto><svg class="i" style="width:16px;height:16px"><use href="#i-cuadro"/></svg>Exportar para la auditoría</button>
+        </div>
+        <div class="ind-tiles" role="tablist" aria-label="Indicador" id="indTiles"></div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="indTitulo">
+        <div class="cab"><span class="icono-c" id="indIcono"></span><h2 id="indTitulo"></h2><span class="nota" id="indNotaPeriodo" style="margin-left:auto"></span></div>
+        <div class="ind-detalle">
+          <div>
+            <div class="ind-grafica" id="indGrafica"></div>
+            <div class="ind-ejes" id="indEjes"></div>
+          </div>
+          <div class="ind-lado">
+            <div class="caja-gris"><h3>Cómo se calcula</h3><p id="indCalculo"></p></div>
+            <div class="caja-gris"><h3>Por planta</h3><p style="margin-bottom:8px">Pulsa una planta para ver solo sus registros.</p><div id="indPlantas"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="indRegTitulo">
+        <div class="cab"><span class="icono-c"><svg class="i"><use href="#i-cuadro"/></svg></span><h2 id="indRegTitulo"></h2><span class="nota" id="indRegNota" style="margin-left:auto"></span></div>
+        <table class="tabla-eq" id="indTabla"></table>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="indVeliaTitulo">
+        <div class="cab"><span class="icono-c" style="background:var(--ia-s);color:var(--ia)"><svg class="i"><use href="#i-chispa"/></svg></span><h2 id="indVeliaTitulo">Lo que ha hecho Velia</h2><span class="nota" style="margin-left:auto">Separado de los indicadores de calidad</span></div>
+        <div class="ind-velia" id="indVelia"></div>
+      </section>
+    </main>
+
     <main class="lienzo vista" id="viewFicha" hidden>
       <nav class="migas" aria-label="Migas de pan"><a href="#equipo"><svg class="i" style="width:16px;height:16px;transform:rotate(180deg)"><use href="#i-flecha"/></svg>Volver a Equipo</a><span>/</span><span id="migaNombre"></span></nav>
       <section class="tarjeta">
@@ -867,11 +949,11 @@ const pintarA = dias => {
   const x = datos[dias];
   $('#metricas').className = 'metricas';
   const m = [
-    {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, fmt:v => v + '%',
+    {nombre:'Turnos completos', cifra:x.turnos.at(-1) + ' %', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:' %', col:'#15803D', s:x.turnos, fmt:v => v + ' %',
      velia:frasesVelia[dias][0], icono:'reloj'},
     {nombre:'Incidencias abiertas', cifra:String(x.inc.at(-1)), d:x.d[1], cls:x.d[1] <= 0 ? 'bien' : 'mal', suf:'', col:'#0F3D95', s:x.inc, fmt:v => v + ' abiertas',
      velia:frasesVelia[dias][1], icono:'tend'},
-    {nombre:'Resúmenes completados', cifra:x.res.at(-1) + '%', d:x.d[2], cls:'azul', suf:'%', col:'#0F3D95', s:x.res, fmt:v => v + '%',
+    {nombre:'Resúmenes completados', cifra:x.res.at(-1) + ' %', d:x.d[2], cls:'azul', suf:' %', col:'#0F3D95', s:x.res, fmt:v => v + ' %',
      velia:frasesVelia[dias][2], icono:'cuadro'},
   ];
   $('#metricas').innerHTML = m.map((k, i) => {
@@ -880,7 +962,7 @@ const pintarA = dias => {
     const linea = pts.map(p => p.join(',')).join(' ');
     return `<div class="metrica">
       <div class="metrica-nombre">${esc(k.nombre)}</div>
-      <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ ' : ''}${k.d}${k.suf}</span></div>
+      <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ −' : ''}${Math.abs(k.d)}${k.suf}</span></div>
       <div class="grafica" data-g="${i}" data-vals="${k.s.map(k.fmt).join('|')}" data-etq="${x.etq.join('|')}" data-xs="${pts.map(p => p[0]).join(',')}">
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Evolución de ${esc(k.nombre)}">
           <line class="base" x1="0" y1="${H - 4}" x2="${W}" y2="${H - 4}"/>
@@ -920,12 +1002,12 @@ const marcasVelia = {
 };
 let varGraf = 'A', diasAct = 7, metD = 0;
 const metricasDe = dias => { const x = datos[dias]; return [
-  {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, p:x.prev.turnos, fmt:v => v + ' %', velia:frasesVelia[dias][0], icono:'reloj'},
+  {nombre:'Turnos completos', cifra:x.turnos.at(-1) + ' %', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:' %', col:'#15803D', s:x.turnos, p:x.prev.turnos, fmt:v => v + ' %', velia:frasesVelia[dias][0], icono:'reloj'},
   {nombre:'Incidencias abiertas', cifra:String(x.inc.at(-1)), d:x.d[1], cls:x.d[1] <= 0 ? 'bien' : 'mal', suf:'', col:'#0F3D95', s:x.inc, p:x.prev.inc, fmt:v => v + (v === 1 ? ' abierta' : ' abiertas'), velia:frasesVelia[dias][1], icono:'tend'},
-  {nombre:'Resúmenes completados', cifra:x.res.at(-1) + '%', d:x.d[2], cls:'azul', suf:'%', col:'#0F3D95', s:x.res, p:x.prev.res, fmt:v => v + ' %', velia:frasesVelia[dias][2], icono:'cuadro'},
+  {nombre:'Resúmenes completados', cifra:x.res.at(-1) + ' %', d:x.d[2], cls:'azul', suf:' %', col:'#0F3D95', s:x.res, p:x.prev.res, fmt:v => v + ' %', velia:frasesVelia[dias][2], icono:'cuadro'},
 ]; };
 const cabMetrica = k => `<div class="metrica-nombre">${esc(k.nombre)}</div>
-  <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ ' : ''}${k.d}${k.suf}</span></div>`;
+  <div class="metrica-fila"><span class="metrica-cifra">${esc(k.cifra)}</span><span class="delta ${k.cls}">${k.d > 0 ? '↑ +' : k.d < 0 ? '↓ −' : ''}${Math.abs(k.d)}${k.suf}</span></div>`;
 const lineaVelia = k => `<div class="velia-linea"><span class="icono-ia">${ic(k.icono)}</span><span>${esc(k.velia)}</span></div>`;
 const columnas = (xs, W, textos) => xs.map((x, i) => { const a = i === 0 ? 0 : (xs[i - 1] + x) / 2, b = i === xs.length - 1 ? W : (xs[i + 1] + x) / 2;
   return `<span class="col-h" data-t="${esc(textos[i])}" data-x="${x / W * 100}" style="left:${a / W * 100}%;width:${(b - a) / W * 100}%"></span>`; }).join('');
@@ -1089,7 +1171,7 @@ const elegirCab = c => {
     const h = alturaDe(id);
     $('#medida').textContent = c === 'F' ? `Ocupa ${h} px` : `Ocupa ${h} px · Figma ${alturaFigma} px (${h - alturaFigma > 0 ? '+' : ''}${h - alturaFigma} px)`;
   });
-  if (!location.hash.startsWith('#equipo') && !location.hash.startsWith('#buscador')) { try { history.replaceState(null, '', '#cabecera-' + c); } catch (err) {} }
+  if (!location.hash.startsWith('#equipo') && !location.hash.startsWith('#buscador') && !location.hash.startsWith('#indicadores')) { try { history.replaceState(null, '', '#cabecera-' + c); } catch (err) {} }
 };
 document.querySelectorAll('#grupoCab button').forEach(b => b.addEventListener('click', () => elegirCab(b.dataset.cab)));
 document.querySelectorAll('#grupoEstado button').forEach(b => b.addEventListener('click', () => {
@@ -1340,15 +1422,138 @@ document.querySelectorAll('[data-desplegable]').forEach(b => b.addEventListener(
   l.dataset.abierto = !a; b.setAttribute('aria-expanded', !a); b.querySelector('[data-texto]').textContent = a ? 'Desplegar' : 'Plegar';
 }));
 
+
+/* ===== Indicadores (Calidad y auditoría) ===== */
+const indIds = ['turnos', 'incidencias', 'resumenes'];
+const indDef = {
+  turnos: {nombre:'Turnos completos', icono:'reloj', serie:'turnos', pct:true, obj:objetivos[0],
+    calculo:'Turnos en los que se registraron las 7 categorías de cada residente, entre todos los turnos del periodo. Un turno cuenta como completo aunque el registro sea «Sin novedad».',
+    regTitulo:'Turnos incompletos', regNota:'Lo que falta registrar en cada uno',
+    cols:['Turno','Planta','Registró','Qué falta',''],
+    filas:[
+      ['Ayer · Noche','Planta 2','Carlos Ruiz','Descanso de 3 residentes'],
+      ['Dom 29 nov. · Tarde','Planta 2','Inés Navarro','Ánimo e Higiene de 2 residentes'],
+      ['Sáb 28 nov. · Noche','Planta 2','Carlos Ruiz','Descanso de 1 residente'],
+      ['Jue 26 nov. · Mañana','Planta 1','Amelia Domínguez','Alimentación e hidratación de 1 residente'],
+      ['Mar 24 nov. · Tarde','Planta 1','Andrea Morales','Movilidad de 2 residentes'],
+      ['Lun 23 nov. · Tarde','Planta 2','Inés Navarro','Higiene de 1 residente'],
+    ], accion:'Ver turno'},
+  incidencias: {nombre:'Incidencias abiertas', icono:'tend', serie:'inc', pct:false, obj:objetivos[1],
+    calculo:'Incidencias registradas que aún no tienen cierre: falta una acción, una revisión o avisar a la familia. Cuantas menos, mejor.',
+    regTitulo:'Incidencias abiertas', regNota:'Las más antiguas primero',
+    cols:['Incidencia','Residente','Planta','Desde','Qué falta',''],
+    filas:[
+      ['Rechazo de la cena','Antonio Gil','Planta 2','Vie 27 nov.','Revisar con la familia'],
+      ['Sujeción sin motivo registrado','Francisco Moreno','Planta 2','Sáb 28 nov.','Registrar el motivo'],
+      ['Caída en el baño','Pilar Navarro','Planta 2','Dom 29 nov.','Revisar el plan de cuidados'],
+      ['Caída leve en el pasillo','Carmen Ruiz','Planta 1','Ayer 18:10','Avisar a la familia'],
+    ], accion:'Ver incidencia'},
+  resumenes: {nombre:'Resúmenes completados', icono:'cuadro', serie:'res', pct:true, obj:objetivos[2],
+    calculo:'Resúmenes semanales para las familias revisados y enviados, entre los residentes con familia en Velia. Velia los prepara con el registro y tú los revisas.',
+    regTitulo:'Resúmenes por revisar', regNota:'Velia los ha preparado; falta que los revises',
+    cols:['Residente','Familia','Planta','Semana','Estado',''],
+    filas:[
+      ['Pilar Navarro','Javier Navarro (hijo)','Planta 2','23 – 29 nov.','Por revisar'],
+      ['Francisco Moreno','Elena Moreno (hija)','Planta 2','23 – 29 nov.','Por revisar'],
+      ['Antonio Gil','Rosa Gil (esposa)','Planta 2','23 – 29 nov.','Por revisar'],
+      ['Carmen Ruiz','Lucía Ruiz (hija)','Planta 1','23 – 29 nov.','Por revisar'],
+    ], accion:'Revisar resumen'},
+};
+const indAjuste = {turnos:{'Planta 1':3,'Planta 2':-3}, res:{'Planta 1':4,'Planta 2':-4}};
+let indAct = 'turnos', indDias = 7, indPlantaAct = 'todas';
+const serieInd = (id, dias, planta) => {
+  const d = indDef[id], base = datos[dias][d.serie];
+  if (planta === 'todas') return base;
+  if (d.serie === 'inc') return base.map(v => planta === 'Planta 1' ? Math.round(v * .25) : v - Math.round(v * .25));
+  return base.map(v => Math.min(100, v + indAjuste[d.serie][planta]));
+};
+const fmtInd = (id, v) => indDef[id].pct ? v + ' %' : v + (v === 1 ? ' abierta' : ' abiertas');
+const cumple = (id, v) => { const o = indDef[id].obj; return o.tipo === 'min' ? v >= o.v : v <= o.v; };
+const objTexto = id => { const o = indDef[id].obj; return o.tipo === 'min' ? `objetivo ${o.v} %` : `objetivo: ${o.v} o menos`; };
+const periodoTexto = d => ({7:'últimos 7 días', 30:'últimos 30 días', 90:'últimos 90 días'})[d];
+const pintarIndicadores = (id, d) => {
+  if (indIds.includes(id)) indAct = id;
+  if ([7, 30, 90].includes(Number(d))) indDias = Number(d);
+  const x = datos[indDias], def = indDef[indAct];
+  document.querySelectorAll('#indPeriodo button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.d) === indDias));
+  document.querySelectorAll('#indPlanta button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === indPlantaAct));
+  // Selector de indicador
+  $('#indTiles').innerHTML = indIds.map((k, i) => {
+    const s = serieInd(k, indDias, indPlantaAct), v = s.at(-1), dlt = v - s[0], ok = cumple(k, v);
+    const bueno = indDef[k].obj.tipo === 'min' ? dlt >= 0 : dlt <= 0;
+    return `<button role="tab" aria-selected="${k === indAct}" class="tile-d ${k === indAct ? 'on' : ''}" data-ind="${k}">
+      <span class="metrica-nombre">${esc(indDef[k].nombre)}</span>
+      <span class="metrica-fila"><span class="metrica-cifra">${esc(indDef[k].pct ? v + ' %' : String(v))}</span><span class="delta ${bueno ? 'bien' : 'mal'}">${dlt > 0 ? '↑ +' : dlt < 0 ? '↓ −' : ''}${Math.abs(dlt)}${indDef[k].pct ? ' %' : ''}</span></span>
+      <span class="pild ${ok ? 'pild-verde' : 'pild-ambar'}">${ok ? 'Cumple el ' : 'No llega al '}${esc(objTexto(k))}</span>
+    </button>`;
+  }).join('');
+  // Detalle
+  $('#indIcono').innerHTML = ic(def.icono);
+  $('#indTitulo').textContent = def.nombre + (indPlantaAct === 'todas' ? '' : ' · ' + indPlantaAct);
+  $('#indNotaPeriodo').textContent = 'Evolución en los ' + periodoTexto(indDias);
+  const s = serieInd(indAct, indDias, indPlantaAct), o = def.obj.v, n = s.length;
+  let lo = Math.min(...s, o), hi = Math.max(...s, o);
+  const paso = def.pct ? Math.max(5, Math.ceil((hi - lo + 4) / 4 / 5) * 5) : Math.max(1, Math.ceil((hi - lo + 2) / 4));
+  lo = def.pct ? Math.max(0, Math.floor((lo - paso / 2) / paso) * paso) : 0; hi = lo + paso * 4;
+  while (hi < Math.max(...s, o) + paso / 3) { lo += 0; hi += paso; }
+  const yPct = v => (1 - (v - lo) / (hi - lo)) * 100, xPct = j => 3 + j / (n - 1) * 94;
+  const col = cumple(indAct, s.at(-1)) ? '#15803D' : '#0F3D95';
+  const pts = s.map((v, j) => `${xPct(j) * 10},${yPct(v) * 2.4}`).join(' ');
+  const guias = []; for (let g = lo; g <= hi; g += paso) guias.push(g);
+  $('#indGrafica').innerHTML = `
+    ${guias.map(g => `<div class="ind-linea-y" style="top:${yPct(g)}%"><span>${g}${def.pct ? ' %' : ''}</span></div>`).join('')}
+    <div class="ind-objetivo" style="top:${yPct(o)}%"><span>${def.obj.tipo === 'min' ? 'Objetivo ' + o + ' %' : 'Objetivo: ' + o + ' o menos'}</span></div>
+    <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+      <polygon class="area-g" fill="${col}" points="${xPct(0) * 10},240 ${pts} ${xPct(n - 1) * 10},240"/>
+      <polyline stroke="${col}" points="${pts}"/>
+    </svg>
+    ${s.map((v, j) => `<span class="ind-punto ${j === n - 1 ? 'ultimo' : ''}" tabindex="0" style="left:${xPct(j)}%;top:${yPct(v)}%;border-color:${col}" aria-label="${esc(x.etq[j])}: ${esc(fmtInd(indAct, v))}"><span class="tip">${esc(x.etq[j])} · ${esc(fmtInd(indAct, v))}</span></span>`).join('')}`;
+  $('#indEjes').innerHTML = x.etq.map((e, j) => `<span style="left:${xPct(j)}%">${esc(e)}</span>`).join('');
+  $('#indCalculo').textContent = def.calculo;
+  $('#indPlantas').innerHTML = ['Planta 1', 'Planta 2'].map(p => {
+    const v = serieInd(indAct, indDias, p).at(-1), ok = cumple(indAct, v);
+    const ancho = def.pct ? v : Math.min(100, v / Math.max(1, x.inc.at(-1)) * 100);
+    return `<button class="barra-planta" data-planta-ind="${p}" aria-pressed="${indPlantaAct === p}"><span>${p}</span><span class="pista"><span class="relleno" style="width:${ancho}%;background:${ok ? 'var(--verde)' : '#D97706'}"></span></span><span class="valor">${esc(fmtInd(indAct, v))}</span></button>`;
+  }).join('');
+  // Registros que hay detrás
+  const total = indAct === 'turnos' ? Math.round(indDias * 3 * (indPlantaAct === 'todas' ? 2 : 1) * (100 - s.at(-1)) / 100)
+              : indAct === 'resumenes' ? Math.round(20 * (indPlantaAct === 'todas' ? 1 : .5) * Math.max(1, Math.round(indDias / 7)) * (100 - s.at(-1)) / 100)
+              : s.at(-1);
+  const filas = def.filas.filter(f => indPlantaAct === 'todas' || f.includes(indPlantaAct));
+  const visibles = filas.slice(0, 5);
+  $('#indRegTitulo').textContent = `${def.regTitulo} (${total})`;
+  $('#indRegNota').textContent = def.regNota;
+  $('#indTabla').innerHTML = `<thead><tr>${def.cols.map((c, i) => `<th scope="col">${c || '<span class="sr">Acción</span>'}</th>`).join('')}</tr></thead>
+    <tbody>${visibles.length ? visibles.map(f => `<tr>${f.map((c, i) => {
+      if (i === 0) return `<td style="color:var(--tinta);font-weight:500">${esc(c)}</td>`;
+      if (i === f.length - 1) return `<td><span class="pild ${indAct === 'resumenes' ? 'pild-ia' : 'pild-ambar'}">${esc(c)}</span></td>`;
+      return `<td>${esc(c)}</td>`;
+    }).join('')}<td class="col-fin"><button class="boton boton-borde" style="min-height:34px" data-proto>${def.accion}</button></td></tr>`).join('')
+      : `<tr class="vacio-tabla"><td colspan="${def.cols.length}">No hay registros pendientes en ${esc(indPlantaAct)}.</td></tr>`}
+    ${total > visibles.length ? `<tr><td colspan="${def.cols.length}" style="border-bottom:0"><a href="#" class="ver" style="margin:0" data-proto>Ver los ${total} <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a></td></tr>` : ''}</tbody>`;
+  // Lo que ha hecho Velia (separado)
+  const v = [['mic', `<b>${x.horas} ahorradas</b> por trabajador al registrar con la voz.`],
+             ['bombilla', `<b>${x.patrones} patrones detectados</b> antes de que se repitieran (caídas y sobrecarga).`],
+             ['sobre', `<b>${x.registros} resúmenes y avisos</b> preparados para que los revises.`]];
+  $('#indVelia').innerHTML = v.map(([i, t]) => `<div class="velia-linea"><span class="icono-ia">${ic(i)}</span><span>${t}</span></div>`).join('');
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ind]'); if (t) { location.hash = `#indicadores/${t.dataset.ind}/${indDias}`; return; }
+  const pl = e.target.closest('[data-planta-ind]'); if (pl) { indPlantaAct = indPlantaAct === pl.dataset.plantaInd ? 'todas' : pl.dataset.plantaInd; pintarIndicadores(); return; }
+  const pd = e.target.closest('#indPeriodo button'); if (pd) { location.hash = `#indicadores/${indAct}/${pd.dataset.d}`; return; }
+  const pp = e.target.closest('#indPlanta button'); if (pp) { indPlantaAct = pp.dataset.p; pintarIndicadores(); }
+});
+$('#verIndicadores').addEventListener('click', e => { e.preventDefault(); location.hash = `#indicadores/${varGraf === 'D' ? indIds[metD] : 'turnos'}/${diasAct}`; });
 /* Navegación entre Inicio, Equipo y ficha */
 const ruta = () => {
   const h = location.hash;
-  const vista = h.startsWith('#equipo/') ? 'ficha' : h.startsWith('#equipo') ? 'equipo' : 'inicio';
+  const vista = h.startsWith('#equipo/') ? 'ficha' : h.startsWith('#equipo') ? 'equipo' : h.startsWith('#indicadores') ? 'indicadores' : 'inicio';
   document.body.dataset.vista = vista;
-  $('#viewInicio').hidden = vista !== 'inicio'; $('#viewEquipo').hidden = vista !== 'equipo'; $('#viewFicha').hidden = vista !== 'ficha';
+  $('#viewInicio').hidden = vista !== 'inicio'; $('#viewEquipo').hidden = vista !== 'equipo'; $('#viewFicha').hidden = vista !== 'ficha'; $('#viewIndicadores').hidden = vista !== 'indicadores';
   document.querySelectorAll('.nav a').forEach(a => a.removeAttribute('aria-current'));
-  document.querySelector(vista === 'inicio' ? '#navInicio' : '#navEquipo').setAttribute('aria-current', 'page');
+  document.querySelector(vista === 'inicio' ? '#navInicio' : vista === 'indicadores' ? '#navCalidad' : '#navEquipo').setAttribute('aria-current', 'page');
   if (vista === 'ficha') pintarFicha(h.split('/')[1]);
+  if (vista === 'indicadores') { const [, id, d] = h.split('/'); pintarIndicadores(id, d); }
   const menuC = $('#menuCrear'), titC = menuC.querySelectorAll('.menu-titulo')[1];
   if (vista !== 'inicio') titC.after(botonPersona); else menuC.querySelector('[role=menuitem]:nth-of-type(1)');
   cerrarTodo(); window.scrollTo(0, 0);
