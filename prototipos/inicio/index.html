@@ -604,7 +604,7 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
         <div class="filtros-activos" id="filtrosActivos" hidden><span>Filtrando por:</span><span id="filtrosTexto"></span><button class="limpiar" id="limpiarFiltro">Limpiar filtro</button></div>
         <table class="tabla-eq">
           <caption class="sr">Profesionales del equipo. Primero, quien necesita tu atención.</caption>
-          <thead><tr><th scope="col">Profesional</th><th scope="col" class="col-sec">Rol</th><th scope="col" class="col-sec">Planta</th><th scope="col" class="col-sec">Turno habitual</th><th scope="col">Ahora</th><th scope="col" class="col-accion"><span class="sr">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col">Profesional</th><th scope="col" class="col-sec">Rol</th><th scope="col" class="col-sec">Planta</th><th scope="col" class="col-sec">Turno habitual</th><th scope="col">Entrada de hoy</th><th scope="col" class="col-accion"><span class="sr">Acciones</span></th></tr></thead>
           <tbody id="personas"></tbody>
         </table>
       </section>
@@ -1045,13 +1045,13 @@ elegirCab(inicial);
 
 /* ===================== EQUIPO ===================== */
 const equipo = [
-  {id:'andrea', n:'Andrea Morales', ini:'AM', col:'#B5651D', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:55', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'andrea.morales@losalmendros.es', dias:['M','M','L','M','M','',''], ultimo:'hoy, 07:55'},
-  {id:'carlos', n:'Carlos Ruiz', ini:'CR', col:'#6B8E23', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:58', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'carlos.ruiz@losalmendros.es', dias:['L','M','M','M','M','',''], ultimo:'hoy, 07:58'},
-  {id:'ana', n:'Ana Torres', ini:'AT', col:'#A0522D', rol:'Auxiliar de geriatría', resp:true, planta:'Planta 2', grupo:'aux', ahora:null, estado:['No está ahora','pild-gris'], franja:'t', turno:'Tarde', correo:'ana.torres@losalmendros.es', dias:['T','T','L','T','',' ',''], ultimo:'ayer, 22:04'},
+  {id:'andrea', n:'Andrea Morales', ini:'AM', col:'#B5651D', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:55', estado:['Entró a las 07:55','pild-verde'], franja:'m', turno:'Mañana', correo:'andrea.morales@losalmendros.es', dias:['M','M','L','M','M','',''], ultimo:'hoy, 07:55'},
+  {id:'carlos', n:'Carlos Ruiz', ini:'CR', col:'#6B8E23', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:58', estado:['Entró a las 07:58','pild-verde'], franja:'m', turno:'Mañana', correo:'carlos.ruiz@losalmendros.es', dias:['L','M','M','M','M','',''], ultimo:'hoy, 07:58'},
+  {id:'ana', n:'Ana Torres', ini:'AT', col:'#A0522D', rol:'Auxiliar de geriatría', resp:true, planta:'Planta 2', grupo:'aux', ahora:null, estado:['Aún no ha entrado hoy','pild-gris'], franja:'t', turno:'Tarde', correo:'ana.torres@losalmendros.es', dias:['T','T','L','T','',' ',''], ultimo:'ayer, 22:04'},
   {id:'ines', n:'Inés Navarro', ini:'IN', col:'#4682B4', rol:'Auxiliar de geriatría', planta:'Planta 2', grupo:'aux', ahora:null, avisoHora:'14:52', estado:['No puede entrar','pild-rojo'], franja:'t', turno:'Tarde', correo:'ines.navarro@losalmendros.es', dias:['T','T','L','L','',' ',''], ultimo:'jueves, 15:02', bloqueo:'Avisó hoy a las 14:52 desde la tablet de Planta 2 de que no puede entrar. Se avisó primero a Ana Torres, responsable de turno; a los 15 minutos sin resolver, a la dirección.'},
   {id:'laura', n:'Laura Méndez', ini:'LM', col:'#7C6BB1', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:null, estado:['Aún no ha entrado en Velia','pild-ambar'], franja:'', turno:'Tarde', correo:'laura.mendez@losalmendros.es', dias:['','','','','','',''], ultimo:'todavía no ha entrado', nuevo:true},
-  {id:'miguel', n:'Miguel Ángel Soto', ini:'MS', col:'#2F4F4F', rol:'Enfermero', planta:'General', grupo:'san', ahora:'07:40', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'miguel.soto@losalmendros.es', dias:['M','M','M','L','M','',''], ultimo:'hoy, 07:40'},
-  {id:'amelia', n:'Amelia Domínguez', ini:'AD', col:'#8B4513', rol:'Médica', planta:'General', grupo:'san', ahora:'09:02', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'amelia.dominguez@losalmendros.es', dias:['M','','M','','M','',''], ultimo:'hoy, 09:02'},
+  {id:'miguel', n:'Miguel Ángel Soto', ini:'MS', col:'#2F4F4F', rol:'Enfermero', planta:'General', grupo:'san', ahora:'07:40', estado:['Entró a las 07:40','pild-verde'], franja:'m', turno:'Mañana', correo:'miguel.soto@losalmendros.es', dias:['M','M','M','L','M','',''], ultimo:'hoy, 07:40'},
+  {id:'amelia', n:'Amelia Domínguez', ini:'AD', col:'#8B4513', rol:'Médica', planta:'General', grupo:'san', ahora:'09:02', estado:['Entró a las 09:02','pild-verde'], franja:'m', turno:'Mañana', correo:'amelia.dominguez@losalmendros.es', dias:['M','','M','','M','',''], ultimo:'hoy, 09:02'},
 ];
 const franjas = [
   {id:'m', n:'Mañana', h:'08:00 — 15:00', p:6, est:['En curso','pild-verde']},
@@ -1077,7 +1077,7 @@ const filaEquipo = p => {
   return `<tr class="fila-eq ${n ? 'atencion-fila' : ''}" data-fila="${p.id}">
     <td><span class="col-nombre"><span class="avatar" style="background:${p.col}" aria-hidden="true">${p.ini}</span><span><a class="nombre-enlace" href="#equipo/${p.id}">${esc(p.n)}</a>${p.resp ? '<span class="persona-sub">Responsable de turno</span>' : ''}</span></span></td>
     <td class="col-sec">${esc(p.rol)}</td><td class="col-sec">${esc(p.planta)}</td><td class="col-sec">${esc(p.turno)}</td>
-    <td>${p.ahora ? `<span class="presencia si">En el centro <span class="nota">desde ${p.ahora}</span></span>` : '<span class="presencia no">No está</span>'}</td>
+    <td>${p.ahora ? `<span class="presencia si">Entró a las ${p.ahora}</span>` : '<span class="presencia no">Aún no ha entrado</span>'}</td>
     <td class="col-accion">${motivo}<span class="acciones-fila">${accion}<span style="position:relative"><button class="mas" aria-label="Más acciones para ${esc(p.n)}" aria-haspopup="menu" data-mas="${p.id}">⋯</button><span class="menu-mini" role="menu" data-menu="${p.id}"><button role="menuitem" data-ficha="${p.id}">Ver ficha</button><button role="menuitem" data-restablecer="${p.id}">Restablecer PIN</button><button role="menuitem" data-proto>Mover de planta</button><hr><button role="menuitem" class="peligro" data-baja="${p.id}">Dar de baja…</button></span></span></span></td>
   </tr>`;
 };
@@ -1087,7 +1087,7 @@ const pintarEquipo = () => {
   /* Cabecera de la página: todo sale de los mismos datos */
   const enCentro = equipo.filter(p => p.ahora).length, bloq = equipo.filter(p => p.bloqueo).length, nuevos = equipo.filter(p => p.nuevo).length;
   $('#totalEquipo').textContent = equipo.length + ' profesionales';
-  $('#subEquipo').textContent = [enCentro + ' en el centro ahora', bloq ? (bloq === 1 ? '1 persona no puede entrar' : bloq + ' personas no pueden entrar') : '', nuevos ? nuevos + ' sin primer acceso' : ''].filter(Boolean).join(' · ');
+  $('#subEquipo').textContent = [enCentro + ' han entrado hoy', bloq ? (bloq === 1 ? '1 persona no puede entrar' : bloq + ' personas no pueden entrar') : '', nuevos ? nuevos + ' sin primer acceso' : ''].filter(Boolean).join(' · ');
   /* Franja de filtro: solo el buscador (las pestañas ya enseñan su estado) */
   $('#filtrosActivos').hidden = !q;
   $('#filtrosTexto').innerHTML = q ? `<span class="pild pild-azul">Nombre: «${esc(buscaE.trim())}»</span>${filtroE !== 'todos' ? ` <span class="pild pild-azul">${esc((tabsE.find(t => t[0] === filtroE) || [,''])[1])}</span>` : ''}` : '';
