@@ -1356,6 +1356,13 @@ const ruta = () => {
 };
 window.addEventListener('hashchange', ruta);
 ruta();
+/* Enlace directo al buscador: #buscador, #buscador-vacio, #buscador-pensando, #buscador-sinrespuesta, #buscador-micro */
+const abrirBuscadorDesdeHash = () => {
+  const m = location.hash.match(/^#buscador(?:-(vacio|pensando|respuesta|sinrespuesta|micro))?$/); if (!m) return;
+  const b = document.querySelector(`#grupoBusca [data-busca="${m[1] || 'respuesta'}"]`); if (b) b.click();
+};
+window.addEventListener('hashchange', abrirBuscadorDesdeHash);
+abrirBuscadorDesdeHash();
 
 let t;
 document.addEventListener('click', e => {
