@@ -32,3 +32,15 @@ Prototipo navegable del Inicio de la dirección de Velia. Es un solo `index.html
 ## Reglas del producto
 - Regla 9 (sin constantes): la respuesta del buscador en Figma decía «constantes normales»; aquí pone «ha descansado bien». Hay que cambiarlo también en Figma.
 - La IA propone y la persona decide. Cifras de ejemplo marcadas como «Ejemplo».
+
+## Opciones de cabecera (01/12)
+Respuesta al comentario de Pablo sobre la cabecera: integrar el saludo con lo que prioriza Velia, sin nombre de residencia ni fecha. Abajo a la izquierda del prototipo hay un selector para cambiar la cabecera (Figma, A, B, C) y el estado del ejemplo (todo normal o algo urgente). Muestra cuántos píxeles ocupa cada opción.
+
+| Opción | Widget de Filament | Alto aprox. (1440 px) |
+|---|---|---|
+| Figma | Diseño actual | 142 px |
+| A · Section colapsable (recomendada) | `Section::make()` con heading, description, headerActions, `->collapsible()->collapsed()` | 103 px |
+| B · Saludo + estadísticas | Widget de una línea + `StatsOverviewWidget` con 4 `Stat::make()` | 189 px |
+| C · Una línea + panel lateral | Widget de una línea + `Action::make()->slideOver()` | 64 px |
+
+Enlace directo a cada opción: `#cabecera-A`, `#cabecera-B`, `#cabecera-C`, `#cabecera-F`.

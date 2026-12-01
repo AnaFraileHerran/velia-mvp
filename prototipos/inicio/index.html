@@ -170,6 +170,62 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .prueba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;background:#FAFAFC;border-top:1px solid var(--borde);font-size:12px;color:var(--gris);font-weight:400}
 .prueba button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 .aviso-proto{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1A1B21;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:calc(100% - 32px)}
+/* ===== Opciones de cabecera (01/12) · anatomía de widgets de Filament con el tema de Velia ===== */
+.hero-alt{display:none}
+body[data-cab=A] #heroFigma,body[data-cab=B] #heroFigma,body[data-cab=C] #heroFigma{display:none}
+body[data-cab=A] #heroA,body[data-cab=B] #heroB,body[data-cab=C] #heroC{display:block}
+.urgente-punto{display:none;width:8px;height:8px;border-radius:99px;background:var(--rojo);flex:none}
+body[data-estado=urgente] .urgente-punto{display:inline-block}
+/* A · Section colapsable */
+.fi-section-header{display:flex;align-items:flex-start;gap:14px;padding:16px 20px}
+.fi-section-header .ia-punto{width:32px;height:32px;margin-top:2px}
+.fi-section-header .ia-punto svg.i{width:17px;height:17px}
+.fi-heading{margin:0;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.fi-description{margin:4px 0 0;font-size:14px;font-weight:400;color:var(--gris);max-width:720px}
+.fi-description b{font-weight:500;color:var(--tinta)}
+.fi-header-actions{margin-left:auto;display:flex;align-items:center;gap:8px;padding-top:4px}
+.fi-link{color:var(--azul);font-size:14px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fi-link:hover{text-decoration:underline}
+.fi-link svg{transition:transform .15s}
+.fi-link[aria-expanded=true] svg{transform:rotate(180deg)}
+.fi-section-content{display:none;border-top:1px solid var(--linea);padding:12px 20px 16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fi-section-content[data-abierto=true]{display:grid}
+.bloque{border-radius:14px;background:#F7F8FB;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.bloque-tit{font-size:12px;color:var(--gris);display:flex;align-items:center;gap:6px}
+.bloque-cifra{font-size:20px;font-weight:500}
+.bloque a{color:var(--azul);font-size:13px;margin-top:auto}
+.bloque ul{margin:0;padding-left:16px;font-weight:400;color:#373C46}
+/* B · saludo + StatsOverviewWidget */
+.saludo-b{display:flex;align-items:center;gap:12px;padding:14px 20px}
+.saludo-b p{margin:0;font-size:15px;font-weight:400;color:var(--gris)}
+.saludo-b p b{font-size:18px;font-weight:600;color:var(--tinta);margin-right:4px}
+.fi-wi-stats-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.fi-wi-stat{background:#fff;border-radius:20px;box-shadow:var(--sombra);padding:16px 18px;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.fi-wi-stat:hover{box-shadow:0 0 0 1px var(--azul-l),var(--sombra)}
+.fi-wi-stat-label{font-size:13px;color:var(--gris)}
+.fi-wi-stat-value{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.fi-wi-stat-description{font-size:13px;display:inline-flex;align-items:center;gap:4px;font-weight:400}
+.fi-wi-stat-description.gris{color:var(--gris)}.fi-wi-stat-description.rojo{color:var(--rojo)}.fi-wi-stat-description.azul{color:var(--azul)}.fi-wi-stat-description.ia{color:var(--ia)}
+/* C · banner de una línea + slideOver */
+.banner-c{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px 12px 20px}
+.banner-c p{margin:0;font-size:14px;font-weight:400;color:var(--gris);flex:1}
+.banner-c p b{font-weight:600;color:var(--tinta);font-size:16px}
+/* Selector de opciones (solo prototipo) */
+.selector-cab{position:fixed;left:240px;bottom:16px;z-index:45;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1A1B21;color:#fff;border-radius:16px;padding:8px 10px;font-size:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);max-width:calc(100% - 256px)}
+.selector-cab .grupo{display:inline-flex;gap:2px;background:#2C2E36;border-radius:10px;padding:2px}
+.selector-cab button{color:#C9CBD3;padding:5px 10px;border-radius:8px;font-size:12px}
+.selector-cab button[aria-pressed=true]{background:#fff;color:#1A1B21}
+.selector-cab .medida{color:#C9CBD3;font-family:"Source Code Pro",monospace;font-size:11px}
+.nota-cab{position:fixed;right:16px;bottom:16px;z-index:45;width:340px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 16px 40px -12px rgba(16,24,40,.3);padding:14px 16px;font-size:13px;font-weight:400;color:#373C46}
+.nota-cab h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--tinta)}
+.nota-cab code{font:500 11px "Source Code Pro",monospace;background:#F4F5F9;padding:1px 5px;border-radius:5px;color:var(--azul)}
+.nota-cab ul{margin:6px 0 0;padding-left:16px}
+.nota-cab li{margin-bottom:3px}
+.nota-cab .recom{display:inline-block;margin-top:8px}
+.nota-cab button.plegar{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}
+.nota-cab[data-plegada=true] .cuerpo{display:none}
+@media(max-width:1100px){.fi-wi-stats-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.fi-section-content{grid-template-columns:minmax(0,1fr)}.nota-cab{display:none}}
+@media(max-width:760px){.selector-cab{left:8px;max-width:calc(100% - 16px)}.fi-section-header,.banner-c{flex-wrap:wrap}.fi-header-actions{margin-left:46px}}
 @media(max-width:1100px){.fila-2{grid-template-columns:minmax(0,1fr)}.turno-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}.metricas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.lateral{display:none}.barra{padding:0 12px}.buscador{width:auto;flex:1}.buscador .kbd{display:none}.lienzo{padding:12px}.aviso-linea{flex-wrap:wrap}.sugerencia{margin-left:12px}.turno-rejilla{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.panel,.aviso{transition:none}}
@@ -255,7 +311,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
     <main class="lienzo">
       <!-- 1 · Cabecera como en Figma; «Desplegar» abre lo que Velia ha priorizado sin salir del Inicio -->
-      <section class="tarjeta hero" aria-label="Residencia">
+      <section class="tarjeta hero" id="heroFigma" aria-label="Residencia">
         <div class="hero-arriba">
           <h1>Residencia Los Almendros <span class="ayuda" tabindex="0" data-tip="Inicio: lo que necesita tu decisión hoy, lo próximo y cómo va el turno">?</span></h1>
           <p class="hero-sub">Buenos días, Marta · Viernes, 27 de noviembre · 11 de 20 plazas ocupadas</p>
@@ -271,6 +327,56 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-sobre"/></svg><span class="texto">Resumen semanal de Planta 1, listo para revisar</span><button class="boton boton-borde" data-proto>Revisar</button></div>
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-corazon"/></svg><span class="texto">Borrador para Lucía, hija de Carmen Ruiz: caída leve de ayer</span><button class="boton boton-borde" data-proto>Revisar</button></div>
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-corazon"/></svg><span class="texto">Borrador para la familia de Teresa Blanco: resumen de la semana</span><button class="boton boton-borde" data-proto>Revisar</button></div>
+        </div>
+      </section>
+
+      <!-- ===== Opción A · Filament Section (colapsable) =====
+           Section::make() con heading = saludo, description = resumen de Velia, headerActions «Ver detalles», ->collapsible()->collapsed() -->
+      <section class="tarjeta hero-alt" id="heroA" aria-label="Resumen de hoy">
+        <div class="fi-section-header">
+          <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
+          <div>
+            <h1 class="fi-heading">Buenos días, Marta <span class="urgente-punto" aria-hidden="true"></span></h1>
+            <p class="fi-description" data-resumen="largo"></p>
+          </div>
+          <div class="fi-header-actions">
+            <button class="fi-link" aria-expanded="false" aria-controls="detalleA" id="botonA"><span>¿Quieres saber más?</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></button>
+          </div>
+        </div>
+        <div class="fi-section-content" id="detalleA">
+          <div class="bloque"><span class="bloque-tit"><svg class="i" style="width:14px;height:14px"><use href="#i-cama"/></svg>Plazas</span><span class="bloque-cifra">11 de 20</span><span class="nota">Igual que la semana pasada · 9 libres</span><a href="#" data-proto>Ver residentes →</a></div>
+          <div class="bloque"><span class="bloque-tit"><svg class="i" style="width:14px;height:14px"><use href="#i-reloj"/></svg>Tareas clave de hoy</span><ul data-tareas></ul><a href="#t-hoy">Ir a Hoy necesita tu decisión →</a></div>
+          <div class="bloque"><span class="bloque-tit"><svg class="i" style="width:14px;height:14px;color:var(--ia)"><use href="#i-chispa"/></svg>Preparado por Velia</span><ul><li>Resumen semanal de Planta 1, listo</li><li>2 borradores para familias</li></ul><a href="#" data-proto>Revisar →</a></div>
+        </div>
+      </section>
+
+      <!-- ===== Opción B · saludo + StatsOverviewWidget =====
+           Una línea de saludo (widget propio muy fino) y debajo StatsOverviewWidget con 4 Stat::make()->description()->url() -->
+      <div class="hero-alt" id="heroB">
+        <section class="tarjeta" aria-label="Resumen de hoy">
+          <div class="saludo-b">
+            <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
+            <p><b>Buenos días, Marta.</b> <span data-resumen="corto"></span></p>
+            <span class="urgente-punto" aria-hidden="true"></span>
+            <a href="#" class="fi-link" style="margin-left:auto" data-detalle>¿Quieres saber más? <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
+          </div>
+        </section>
+        <div class="fi-wi-stats-overview">
+          <a href="#" class="fi-wi-stat" data-proto><span class="fi-wi-stat-label">Plazas ocupadas</span><span class="fi-wi-stat-value">11 / 20</span><span class="fi-wi-stat-description gris">— Igual que la semana pasada</span></a>
+          <a href="#t-hoy" class="fi-wi-stat"><span class="fi-wi-stat-label">Tareas clave hoy</span><span class="fi-wi-stat-value">3</span><span class="fi-wi-stat-description" data-desc-tareas></span></a>
+          <a href="#" class="fi-wi-stat" data-proto><span class="fi-wi-stat-label">Reportes listos</span><span class="fi-wi-stat-value">1</span><span class="fi-wi-stat-description azul">Resumen semanal de Planta 1</span></a>
+          <a href="#" class="fi-wi-stat" data-proto><span class="fi-wi-stat-label">Borradores para familias</span><span class="fi-wi-stat-value">2</span><span class="fi-wi-stat-description ia">✦ Preparados por Velia</span></a>
+        </div>
+      </div>
+
+      <!-- ===== Opción C · banner de una línea + Action::make()->slideOver() =====
+           Widget propio de una línea; «¿Quieres saber más?» abre un panel lateral (slideOver) con el detalle -->
+      <section class="tarjeta hero-alt" id="heroC" aria-label="Resumen de hoy">
+        <div class="banner-c">
+          <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
+          <p><b>Buenos días, Marta.</b> <span data-resumen="linea"></span></p>
+          <span class="urgente-punto" aria-hidden="true"></span>
+          <button class="boton boton-borde" data-detalle>¿Quieres saber más?</button>
         </div>
       </section>
 
@@ -353,6 +459,15 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <div class="prueba">Prueba a preguntar: <button data-proto>Turnos sin cubrir hoy</button><button data-proto>Planes PAI vencidos</button><button data-proto>Resumen semanal familias</button></div>
 </div>
 
+<!-- Selector de opciones de cabecera (solo prototipo, no es parte de la pantalla) -->
+<div class="selector-cab" role="group" aria-label="Opciones de cabecera">
+  <span>Cabecera</span>
+  <span class="grupo" id="grupoCab"><button data-cab="F" aria-pressed="false">Figma</button><button data-cab="A" aria-pressed="true">A · Section</button><button data-cab="B" aria-pressed="false">B · Stats</button><button data-cab="C" aria-pressed="false">C · Una línea</button></span>
+  <span>Estado</span>
+  <span class="grupo" id="grupoEstado"><button data-estado="normal" aria-pressed="true">Todo normal</button><button data-estado="urgente" aria-pressed="false">Hay algo urgente</button></span>
+  <span class="medida" id="medida"></span>
+</div>
+<aside class="nota-cab" id="notaCab" aria-live="polite"><button class="plegar" id="plegarNota" aria-label="Plegar nota"><svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></button><h4 id="notaTit"></h4><div class="cuerpo" id="notaCuerpo"></div></aside>
 <div class="aviso-proto" id="avisoProto" role="status"></div>
 
 <script>
@@ -496,6 +611,80 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); abrirBuscador(); }
   if (e.key === 'Escape') cerrarTodo();
 });
+
+/* ===== Opciones de cabecera ===== */
+const textos = {
+  normal: {
+    largo: 'Todo sigue con normalidad en tu residencia. Desde el lunes: <b>11 de 20 plazas</b> ocupadas, igual que la semana pasada; <b>3 tareas clave</b> para hoy y <b>1 resumen semanal</b> listo para revisar.',
+    corto: 'Todo sigue con normalidad en tu residencia.',
+    linea: 'Todo sigue con normalidad: 11 de 20 plazas (igual), 3 tareas clave y 1 resumen listo.',
+    tareas: ['Revisar las caídas de noche en Planta 2', 'Ver la carga de Planta 1', 'Anotar que se ha informado a la familia de Carmen Ruiz'],
+    descTareas: ['gris', '1 urgente · 2 de seguimiento'],
+  },
+  urgente: {
+    largo: '<b>Hoy hay algo urgente:</b> 3 caídas de noche en Planta 2 esta semana. El resto sigue con normalidad: 11 de 20 plazas, 2 tareas más y 1 resumen listo.',
+    corto: '<b style="font-size:15px;color:var(--rojo)">Hoy hay algo urgente:</b> 3 caídas de noche en Planta 2.',
+    linea: '<b style="font-size:14px;color:var(--rojo)">Algo urgente:</b> 3 caídas de noche en Planta 2. El resto, con normalidad.',
+    tareas: ['<b style="color:var(--rojo);font-weight:500">Urgente:</b> caídas de noche en Planta 2', 'Ver la carga de Planta 1', 'Anotar que se ha informado a la familia de Carmen Ruiz'],
+    descTareas: ['rojo', '↑ 1 urgente: caídas en Planta 2'],
+  },
+};
+const notas = {
+  F: {t:'Figma actual', c:'<ul><li>Nombre de la residencia, saludo, fecha y plazas, y debajo «Velia ha priorizado · Desplegar».</li><li>Es la referencia para comparar el espacio.</li></ul>'},
+  A: {t:'A · Section colapsable <span class="pild pild-verde">Recomendada</span>', c:'<p style="margin:4px 0 0">Widget de Filament: <code>Section::make()</code> con <code>heading</code>, <code>description</code>, <code>headerActions</code> y <code>->collapsible()->collapsed()</code>.</p><ul><li><b>A favor:</b> el saludo y el resumen están en una sola frase; el detalle se abre sin salir del Inicio, como queríais Ana y Pablo.</li><li><b>En contra:</b> la frase es larga y hay que limitarla a 2 líneas.</li><li>Sin nombre de residencia ni fecha (ya están en el menú lateral y en el sistema).</li></ul>'},
+  B: {t:'B · Saludo + StatsOverviewWidget', c:'<p style="margin:4px 0 0">Widgets de Filament: una línea propia y <code>StatsOverviewWidget</code> con 4 <code>Stat::make()->description()->url()</code>.</p><ul><li><b>A favor:</b> las cifras se leen de un vistazo y cada una lleva a su detalle.</li><li><b>En contra:</b> es la que más ocupa y repite lo que ya dicen «Hoy» y «Cómo va». Cuatro cifras arriba compiten con los avisos.</li></ul>'},
+  C: {t:'C · Una línea + panel lateral', c:'<p style="margin:4px 0 0">Widget propio de una línea y <code>Action::make()->slideOver()</code> para «¿Quieres saber más?».</p><ul><li><b>A favor:</b> es la que menos ocupa; «Hoy necesita tu decisión» sube al primer pantallazo.</li><li><b>En contra:</b> el detalle queda detrás de un clic y la frase se queda corta si hay varias novedades.</li></ul>'},
+};
+const pintarCab = () => {
+  const e = document.body.dataset.estado || 'normal', x = textos[e];
+  document.querySelectorAll('[data-resumen]').forEach(el => el.innerHTML = x[el.dataset.resumen]);
+  document.querySelectorAll('[data-tareas]').forEach(el => el.innerHTML = x.tareas.map(t => `<li>${t}</li>`).join(''));
+  const d = document.querySelector('[data-desc-tareas]'); d.className = 'fi-wi-stat-description ' + x.descTareas[0]; d.textContent = x.descTareas[1];
+};
+const alturaDe = id => { const el = document.getElementById(id); return el ? Math.round(el.getBoundingClientRect().height) : 0; };
+let alturaFigma = 0;
+const elegirCab = c => {
+  document.body.dataset.cab = c;
+  document.querySelectorAll('#grupoCab button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cab === c));
+  $('#notaTit').innerHTML = notas[c].t; $('#notaCuerpo').innerHTML = notas[c].c;
+  const id = {F:'heroFigma', A:'heroA', B:'heroB', C:'heroC'}[c];
+  requestAnimationFrame(() => {
+    const h = alturaDe(id);
+    $('#medida').textContent = c === 'F' ? `Ocupa ${h} px` : `Ocupa ${h} px · Figma ${alturaFigma} px (${h - alturaFigma > 0 ? '+' : ''}${h - alturaFigma} px)`;
+  });
+  try { history.replaceState(null, '', '#cabecera-' + c); } catch (err) {}
+};
+document.querySelectorAll('#grupoCab button').forEach(b => b.addEventListener('click', () => elegirCab(b.dataset.cab)));
+document.querySelectorAll('#grupoEstado button').forEach(b => b.addEventListener('click', () => {
+  document.body.dataset.estado = b.dataset.estado;
+  document.querySelectorAll('#grupoEstado button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  pintarCab(); elegirCab(document.body.dataset.cab);
+}));
+$('#botonA').addEventListener('click', () => {
+  const p = $('#detalleA'), a = p.dataset.abierto === 'true';
+  p.dataset.abierto = !a; $('#botonA').setAttribute('aria-expanded', !a);
+  $('#botonA span').textContent = a ? '¿Quieres saber más?' : 'Ocultar detalle';
+  elegirCab('A');
+});
+/* slideOver de B y C: el mismo detalle que A, en el panel lateral */
+document.querySelectorAll('[data-detalle]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  const x = textos[document.body.dataset.estado || 'normal'];
+  $('#panelTitulo').textContent = 'Lo que ha pasado últimamente';
+  $('#panelCuerpo').innerHTML = `
+    <div class="bloque"><span class="bloque-tit">Plazas</span><span class="bloque-cifra">11 de 20</span><span class="nota">Igual que la semana pasada · 9 libres</span></div>
+    <div class="bloque"><span class="bloque-tit">Tareas clave de hoy</span><ul>${x.tareas.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="bloque"><span class="bloque-tit" style="color:var(--ia)">Preparado por Velia</span><ul><li>Resumen semanal de Planta 1, listo</li><li>2 borradores para familias</li></ul><a href="#" data-proto>Revisar →</a></div>
+    <p class="nota"><span class="pild pild-gris">Ejemplo</span> Resumen generado con los registros del turno. Tú decides qué se envía.</p>`;
+  $('#panel').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#cerrarPanel').focus();
+}));
+$('#plegarNota').addEventListener('click', () => { const n = $('#notaCab'); n.dataset.plegada = n.dataset.plegada !== 'true'; });
+document.body.dataset.estado = 'normal';
+pintarCab();
+document.body.dataset.cab = 'F';
+alturaFigma = alturaDe('heroFigma');
+const inicial = (location.hash.match(/cabecera-([FABC])/) || [])[1] || 'A';
+elegirCab(inicial);
 
 let t;
 document.addEventListener('click', e => {
