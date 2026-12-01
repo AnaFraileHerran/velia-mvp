@@ -155,8 +155,40 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .modal[data-abierto=true]{display:block}
 .modal-busca{display:flex;align-items:center;gap:12px;height:60px;padding:0 16px;border-bottom:1px solid var(--borde)}
 .modal-busca input{flex:1;border:0;font-size:16px;outline:none}
-.mic{width:34px;height:34px;border-radius:999px;background:#F4F5F9;color:var(--azul);display:inline-flex;align-items:center;justify-content:center}
-.esc{font:500 11px "Source Code Pro",monospace;background:#F4F5F9;border-radius:8px;padding:6px 8px;color:var(--gris)}
+.mic{width:34px;height:34px;border-radius:999px;background:#F4F5F9;flex:none;color:var(--azul);display:inline-flex;align-items:center;justify-content:center}
+.tecla{font:500 11px "Source Code Pro",monospace;background:#F4F5F9;border-radius:6px;padding:3px 6px;color:var(--gris)}
+.cerrar-modal{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--gris)}
+.cerrar-modal:hover,.mic:hover{background:#ECEEF4;color:var(--tinta)}
+.busca-estado{display:none}
+.modal[data-estado=vacio] [data-ver=vacio],.modal[data-estado=pensando] [data-ver=pensando],.modal[data-estado=respuesta] [data-ver=respuesta],.modal[data-estado=sinrespuesta] [data-ver=sinrespuesta],.modal[data-estado=micro] [data-ver=micro]{display:block}
+.rotulo{margin:4px 16px 6px;font-size:12px;color:var(--gris);font-weight:500}
+.busca-estado[data-ver=vacio] .rotulo:first-child{margin-top:16px}
+.respuesta .titular{margin:10px 0 4px;font-size:15px;font-weight:600;color:var(--tinta);line-height:1.45}
+.respuesta .titular + p{margin-top:0}
+.respuesta-pie{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.respuesta-pie .boton{min-height:36px;font-size:13px}
+.fuente{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--azul);font-weight:500}
+.fuente .i{width:14px;height:14px}
+.fuente:hover{text-decoration:underline}
+.icono-g{width:32px;height:32px;border-radius:999px;background:#F0F0F2;color:var(--gris);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icono-g .i{width:16px;height:16px}
+.icono-g.grande{width:44px;height:44px}.icono-g.grande .i{width:20px;height:20px}
+.acc-texto{flex:1;min-width:0;font-size:14px}
+.accesos li a > .i{color:var(--gris)}
+.chips-pie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:#FAFAFC;border-top:1px solid var(--borde);font-size:12px;color:var(--gris)}
+.chips-pie > span{width:100%;font-weight:500}
+.chips-pie button{min-height:32px;border:1px solid var(--borde);background:#fff;border-radius:999px;padding:0 12px;font-size:13px;color:var(--tinta)}
+.chips-pie button:hover{border-color:var(--ia);color:var(--ia)}
+.busca-vacio{text-align:center;padding:28px 32px 22px}
+.busca-vacio .titular{margin:12px 0 6px;font-size:15px;font-weight:600;color:var(--tinta)}
+.busca-vacio .nota{font-size:13px;max-width:440px;margin:0 auto;line-height:1.5;text-wrap:balance}
+.busca-vacio .boton{min-height:36px;font-size:13px}
+.respuesta p{text-wrap:pretty}
+.linea-c{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#ECE9FB 0%,#F7F5FF 50%,#ECE9FB 100%);background-size:200% 100%;animation:brillo 1.2s linear infinite;margin-top:10px}
+@keyframes brillo{to{background-position:-200% 0}}
+.latido{animation:latido 1s ease-in-out infinite alternate}
+@keyframes latido{to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.linea-c,.latido{animation:none}}
 .respuesta{margin:16px;padding:14px 16px;border-radius:16px;background:#F8F7FF;border:1px solid var(--ia-l)}
 .respuesta-cab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ia)}
 .respuesta-cab .ia-punto{width:22px;height:22px}
@@ -164,11 +196,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .respuesta p{margin:10px 0 12px;font-size:14px;font-weight:400;color:#373C46;line-height:1.6}
 .respuesta p strong{font-weight:600;color:var(--tinta)}
 .boton-blanco{background:#fff;border:1px solid var(--borde);color:var(--tinta);font-size:13px;min-height:34px}
-.accesos{list-style:none;margin:0;padding:0 8px 8px}
+.accesos{list-style:none;margin:0;padding:0 4px 8px}
 .accesos li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px}
 .accesos li a:hover{background:#F7F8FB}
-.prueba{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;background:#FAFAFC;border-top:1px solid var(--borde);font-size:12px;color:var(--gris);font-weight:400}
-.prueba button{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 .aviso-proto{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1A1B21;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;display:none;z-index:70;max-width:calc(100% - 32px)}
 /* ===== Opciones de cabecera (01/12) · anatomía de widgets de Filament con el tema de Velia ===== */
 .hero-alt{display:none}
@@ -658,26 +688,68 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
   <div class="panel-cuerpo" id="panelCuerpo"></div>
 </aside>
 
-<!-- Buscador (Figma 76:23052, «así lo planteamos») -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Busca o pregunta a Velia">
+<!-- Buscador (Figma 76:23052, «así lo planteamos») · revisión UI 01/12: estados vacío, pensando, respuesta, sin respuesta y micrófono -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Busca o pregunta a Velia" data-estado="respuesta">
   <div class="modal-busca">
     <svg class="i" style="color:var(--ia)"><use href="#i-lupa"/></svg>
-    <input id="campoBusca" value="¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?" aria-label="Pregunta">
-    <span class="mic"><svg class="i"><use href="#i-mic"/></svg></span>
-    <button class="esc" id="cerrarModal">ESC</button>
+    <input id="campoBusca" value="¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?" placeholder="Busca a alguien o pregunta a Velia" aria-label="Pregunta">
+    <button class="mic" id="micBusca" aria-label="Preguntar con la voz"><svg class="i"><use href="#i-mic"/></svg></button>
+    <span class="tecla" aria-hidden="true">Esc</span>
+    <button class="cerrar-modal" id="cerrarModal" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <div class="respuesta">
-    <div class="respuesta-cab"><span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>Respuesta de Velia <span class="nota">Basado en registros del turno</span></div>
-    <p>Ayer a las <strong>18:10</strong> Carmen Ruiz sufrió una <strong>caída leve en el pasillo</strong> sin lesión ni hematoma (registrado por Andrea Morales). Esta noche ha descansado bien. <strong>Falta informar a su hija Lucía</strong>, pero ya tienes un borrador listo.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="boton boton-primario" style="min-height:34px;font-size:13px" data-proto><svg class="i" style="width:14px;height:14px"><use href="#i-avion"/></svg>Revisar borrador para Lucía</button><button class="boton boton-blanco" data-proto>Abrir ficha de Carmen Ruiz</button></div>
-  </div>
-  <p class="nota" style="margin:0 20px 4px">Accesos directos relacionados</p>
-  <ul class="accesos">
-    <li><a href="#" data-proto><span class="avatar" style="background:#9C6B4E">CR</span><span style="flex:1">Carmen Ruiz · Residente<br><span class="nota">82 años · Hab. 104 · Planta 1 · PAI al día</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
-    <li><a href="#" data-proto><span class="icono-c" style="background:var(--ambar-s);color:#B45309"><svg class="i"><use href="#i-mic"/></svg></span><span style="flex:1">Caída leve en pasillo · Nota de voz<br><span class="nota">Andrea Morales · Ayer 18:10</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
-    <li><a href="#" data-proto><span class="icono-c"><svg class="i"><use href="#i-corazon"/></svg></span><span style="flex:1">Lucía Ruiz (Hija) · Contacto familiar<br><span class="nota">645 312 890 · Por informar</span></span><svg class="i"><use href="#i-chev"/></svg></a></li>
-  </ul>
-  <div class="prueba">Prueba a preguntar: <button data-proto>Turnos sin cubrir hoy</button><button data-proto>Planes PAI vencidos</button><button data-proto>Resumen semanal familias</button></div>
+
+  <section class="busca-estado" data-ver="vacio">
+    <p class="rotulo">Búsquedas recientes</p>
+    <ul class="accesos">
+      <li><a href="#" data-pregunta="¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?"><span class="icono-g"><svg class="i"><use href="#i-reloj"/></svg></span><span class="acc-texto">¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+      <li><a href="#equipo/ines"><span class="icono-g"><svg class="i"><use href="#i-reloj"/></svg></span><span class="acc-texto">Inés Navarro</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+    </ul>
+    <div class="chips-pie"><span>Prueba a preguntar</span><button data-pregunta="¿Qué planes de cuidados están sin revisar?">¿Qué planes de cuidados están sin revisar?</button><button data-pregunta="¿Quién no ha entrado hoy?">¿Quién no ha entrado hoy?</button><button data-pregunta="¿Qué falta para el resumen de las familias?">¿Qué falta para el resumen de las familias?</button></div>
+  </section>
+
+  <section class="busca-estado" data-ver="pensando" aria-live="polite">
+    <div class="respuesta">
+      <div class="respuesta-cab"><span class="ia-punto latido"><svg class="i"><use href="#i-chispa"/></svg></span>Velia está buscando en los registros…</div>
+      <span class="linea-c" style="width:70%"></span><span class="linea-c" style="width:92%"></span><span class="linea-c" style="width:54%"></span>
+    </div>
+  </section>
+
+  <section class="busca-estado" data-ver="respuesta">
+    <div class="respuesta">
+      <div class="respuesta-cab"><span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>Respuesta de Velia</div>
+      <p class="titular">Falta avisar a Lucía, la hija de Carmen Ruiz.</p>
+      <p>Ayer a las 18:10 Carmen tuvo una <strong>caída leve en el pasillo</strong>, sin lesión ni hematoma. Esta noche ha descansado bien. Tienes un borrador del mensaje listo para revisar.</p>
+      <div class="respuesta-pie">
+        <button class="boton boton-primario" data-proto><svg class="i" style="width:14px;height:14px"><use href="#i-avion"/></svg>Revisar borrador para Lucía</button>
+        <a href="#" class="fuente" data-proto><svg class="i"><use href="#i-mic"/></svg>Fuente: nota de voz de Andrea Morales · ayer 18:10</a>
+      </div>
+    </div>
+    <p class="rotulo">En qué se basa</p>
+    <ul class="accesos">
+      <li><a href="#" data-proto><span class="icono-g"><svg class="i"><use href="#i-cama"/></svg></span><span class="acc-texto">Carmen Ruiz<br><span class="nota">82 años · Hab. 104 · Planta 1</span></span><span class="pild pild-gris">Residente</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+      <li><a href="#" data-proto><span class="icono-g"><svg class="i"><use href="#i-mic"/></svg></span><span class="acc-texto">Caída leve en el pasillo<br><span class="nota">Nota de voz · Andrea Morales · ayer 18:10</span></span><span class="pild pild-gris">Registro</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+      <li><a href="#" data-proto><span class="icono-g"><svg class="i"><use href="#i-corazon"/></svg></span><span class="acc-texto">Lucía Ruiz · hija de Carmen<br><span class="pild pild-ambar" style="height:20px;margin-top:3px">Por informar</span></span><span class="pild pild-gris">Familia</span><svg class="i"><use href="#i-chev"/></svg></a></li>
+    </ul>
+    <div class="chips-pie"><span>Pregunta también</span><button data-pregunta="¿Ha tenido Carmen más caídas este mes?">¿Ha tenido más caídas este mes?</button><button data-pregunta="¿Qué tal ha dormido Carmen esta semana?">¿Qué tal ha dormido esta semana?</button></div>
+  </section>
+
+  <section class="busca-estado" data-ver="sinrespuesta">
+    <div class="busca-vacio">
+      <span class="icono-g grande"><svg class="i"><use href="#i-lupa"/></svg></span>
+      <p class="titular">No encuentro registros sobre eso</p>
+      <p class="nota">Velia solo responde con lo que se ha registrado en los turnos. Prueba con el nombre de un residente, una persona del equipo o una fecha.</p>
+    </div>
+    <div class="chips-pie"><span>Prueba a preguntar</span><button data-pregunta="¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?">¿Qué pasó ayer con Carmen Ruiz?</button><button data-pregunta="¿Quién no ha entrado hoy?">¿Quién no ha entrado hoy?</button></div>
+  </section>
+
+  <section class="busca-estado" data-ver="micro">
+    <div class="busca-vacio">
+      <span class="icono-g grande" style="background:var(--ambar-s);color:var(--ambar-t)"><svg class="i"><use href="#i-mic"/></svg></span>
+      <p class="titular">No podemos usar el micrófono</p>
+      <p class="nota">El navegador no ha dado permiso. Escribe la pregunta y Velia te responde igual.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="boton boton-primario" id="escribirBusca">Escribir la pregunta</button><button class="boton boton-blanco" data-proto>Cómo activar el micrófono</button></div>
+    </div>
+  </section>
 </div>
 
 <!-- Selector de opciones de cabecera (solo prototipo, no es parte de la pantalla) -->
@@ -688,6 +760,8 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
   <span class="grupo" id="grupoEstado"><button data-estado="normal" aria-pressed="true">Todo normal</button><button data-estado="urgente" aria-pressed="false">Hay algo urgente</button></span>
   <span>Gráficas</span>
   <span class="grupo" id="grupoGraf"><button data-graf="A" aria-pressed="true">A · Líneas</button><button data-graf="B" aria-pressed="false">B · Barras</button><button data-graf="C" aria-pressed="false">C · Objetivo</button><button data-graf="D" aria-pressed="false">D · Una grande</button></span>
+  <span>Buscador</span>
+  <span class="grupo" id="grupoBusca"><button data-busca="vacio">Vacío</button><button data-busca="pensando">Pensando</button><button data-busca="respuesta">Respuesta</button><button data-busca="sinrespuesta">Sin respuesta</button><button data-busca="micro">Sin micrófono</button></span>
   <span class="medida" id="medida"></span>
 </div>
 <aside class="nota-cab" id="notaCab" aria-live="polite"><button class="plegar" id="plegarNota" aria-label="Plegar nota"><svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></button><h4 id="notaTit"></h4><div class="cuerpo" id="notaCuerpo"></div></aside>
@@ -951,6 +1025,24 @@ const cerrarTodo = () => ['#modal', '#panel', '#velo'].forEach(s => $(s).dataset
 const abrirBuscador = () => { $('#modal').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#campoBusca').focus(); };
 $('#abrirBuscador').addEventListener('click', abrirBuscador);
 $('#cerrarModal').addEventListener('click', cerrarTodo);
+/* Buscador: estados (vacío, pensando, respuesta, sin respuesta, micrófono) */
+const modalB = $('#modal'), campoB = $('#campoBusca');
+const estadoBusca = e => { modalB.dataset.estado = e; };
+let tBusca;
+const preguntar = q => {
+  campoB.value = q; estadoBusca('pensando'); clearTimeout(tBusca);
+  tBusca = setTimeout(() => estadoBusca(/carmen/i.test(q) && /ayer|famil|avis/i.test(q) ? 'respuesta' : 'sinrespuesta'), 1100);
+};
+campoB.addEventListener('input', () => { if (!campoB.value.trim()) estadoBusca('vacio'); });
+campoB.addEventListener('keydown', e => { if (e.key === 'Enter' && campoB.value.trim()) preguntar(campoB.value.trim()); });
+modalB.addEventListener('click', e => { const q = e.target.closest('[data-pregunta]'); if (q) { e.preventDefault(); preguntar(q.dataset.pregunta); } });
+$('#micBusca').addEventListener('click', () => estadoBusca('micro'));
+$('#escribirBusca').addEventListener('click', () => { campoB.value = ''; estadoBusca('vacio'); campoB.focus(); });
+document.querySelectorAll('#grupoBusca button').forEach(b => b.addEventListener('click', () => {
+  const e = b.dataset.busca;
+  campoB.value = e === 'vacio' || e === 'micro' ? '' : e === 'sinrespuesta' ? '¿Cuántas horas extra hizo el equipo en octubre?' : '¿Qué pasó ayer con Carmen Ruiz y falta avisar a la familia?';
+  estadoBusca(e); abrirBuscador();
+}));
 $('#cerrarPanel').addEventListener('click', cerrarTodo);
 $('#velo').addEventListener('click', cerrarTodo);
 document.addEventListener('keydown', e => {
