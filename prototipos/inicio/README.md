@@ -44,3 +44,9 @@ Respuesta al comentario de Pablo sobre la cabecera: integrar el saludo con lo qu
 | C · Una línea + panel lateral | Widget de una línea + `Action::make()->slideOver()` | 64 px |
 
 Enlace directo a cada opción: `#cabecera-A`, `#cabecera-B`, `#cabecera-C`, `#cabecera-F`.
+
+## Equipo y ficha de persona (01/12)
+El prototipo incluye ahora Equipo (`#equipo`) y la ficha de cada persona (`#equipo/andrea`), con el alta desde «+ Crear → Persona del equipo». Sigue el Figma «Residencias · Cambio flujos» (68:21913, 68:22494, 68:22697) con los cambios que piden los hilos del 30/11. La tabla de comentarios y su resolución está en Figma, debajo de las pantallas de Equipo (nodo 103:217).
+- Sin gestión de turnos en la v1 (Antonio, con el visto bueno de Pablo): fuera el cuadrante semanal, «Reorganizar», «Asignar turno», «Cambiar turno» y las etiquetas de carga.
+- Ficha sin pestañas, con «Editar datos» y «…» (Mover de planta, Añadir otro rol, Dar de baja con motivo). «Desactivar PIN» va junto a «Restablecer PIN».
+- Por alcance de la v1 (propuesta): fuera vacaciones, contrato y nóminas; DNI oculto con «Ver»; «Documentos y formación» para el apartado 7 de la UNE.
