@@ -1042,15 +1042,36 @@ const abrirPanelRol = () => {
   });
 };
 /* Importar desde un documento (Excel con todo el equipo) */
-$('#botonImportar').addEventListener('click', () => {
+/* Importar el equipo desde el Excel que ya tiene la dirección: Velia lo lee y rellena las fichas; la persona revisa y confirma */
+const abrirImportar = () => {
   $('#panelTitulo').textContent = 'Importar el equipo desde un documento';
   $('#panelCuerpo').innerHTML = `
-    <div class="paso"><span class="num">1</span><span>Descarga la plantilla y rellénala con tu equipo: nombre, rol, planta y turno habitual.<br><button class="ver" style="margin:6px 0 0" data-proto>Descargar plantilla (Excel)</button></span></div>
-    <div class="paso"><span class="num">2</span><span style="flex:1">Súbela aquí.<div class="zona-subir" style="margin-top:8px">Arrastra el archivo o <button class="ver" style="display:inline" data-proto>elígelo</button><br>Excel o CSV</div></span></div>
-    <div class="paso"><span class="num">3</span><span>Revisa la vista previa. Velia marca lo que no cuadra (un rol que no existe, una fila sin nombre) y no se importa nada hasta que confirmes.</span></div>
-    <div class="info-velia"><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span>Cada persona crea su PIN el primer día con «Es mi primer día».</span></div>`;
+    <p class="nota" style="font-size:14px;margin:0">Sube el Excel que ya usas con tu equipo, tal como lo tienes. No hace falta adaptarlo.</p>
+    <div class="zona-subir">Arrastra el archivo aquí o <button class="ver" style="display:inline" id="elegirArchivo">elígelo</button><br>Excel, CSV o PDF</div>
+    <div class="paso"><span class="num">1</span><span>Velia lee el documento y rellena la ficha de cada persona: nombre, rol, planta, turno habitual y teléfono.</span></div>
+    <div class="paso"><span class="num">2</span><span>Te enseña lo que ha entendido y marca lo que no tiene claro.</span></div>
+    <div class="paso"><span class="num">3</span><span>Revisas, corriges si hace falta y confirmas. No se guarda nada hasta entonces.</span></div>
+    <p class="nota" style="margin:0">¿Prefieres empezar de cero? <button class="ver" style="display:inline" data-proto>Descarga una plantilla</button></p>`;
   abrirPanelPie('Revisar e importar', null);
-});
+  $('#guardarPanel').disabled = true; $('#guardarPanel').style.opacity = .5;
+  $('#elegirArchivo').addEventListener('click', vistaPreviaImportar);
+};
+const vistaPreviaImportar = () => {
+  const filas = [
+    ['Rosa García', 'Auxiliar de geriatría', 'Planta 2', 'Mañana', ''],
+    ['Pilar López', 'Auxiliar de geriatría', 'Planta 2', 'Noche', ''],
+    ['Javier Ortega', 'Auxiliar de geriatría', 'Planta 1', 'Tarde', ''],
+    ['Marisa Peña', '¿Gerocultora?', 'Planta 1', 'Mañana', 'rol'],
+    ['Luis Romero', 'Fisioterapeuta', '—', 'Mañana', 'planta'],
+  ];
+  $('#panelTitulo').textContent = 'Revisa lo que ha entendido Velia';
+  $('#panelCuerpo').innerHTML = `
+    <div class="info-velia"><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span><b style="font-weight:600">equipo_almendros.xlsx</b> · Velia ha encontrado <b style="font-weight:600">5 personas</b>. 3 están listas y 2 necesitan que lo revises. <span class="pild pild-gris">Ejemplo</span></span></div>
+    <ul class="lista-simple" style="padding:0">${filas.map(f => `<li style="flex-wrap:wrap"><span style="flex:1;min-width:180px"><b style="font-weight:500">${f[0]}</b><br><span class="nota">${f[1]} · ${f[2]} · ${f[3]}</span>${f[4] === 'rol' ? '<br><span class="nota" style="color:var(--ambar-t)">«Gerocultora» no es un rol de Velia. ¿Es Auxiliar de geriatría?</span>' : f[4] === 'planta' ? '<br><span class="nota" style="color:var(--ambar-t)">No aparece su planta. Elígela o déjala como General.</span>' : ''}</span>${f[4] ? `<span class="pild pild-ambar">Revisar</span><button class="ver" style="margin-left:8px" data-proto>${f[4] === 'rol' ? 'Sí, auxiliar' : 'Poner General'}</button>` : '<span class="pild pild-verde">Lista</span>'}</li>`).join('')}</ul>
+    <p class="nota" style="margin:0">Cada persona crea su PIN el primer día con «Es mi primer día». Velia no guarda el documento, solo los datos que confirmes.</p>`;
+  abrirPanelPie('Importar 5 personas', null);
+};
+$('#botonImportar').addEventListener('click', abrirImportar);
 /* Restablecer PIN (desde el aviso, la fila, el menú «…» o la ficha) */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-restablecer]'); if (!b) return;
