@@ -557,15 +557,15 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
           <div class="acciones"><button class="boton boton-borde" id="botonImportar"><svg class="i" style="width:15px;height:15px"><use href="#i-cuadro"/></svg>Importar desde un documento</button></div>
         </div>
         <!-- Espacio de Velia para lo general de la sección (Pablo), no para sugerencias de un caso -->
-        <button class="priorizado" data-desplegable="listaEquipo" aria-expanded="false" aria-controls="listaEquipo">
+        <button class="priorizado" data-desplegable="listaEquipo" aria-expanded="true" aria-controls="listaEquipo">
           <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
           <b>Velia ha preparado</b>
           <span class="pild pild-ia">2 avisos</span>
           <span>Inés Navarro no puede entrar · 1 primer acceso pendiente</span>
-          <span class="desplegar"><span data-texto>Desplegar</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></span>
+          <span class="desplegar"><span data-texto>Plegar</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></span>
         </button>
-        <div class="lista-ia" id="listaEquipo">
-          <div class="fila-ia"><svg class="i" style="color:var(--rojo)"><use href="#i-escudo"/></svg><span class="texto"><b style="font-weight:500">Inés Navarro no puede entrar.</b> Lo avisó a las 14:52 desde la tablet de Planta 2. También lo ve Ana Torres, responsable de turno.</span><button class="boton boton-primario" data-restablecer="ines">Restablecer PIN</button></div>
+        <div class="lista-ia" id="listaEquipo" data-abierto="true">
+          <div class="fila-ia"><svg class="i" style="color:var(--rojo)"><use href="#i-escudo"/></svg><span class="texto"><b style="font-weight:500">Inés Navarro no puede entrar.</b> Avisó a las 14:52 desde la tablet de Planta 2. Ana Torres, responsable de turno, no lo ha resuelto en 15 minutos.</span><button class="boton boton-primario" data-restablecer="ines">Restablecer PIN</button></div>
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-equipo"/></svg><span class="texto">Laura Méndez se dio de alta hace 2 días y aún no ha entrado en Velia. Recuérdale que en la tablet pulse «Es mi primer día».</span><button class="boton boton-borde" data-ficha="laura">Ver ficha</button></div>
         </div>
       </section>
@@ -698,7 +698,9 @@ const ic = (id, st = '') => `<svg class="i" style="${st}"><use href="#i-${id}"/>
 
 /* Hoy necesita tu decisión: contenido de Figma. La bombilla explica qué hace al pasar el ratón; al pulsarla, la sugerencia con sus acciones */
 const avisos = [
-  {tipo:'Urgente', cls:'pild-rojo', titulo:'Caídas de noche en Planta 2', repite:true, sub:'3 esta semana · Hace 2 h', accion:'Revisar', primario:true,
+  /* Escalado: la responsable de turno no lo ha resuelto en 15 minutos → sube a la dirección, el primero */
+  {tipo:'Urgente', cls:'pild-rojo', titulo:'Inés Navarro no puede entrar', repite:false, sub:'Avisó a las 14:52 desde la tablet de Planta 2 · Ana Torres no lo ha resuelto en 15 min', accion:'Restablecer PIN', primario:true, restablecer:'ines'},
+  {tipo:'Urgente', cls:'pild-rojo', titulo:'Caídas de noche en Planta 2', repite:true, sub:'3 esta semana · Hace 2 h', accion:'Revisar', primario:false,
    sug:'Las 3 caídas fueron entre las 2:00 y las 4:00. Revisa con el turno de noche la iluminación del pasillo.', acciones:['Preguntar al turno','Asignar seguimiento','No procede']},
   {tipo:'Equipo', cls:'pild-ambar', titulo:'Carga de trabajo elevada en Planta 1', repite:true, sub:'Cierra con pendientes 4 de 7 días', accion:'Reorganizar',
    sug:'Los pendientes se concentran en las habitaciones 105–107.', acciones:['Ver los turnos','Ya lo he revisado','No procede']},
@@ -713,7 +715,7 @@ $('#avisos').innerHTML = avisos.map((a, i) => `
         <div class="aviso-sub">${esc(a.sub)}</div>
       </div>
       ${a.sug ? `<button class="bombilla" aria-expanded="false" aria-controls="sug${i}" data-sug="${i}" aria-label="Ver lo que sugiere Velia" data-tip="Velia sugiere qué hacer">${ic('bombilla')}</button>` : ''}
-      <button class="boton ${a.primario ? 'boton-primario' : 'boton-borde'}" data-proto>${esc(a.accion)}</button>
+      <button class="boton ${a.primario ? 'boton-primario' : 'boton-borde'}" ${a.restablecer ? `data-restablecer="${a.restablecer}"` : 'data-proto'}>${esc(a.accion)}</button>
     </div>
     ${a.sug ? `<div class="sugerencia" id="sug${i}"><b>Velia sugiere ·</b> ${esc(a.sug)}<div class="acciones">${a.acciones.map((t, j) => `<button class="chip-accion ${j === 0 ? 'primario' : ''}" data-proto>${esc(t)}</button>`).join('')}</div></div>` : ''}
   </li>`).join('');
@@ -911,7 +913,7 @@ const equipo = [
   {id:'andrea', n:'Andrea Morales', ini:'AM', col:'#B5651D', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:55', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'andrea.morales@losalmendros.es', dias:['M','M','L','M','M','',''], ultimo:'hoy, 07:55'},
   {id:'carlos', n:'Carlos Ruiz', ini:'CR', col:'#6B8E23', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:'07:58', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'carlos.ruiz@losalmendros.es', dias:['L','M','M','M','M','',''], ultimo:'hoy, 07:58'},
   {id:'ana', n:'Ana Torres', ini:'AT', col:'#A0522D', rol:'Auxiliar de geriatría', resp:true, planta:'Planta 2', grupo:'aux', ahora:null, estado:['No está ahora','pild-gris'], franja:'t', turno:'Tarde', correo:'ana.torres@losalmendros.es', dias:['T','T','L','T','',' ',''], ultimo:'ayer, 22:04'},
-  {id:'ines', n:'Inés Navarro', ini:'IN', col:'#4682B4', rol:'Auxiliar de geriatría', planta:'Planta 2', grupo:'aux', ahora:null, avisoHora:'14:52', estado:['No puede entrar','pild-rojo'], franja:'t', turno:'Tarde', correo:'ines.navarro@losalmendros.es', dias:['T','T','L','L','',' ',''], ultimo:'jueves, 15:02', bloqueo:'Avisó hoy a las 14:52 desde la tablet de Planta 2 de que no puede entrar. También lo ve Ana Torres, responsable de turno.'},
+  {id:'ines', n:'Inés Navarro', ini:'IN', col:'#4682B4', rol:'Auxiliar de geriatría', planta:'Planta 2', grupo:'aux', ahora:null, avisoHora:'14:52', estado:['No puede entrar','pild-rojo'], franja:'t', turno:'Tarde', correo:'ines.navarro@losalmendros.es', dias:['T','T','L','L','',' ',''], ultimo:'jueves, 15:02', bloqueo:'Avisó hoy a las 14:52 desde la tablet de Planta 2 de que no puede entrar. Se avisó primero a Ana Torres, responsable de turno; a los 15 minutos sin resolver, a la dirección.'},
   {id:'laura', n:'Laura Méndez', ini:'LM', col:'#7C6BB1', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', ahora:null, estado:['Aún no ha entrado en Velia','pild-ambar'], franja:'', turno:'Tarde', correo:'laura.mendez@losalmendros.es', dias:['','','','','','',''], ultimo:'todavía no ha entrado', nuevo:true},
   {id:'miguel', n:'Miguel Ángel Soto', ini:'MS', col:'#2F4F4F', rol:'Enfermero', planta:'General', grupo:'san', ahora:'07:40', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'miguel.soto@losalmendros.es', dias:['M','M','M','L','M','',''], ultimo:'hoy, 07:40'},
   {id:'amelia', n:'Amelia Domínguez', ini:'AD', col:'#8B4513', rol:'Médica', planta:'General', grupo:'san', ahora:'09:02', estado:['En el centro','pild-verde'], franja:'m', turno:'Mañana', correo:'amelia.dominguez@losalmendros.es', dias:['M','','M','','M','',''], ultimo:'hoy, 09:02'},

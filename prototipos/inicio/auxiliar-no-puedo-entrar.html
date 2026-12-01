@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velia · App de la auxiliar · ¿No puedes entrar?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* App de la auxiliar (tablet o móvil, 390 px). Flujo «¿No puedes entrar?» · 01/12/2026 */
+:root{--fondo:#F4F5F9;--tinta:#1A1B21;--gris:#4B4E59;--gris2:#747683;--linea:#E5E7EE;--azul:#0F3D95;--azul-s:#F4F6FF;--azul-l:#CCD8FA;--verde:#15803D;--verde-s:#F0FDF4;--rojo:#BA1A1A;--rojo-s:#FFF2F1;--ambar-s:#FEF9EC;--ambar-t:#78350F}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.45 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:#E9EAF0;padding:32px;display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.etq{font-size:13px;color:var(--gris);margin:0 0 10px;font-weight:600}
+.pantalla{width:390px;height:844px;background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -12px rgba(16,24,40,.25)}
+.barra{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px;font-size:13px;color:var(--gris)}
+.logo{font-weight:700;font-size:22px;color:var(--tinta);letter-spacing:-.02em}
+.cuerpo{flex:1;display:flex;flex-direction:column;padding:12px 24px 24px;gap:16px}
+h1{margin:8px 0 0;font-size:26px;font-weight:600;line-height:1.2}
+.sub{margin:0;color:var(--gris);font-size:15px;font-weight:400}
+.puntos{display:flex;gap:16px;justify-content:center;margin:12px 0 4px}
+.puntos span{width:16px;height:16px;border-radius:99px;border:2px solid var(--azul-l)}
+.puntos span.lleno{background:var(--azul);border-color:var(--azul)}
+.error{text-align:center;color:var(--rojo);font-size:14px;margin:0}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.tecla{height:64px;border-radius:18px;background:var(--fondo);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500}
+.tecla.vacia{background:transparent}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;font-size:17px;font-weight:600;width:100%;border:0}
+.primario{background:var(--azul);color:#fff}
+.borde{background:#fff;color:var(--azul);border:1.5px solid var(--azul)}
+.texto{background:transparent;color:var(--azul);min-height:48px}
+.destacado{background:var(--ambar-s);color:var(--ambar-t);border:1.5px solid #F3D9A4}
+.pie{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.persona{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1.5px solid var(--linea);border-radius:16px;font-size:17px}
+.persona.elegida{border-color:var(--azul);background:var(--azul-s)}
+.avatar{width:44px;height:44px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;flex:none}
+.opcion{border:1.5px solid var(--linea);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.opcion.principal{border-color:var(--azul);background:var(--azul-s)}
+.opcion b{font-size:17px}
+.opcion p{margin:0;color:var(--gris);font-size:14px;font-weight:400}
+.nota{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--fondo);font-size:13px;color:var(--gris);font-weight:400}
+.ok{width:72px;height:72px;border-radius:99px;background:var(--verde-s);color:var(--verde);display:flex;align-items:center;justify-content:center;font-size:36px;margin:24px auto 0}
+.aviso{width:72px;height:72px;border-radius:99px;background:var(--ambar-s);color:var(--ambar-t);display:flex;align-items:center;justify-content:center;font-size:34px;margin:24px auto 0}
+.centro{text-align:center}
+.volver{color:var(--azul);font-size:15px;display:flex;align-items:center;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;background:var(--verde-s);color:#14532D;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- 1 · PIN, tras dos intentos fallidos -->
+<div><p class="etq">AUX-PIN-01 · Dos intentos fallidos</p>
+<div class="pantalla" id="p1">
+  <div class="barra"><span class="logo">velia</span><span>Planta 2 · 14:52</span></div>
+  <div class="cuerpo">
+    <h1>Escribe tu PIN</h1>
+    <p class="sub">Para entrar en tu turno.</p>
+    <div class="puntos"><span></span><span></span><span></span><span></span></div>
+    <p class="error">El PIN no es correcto. Vuelve a probar.</p>
+    <div class="teclado">
+      <div class="tecla">1</div><div class="tecla">2</div><div class="tecla">3</div>
+      <div class="tecla">4</div><div class="tecla">5</div><div class="tecla">6</div>
+      <div class="tecla">7</div><div class="tecla">8</div><div class="tecla">9</div>
+      <div class="tecla vacia"></div><div class="tecla">0</div><div class="tecla vacia">⌫</div>
+    </div>
+    <div class="pie">
+      <!-- Siempre visible; tras dos fallos se destaca -->
+      <button class="boton destacado">¿No puedes entrar?</button>
+      <button class="boton texto">Es mi primer día</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 2 · ¿Quién eres? (solo la planta de esta tablet) -->
+<div><p class="etq">AUX-PIN-02 · ¿Quién eres?</p>
+<div class="pantalla" id="p2">
+  <div class="barra"><span class="volver">← Volver</span><span>Planta 2</span></div>
+  <div class="cuerpo">
+    <h1>¿Quién eres?</h1>
+    <p class="sub">Elige tu nombre.</p>
+    <div class="persona"><span class="avatar" style="background:#A0522D">AT</span>Ana Torres</div>
+    <div class="persona elegida"><span class="avatar" style="background:#4682B4">IN</span>Inés Navarro</div>
+    <div class="persona"><span class="avatar" style="background:#8E6C8A">RG</span>Rosa García</div>
+    <div class="persona"><span class="avatar" style="background:#5F7A61">PL</span>Pilar López</div>
+    <div class="pie"><button class="boton primario">Seguir</button></div>
+  </div>
+</div></div>
+
+<!-- 3 · Dos caminos: en persona (principal) o avisar -->
+<div><p class="etq">AUX-PIN-03 · Cómo lo resolvemos</p>
+<div class="pantalla" id="p3">
+  <div class="barra"><span class="volver">← Volver</span><span>Planta 2</span></div>
+  <div class="cuerpo">
+    <h1>Inés, lo resolvemos ahora</h1>
+    <p class="sub">Tu PIN se puede cambiar en un minuto.</p>
+    <div class="opcion principal">
+      <b>Que me ayude la responsable de turno</b>
+      <p>Hoy es Ana Torres. Pídele que venga y escriba su PIN en esta tablet.</p>
+      <button class="boton primario" style="margin-top:6px">Ana está aquí</button>
+    </div>
+    <div class="opcion">
+      <b>No está ahora</b>
+      <p>Le avisamos. Si en 15 minutos no puede, avisamos a la dirección.</p>
+      <button class="boton borde" style="margin-top:6px">Avisar</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- 4 · La responsable confirma con su PIN -->
+<div><p class="etq">AUX-PIN-04 · La responsable confirma</p>
+<div class="pantalla" id="p4">
+  <div class="barra"><span class="volver">← Volver</span><span>Planta 2</span></div>
+  <div class="cuerpo">
+    <h1>Ana, escribe tu PIN</h1>
+    <p class="sub">Para cambiar el PIN de <b style="color:var(--tinta)">Inés Navarro</b>.</p>
+    <div class="puntos"><span class="lleno"></span><span class="lleno"></span><span></span><span></span></div>
+    <div class="teclado">
+      <div class="tecla">1</div><div class="tecla">2</div><div class="tecla">3</div>
+      <div class="tecla">4</div><div class="tecla">5</div><div class="tecla">6</div>
+      <div class="tecla">7</div><div class="tecla">8</div><div class="tecla">9</div>
+      <div class="tecla vacia"></div><div class="tecla">0</div><div class="tecla vacia">⌫</div>
+    </div>
+    <div class="nota">🔒 Queda registrado que Ana Torres ha cambiado el PIN de Inés, hoy a las 14:54.</div>
+  </div>
+</div></div>
+
+<!-- 5 · Inés crea su PIN nuevo y entra -->
+<div><p class="etq">AUX-PIN-05 · PIN nuevo</p>
+<div class="pantalla" id="p5">
+  <div class="barra"><span class="logo">velia</span><span>Planta 2</span></div>
+  <div class="cuerpo">
+    <div class="ok">✓</div>
+    <h1 class="centro">Inés, crea tu PIN nuevo</h1>
+    <p class="sub centro">4 números que recuerdes. No lo compartas.</p>
+    <div class="puntos"><span class="lleno"></span><span class="lleno"></span><span class="lleno"></span><span></span></div>
+    <div class="teclado">
+      <div class="tecla">1</div><div class="tecla">2</div><div class="tecla">3</div>
+      <div class="tecla">4</div><div class="tecla">5</div><div class="tecla">6</div>
+      <div class="tecla">7</div><div class="tecla">8</div><div class="tecla">9</div>
+      <div class="tecla vacia"></div><div class="tecla">0</div><div class="tecla vacia">⌫</div>
+    </div>
+    <p class="sub centro" style="font-size:13px">Después entras directamente a Mi planta.</p>
+  </div>
+</div></div>
+
+<!-- 6 · Avisado (la responsable no está) -->
+<div><p class="etq">AUX-PIN-06 · Avisado</p>
+<div class="pantalla" id="p6">
+  <div class="barra"><span class="logo">velia</span><span>Planta 2</span></div>
+  <div class="cuerpo">
+    <div class="aviso">!</div>
+    <h1 class="centro">Hemos avisado a Ana Torres</h1>
+    <p class="sub centro">Si en 15 minutos no puede, avisamos a la dirección. Te cambiarán el PIN en cuanto puedan.</p>
+    <div class="nota">📝 Mientras, apunta en la hoja de la planta lo que hagas. Cuando entres, lo pasas a Velia.</div>
+    <div class="pie">
+      <button class="boton borde">Volver a probar mi PIN</button>
+      <button class="boton texto">Volver al inicio</button>
+    </div>
+  </div>
+</div></div>
+
+</body>
+</html>
