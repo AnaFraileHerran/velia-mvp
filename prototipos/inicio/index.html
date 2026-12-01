@@ -292,6 +292,28 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
 .dialogo[data-abierto=true]{display:block}
 .dialogo h3{margin:0 0 6px;font-size:18px;font-weight:600}
 .boton-rojo{background:var(--rojo);color:#fff}
+.barra-tabla{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.busca-tabla{display:flex;align-items:center;gap:8px;height:40px;width:320px;max-width:100%;padding:0 12px;border:1px solid var(--borde);border-radius:999px;color:var(--gris)}
+.busca-tabla input{border:0;outline:none;flex:1;font-size:14px;background:transparent}
+.filtros-activos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 16px 0;padding:8px 12px;border-radius:12px;background:#F4F5F9;font-size:13px;color:var(--gris)}
+.filtros-activos[hidden]{display:none}
+.filtros-activos button.limpiar{margin-left:auto;color:var(--azul);font-size:13px}
+.filtros-activos button.limpiar:hover{text-decoration:underline}
+.tabla-cab,.persona-fila{display:grid;grid-template-columns:minmax(220px,2.2fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr) 236px;align-items:center;gap:12px}
+.tabla-cab{padding:12px 28px 6px;font-size:12px;color:var(--gris2)}
+.persona-fila .col-nombre{display:flex;align-items:center;gap:12px;min-width:0}
+.persona-fila .celda{font-size:14px;font-weight:400;color:#373C46}
+.persona-acciones{justify-content:flex-end}
+.tab-mas{width:30px;height:30px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--azul)}
+.tab-mas:hover{background:#fff;box-shadow:0 0 0 1px var(--azul-l)}
+.aviso-pin{margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:var(--rojo-s);color:var(--rojo-t);font-size:13px;font-weight:400}
+.aviso-pin[hidden]{display:none}
+.opcion{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--borde);border-radius:12px;font-size:14px;cursor:pointer}
+.opcion small{display:block;color:var(--gris);font-size:12px;font-weight:400}
+.paso{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.paso .num{width:26px;height:26px;border-radius:999px;background:var(--azul-s);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.zona-subir{border:1.5px dashed var(--azul-l);border-radius:14px;padding:22px;text-align:center;color:var(--gris);font-size:13px;font-weight:400}
+@media(max-width:1100px){.tabla-cab{display:none}.persona-fila{grid-template-columns:minmax(0,1fr) auto}.persona-fila .celda{display:none}}
 .fuera-v1{padding:28px;text-align:center;color:var(--gris);font-weight:400}
 @media(max-width:1100px){.ficha-rejilla{grid-template-columns:minmax(0,1fr)}.franjas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cab-pagina,.ficha-cab{flex-wrap:wrap}.dias{grid-template-columns:repeat(4,minmax(0,1fr))}.campos-2{grid-template-columns:1fr}.persona-fila{flex-wrap:wrap}.tabs{margin-left:0;overflow-x:auto;max-width:100%}}
@@ -505,20 +527,22 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
         <div class="cab-pagina">
           <div>
             <h1>Equipo <span class="ayuda" tabindex="0" data-tip="Quién trabaja en la residencia, quién está hoy y su acceso a Velia" style="width:20px;height:20px;border:1.5px solid var(--gris);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--gris)">?</span> <span class="pild pild-azul">14 profesionales</span></h1>
-            <p class="sub">6 en turno ahora · 1 persona sin primer acceso</p>
+            <p class="sub">6 en turno ahora · 1 persona no puede entrar · 1 sin primer acceso</p>
           </div>
+          <!-- Pablo: crear en bloque desde un documento con todo el equipo -->
+          <div class="acciones"><button class="boton boton-borde" id="botonImportar"><svg class="i" style="width:15px;height:15px"><use href="#i-cuadro"/></svg>Importar desde un documento</button></div>
         </div>
         <!-- Espacio de Velia para lo general de la sección (Pablo), no para sugerencias de un caso -->
         <button class="priorizado" data-desplegable="listaEquipo" aria-expanded="false" aria-controls="listaEquipo">
           <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
           <b>Velia ha preparado</b>
           <span class="pild pild-ia">2 avisos</span>
-          <span>1 primer acceso pendiente · 1 PIN restablecido anoche</span>
+          <span>Inés Navarro no puede entrar · 1 primer acceso pendiente</span>
           <span class="desplegar"><span data-texto>Desplegar</span> <svg class="i" style="width:14px;height:14px"><use href="#i-abajo"/></svg></span>
         </button>
         <div class="lista-ia" id="listaEquipo">
+          <div class="fila-ia"><svg class="i" style="color:var(--rojo)"><use href="#i-escudo"/></svg><span class="texto"><b style="font-weight:500">Inés Navarro no puede entrar.</b> Lo avisó a las 14:52 desde la tablet de Planta 2. También lo ve Ana Torres, responsable de turno.</span><button class="boton boton-primario" data-restablecer="ines">Restablecer PIN</button></div>
           <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-equipo"/></svg><span class="texto">Laura Méndez se dio de alta hace 2 días y aún no ha entrado en Velia. Recuérdale que en la tablet pulse «Es mi primer día».</span><button class="boton boton-borde" data-ficha="laura">Ver ficha</button></div>
-          <div class="fila-ia"><svg class="i" style="color:var(--ia)"><use href="#i-check"/></svg><span class="texto">Ana Torres (responsable de turno) restableció anoche el PIN de Inés Navarro. Queda registrado.</span><button class="boton boton-borde" data-ficha="ines">Ver ficha</button></div>
         </div>
       </section>
 
@@ -536,8 +560,11 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
         <div class="cab">
           <span class="icono-c"><svg class="i"><use href="#i-equipo"/></svg></span>
           <h2 id="t-prof">Profesionales</h2>
-          <div class="tabs" role="group" aria-label="Filtrar" id="tabsEquipo"></div>
+          <div class="tabs" role="group" aria-label="Filtrar por rol" id="tabsEquipo"></div>
         </div>
+        <div class="barra-tabla"><label class="busca-tabla"><svg class="i" style="width:16px;height:16px"><use href="#i-lupa"/></svg><input id="buscaEquipo" placeholder="Buscar personal por nombre" aria-label="Buscar personal por nombre"></label></div>
+        <div class="filtros-activos" id="filtrosActivos" hidden><span>Filtrando por:</span><span id="filtrosTexto"></span><button class="limpiar" id="limpiarFiltro">Limpiar filtro</button></div>
+        <div class="tabla-cab" aria-hidden="true"><span>Profesional</span><span>Rol</span><span>Planta</span><span>Turno habitual</span><span>Estado</span><span></span></div>
         <ul class="personas-lista" id="personas"></ul>
       </section>
     </main>
@@ -571,7 +598,8 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
             <div class="cab"><span class="icono-c"><svg class="i"><use href="#i-escudo"/></svg></span><h2>Acceso a Velia</h2><span class="pild pild-verde" style="margin-left:auto" id="fichaAccesoEstado">Activo</span></div>
             <div class="pin"><span>PIN<br><b>••••</b></span><span class="nota" id="fichaUltimo">Último acceso: hoy, 07:55</span></div>
             <!-- Desactivar PIN, junto a la gestión del PIN (Pablo) -->
-            <div class="pin-acciones"><button class="boton boton-borde" data-proto>Restablecer PIN</button><button class="boton-texto-rojo" data-proto>Desactivar PIN</button></div>
+            <p class="aviso-pin" id="fichaAvisoPin" hidden></p>
+            <div class="pin-acciones"><button class="boton boton-borde" id="fichaRestablecer">Restablecer PIN</button><button class="boton-texto-rojo" data-proto>Desactivar PIN</button></div>
           </section>
           <section class="tarjeta">
             <div class="cab"><span class="icono-c"><svg class="i"><use href="#i-res"/></svg></span><h2>Datos</h2></div>
@@ -626,6 +654,12 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
   <p class="nota" style="font-size:14px;margin:0 0 14px">Se desactiva su PIN y deja de aparecer en el equipo. Su historial se conserva para la auditoría.</p>
   <label class="campo">Motivo<select><option>Fin de contrato</option><option>Baja voluntaria</option><option>Traslado a otra residencia</option><option>Otro</option></select></label>
   <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="boton boton-blanco" data-cerrar-baja>Cancelar</button><button class="boton boton-rojo" data-proto>Dar de baja</button></div>
+</div>
+<!-- Restablecer PIN: lo hace la dirección o la responsable de turno; queda registrado -->
+<div class="dialogo" id="dialogoPin" role="dialog" aria-modal="true" aria-labelledby="tPin">
+  <h3 id="tPin">Restablecer el PIN de <span data-nombre></span></h3>
+  <p class="nota" style="font-size:14px;margin:0 0 14px">Velia le da un PIN de un solo uso. Díselo en persona o por teléfono; al entrar, crea uno nuevo. Queda registrado quién lo ha restablecido y cuándo.</p>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="boton boton-blanco" data-cerrar-dialogo>Cancelar</button><button class="boton boton-primario" data-proto>Restablecer PIN</button></div>
 </div>
 <div class="aviso-proto" id="avisoProto" role="status"></div>
 
@@ -849,8 +883,8 @@ elegirCab(inicial);
 const equipo = [
   {id:'andrea', n:'Andrea Morales', ini:'AM', col:'#B5651D', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', estado:['En turno · Mañana','pild-verde'], franja:'m', turno:'Mañana', correo:'andrea.morales@losalmendros.es', dias:['M','M','L','M','M','',''], ultimo:'hoy, 07:55'},
   {id:'carlos', n:'Carlos Ruiz', ini:'CR', col:'#6B8E23', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', estado:['En turno · Mañana','pild-verde'], franja:'m', turno:'Mañana', correo:'carlos.ruiz@losalmendros.es', dias:['L','M','M','M','M','',''], ultimo:'hoy, 07:58'},
-  {id:'ana', n:'Ana Torres', ini:'AT', col:'#A0522D', rol:'Auxiliar de geriatría · Responsable de turno', planta:'Planta 2', grupo:'aux', estado:['Entra a las 15:00','pild-gris'], franja:'t', turno:'Tarde', correo:'ana.torres@losalmendros.es', dias:['T','T','L','T','',' ',''], ultimo:'ayer, 22:04'},
-  {id:'ines', n:'Inés Navarro', ini:'IN', col:'#4682B4', rol:'Auxiliar de geriatría', planta:'Planta 2', grupo:'aux', estado:['Entra a las 15:00','pild-gris'], franja:'t', turno:'Tarde', correo:'ines.navarro@losalmendros.es', dias:['N','N','L','L','',' ',''], ultimo:'ayer, 23:10 · PIN restablecido'},
+  {id:'ana', n:'Ana Torres', ini:'AT', col:'#A0522D', rol:'Auxiliar de geriatría', resp:true, planta:'Planta 2', grupo:'aux', estado:['Entra a las 15:00','pild-gris'], franja:'t', turno:'Tarde', correo:'ana.torres@losalmendros.es', dias:['T','T','L','T','',' ',''], ultimo:'ayer, 22:04'},
+  {id:'ines', n:'Inés Navarro', ini:'IN', col:'#4682B4', rol:'Auxiliar de geriatría', planta:'Planta 2', grupo:'aux', estado:['No puede entrar','pild-rojo'], franja:'t', turno:'Tarde', correo:'ines.navarro@losalmendros.es', dias:['T','T','L','L','',' ',''], ultimo:'jueves, 15:02', bloqueo:'Avisó hoy a las 14:52 desde la tablet de Planta 2 de que no puede entrar. También lo ve Ana Torres, responsable de turno.'},
   {id:'laura', n:'Laura Méndez', ini:'LM', col:'#7C6BB1', rol:'Auxiliar de geriatría', planta:'Planta 1', grupo:'aux', estado:['Sin primer acceso','pild-ambar'], franja:'', turno:'Tarde', correo:'laura.mendez@losalmendros.es', dias:['','','','','','',''], ultimo:'todavía no ha entrado', nuevo:true},
   {id:'miguel', n:'Miguel Ángel Soto', ini:'MS', col:'#2F4F4F', rol:'Enfermero', planta:'General', grupo:'san', estado:['En turno · Mañana','pild-verde'], franja:'m', turno:'Mañana', correo:'miguel.soto@losalmendros.es', dias:['M','M','M','L','M','',''], ultimo:'hoy, 07:40'},
   {id:'amelia', n:'Amelia Domínguez', ini:'AD', col:'#8B4513', rol:'Médica', planta:'General', grupo:'san', estado:['En turno · Mañana','pild-verde'], franja:'m', turno:'Mañana', correo:'amelia.dominguez@losalmendros.es', dias:['M','','M','','M','',''], ultimo:'hoy, 09:02'},
@@ -860,24 +894,36 @@ const franjas = [
   {id:'t', n:'Tarde', h:'15:00 — 22:00', p:4, est:['Empieza a las 15:00','pild-gris']},
   {id:'n', n:'Noche', h:'22:00 — 08:00', p:4, est:['Empieza a las 22:00','pild-gris']},
 ];
-const tabsE = [['todos','Todos',14],['turno','En turno',6],['aux','Auxiliares',8],['san','Sanitarios',4],['otros','Otros',2]];
+let tabsE = [['todos','Todos',14],['turno','En turno',6],['aux','Auxiliares',8],['san','Sanitarios',4],['otros','Otros',2]];
+let buscaE = '';
 let filtroE = 'todos';
 $('#franjas').innerHTML = franjas.map(f => {
   const gente = equipo.filter(p => p.franja === f.id);
-  return `<button class="franja" data-franja="${f.id}" aria-pressed="false"><span class="franja-cab"><b style="font-weight:500">${f.n}</b><span class="pild ${f.est[1]}">${f.est[0]}</span></span><span class="nota">${f.h} · ${f.p} personas</span><span class="personas"><span class="pila">${gente.map(p => `<span class="avatar" style="background:${p.col}">${p.ini}</span>`).join('')}</span>${gente.length ? esc(gente.map(p => p.n.split(' ')[0]).join(', ')) + (f.p > gente.length ? ` y ${f.p - gente.length} más` : '') : 'Aún no han entrado'}</span></button>`;
+  return `<button class="franja" data-franja="${f.id}" aria-pressed="false"><span class="franja-cab"><b style="font-weight:500">${f.n}</b><span class="pild ${f.est[1]}">${f.est[0]}</span></span><span class="nota">${f.h} · ${f.p} personas</span><span class="personas"><span class="pila">${gente.map(p => `<span class="avatar" style="background:${p.col}">${p.ini}</span>`).join('')}</span>${gente.length ? (f.id === 'm' ? '' : 'Entran: ') + esc(gente.map(p => p.n.split(' ')[0]).join(', ')) + (f.p > gente.length ? ` y ${f.p - gente.length} más` : '') : 'Aún no han entrado'}</span></button>`;
 }).join('');
-$('#tabsEquipo').innerHTML = tabsE.map(t => `<button data-tab="${t[0]}" aria-pressed="${t[0] === 'todos'}">${t[1]} (${t[2]})</button>`).join('');
+const pintarTabs = () => { $('#tabsEquipo').innerHTML = tabsE.map(t => `<button data-tab="${t[0]}" aria-pressed="${t[0] === (filtroE.startsWith('f-') ? '' : filtroE)}">${esc(t[1])} (${t[2]})</button>`).join('') + `<button class="tab-mas" id="botonRol" aria-label="Añadir rol" data-tip="Añadir rol (por ejemplo, Ocio o Fisioterapia)"><svg class="i" style="width:16px;height:16px"><use href="#i-mas"/></svg></button>`; };
+pintarTabs();
+const nombreFranja = {m:'mañana', t:'tarde', n:'noche'};
 const pintarEquipo = () => {
-  const lista = equipo.filter(p => filtroE === 'todos' || (filtroE === 'turno' && p.franja === 'm') || p.grupo === filtroE || (filtroE.startsWith('f-') && p.franja === filtroE.slice(2)));
+  const q = buscaE.trim().toLowerCase();
+  const lista = equipo.filter(p => (filtroE === 'todos' || (filtroE === 'turno' && p.franja === 'm') || p.grupo === filtroE || (filtroE.startsWith('f-') && p.franja === filtroE.slice(2))) && (!q || p.n.toLowerCase().includes(q)));
+  const partes = [];
+  if (filtroE.startsWith('f-')) partes.push('Franja de ' + nombreFranja[filtroE.slice(2)]);
+  if (q) partes.push('Nombre: «' + buscaE.trim() + '»');
+  $('#filtrosActivos').hidden = !partes.length;
+  $('#filtrosTexto').innerHTML = partes.map(t => `<span class="pild pild-azul">${esc(t)}</span>`).join(' ');
   $('#personas').innerHTML = lista.map(p => `
     <li class="persona-fila" data-ficha="${p.id}" tabindex="0" role="link" aria-label="Abrir la ficha de ${esc(p.n)}">
-      <span class="avatar" style="background:${p.col}">${p.ini}</span>
-      <div><div class="persona-nombre">${esc(p.n)} <span class="pild ${p.estado[1]}">${esc(p.estado[0])}</span></div><div class="persona-sub">${esc(p.rol)} · ${esc(p.planta)}</div></div>
-      <span class="persona-acciones">${p.nuevo ? `<button class="boton boton-borde" data-proto>Recordar primer acceso</button>` : ''}<span style="position:relative"><button class="mas" aria-label="Más acciones" data-mas="${p.id}">⋯</button><span class="menu-mini" data-menu="${p.id}"><button data-ficha="${p.id}">Ver ficha</button><button data-proto>Restablecer PIN</button><button data-proto>Mover de planta</button><hr><button class="peligro" data-baja="${p.id}">Dar de baja…</button></span></span></span>
+      <span class="col-nombre"><span class="avatar" style="background:${p.col}">${p.ini}</span><span><span class="persona-nombre">${esc(p.n)}</span>${p.resp ? '<span class="persona-sub">Responsable de turno</span>' : ''}</span></span>
+      <span class="celda">${esc(p.rol)}</span><span class="celda">${esc(p.planta)}</span><span class="celda">${esc(p.turno)}</span>
+      <span><span class="pild ${p.estado[1]}">${esc(p.estado[0])}</span></span>
+      <span class="persona-acciones">${p.nuevo ? `<button class="boton boton-borde" data-proto>Recordar primer acceso</button>` : ''}${p.bloqueo ? `<button class="boton boton-primario" data-restablecer="${p.id}">Restablecer PIN</button>` : ''}<span style="position:relative"><button class="mas" aria-label="Más acciones" data-mas="${p.id}">⋯</button><span class="menu-mini" data-menu="${p.id}"><button data-ficha="${p.id}">Ver ficha</button><button data-restablecer="${p.id}">Restablecer PIN</button><button data-proto>Mover de planta</button><hr><button class="peligro" data-baja="${p.id}">Dar de baja…</button></span></span></span>
     </li>`).join('') || '<li class="fuera-v1">Nadie en este filtro.</li>';
 };
 pintarEquipo();
-$('#tabsEquipo').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; filtroE = b.dataset.tab; document.querySelectorAll('#tabsEquipo button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.franja').forEach(x => x.setAttribute('aria-pressed', 'false')); pintarEquipo(); });
+$('#buscaEquipo').addEventListener('input', e => { buscaE = e.target.value; pintarEquipo(); });
+$('#limpiarFiltro').addEventListener('click', () => { buscaE = ''; $('#buscaEquipo').value = ''; filtroE = 'todos'; document.querySelectorAll('.franja').forEach(x => x.setAttribute('aria-pressed', 'false')); pintarTabs(); pintarEquipo(); });
+$('#tabsEquipo').addEventListener('click', e => { if (e.target.closest('#botonRol')) { abrirPanelRol(); return; } const b = e.target.closest('[data-tab]'); if (!b) return; filtroE = b.dataset.tab; document.querySelectorAll('#tabsEquipo button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.franja').forEach(x => x.setAttribute('aria-pressed', 'false')); pintarEquipo(); });
 $('#franjas').addEventListener('click', e => { const b = e.target.closest('[data-franja]'); if (!b) return; const ya = b.getAttribute('aria-pressed') === 'true'; document.querySelectorAll('.franja').forEach(x => x.setAttribute('aria-pressed', 'false')); filtroE = ya ? 'todos' : 'f-' + b.dataset.franja; b.setAttribute('aria-pressed', !ya); document.querySelectorAll('#tabsEquipo button').forEach(x => x.setAttribute('aria-pressed', ya && x.dataset.tab === 'todos')); pintarEquipo(); });
 
 /* Ficha */
@@ -898,10 +944,12 @@ const pintarFicha = id => {
     ['Lunes, 23 de noviembre · ' + p.turno + ' (' + p.planta + ')', 'Relevo sin pendientes', 'pild-verde'],
   ].map(t => `<li>${esc(t[0])}<span class="pild ${t[2]}">${esc(t[1])}</span></li>`).join('');
   $('#fichaUltimo').textContent = 'Último acceso: ' + p.ultimo;
-  $('#fichaAccesoEstado').textContent = p.nuevo ? 'Pendiente del primer acceso' : 'Activo';
-  $('#fichaAccesoEstado').className = 'pild ' + (p.nuevo ? 'pild-ambar' : 'pild-verde');
+  $('#fichaAccesoEstado').textContent = p.bloqueo ? 'No puede entrar' : p.nuevo ? 'Pendiente del primer acceso' : 'Activo';
+  $('#fichaAccesoEstado').className = 'pild ' + (p.bloqueo ? 'pild-rojo' : p.nuevo ? 'pild-ambar' : 'pild-verde');
+  $('#fichaAvisoPin').hidden = !p.bloqueo; $('#fichaAvisoPin').textContent = p.bloqueo || '';
+  $('#fichaRestablecer').className = 'boton ' + (p.bloqueo ? 'boton-primario' : 'boton-borde'); $('#fichaRestablecer').dataset.restablecer = p.id;
   $('#fichaDatos').innerHTML = [['Rol', p.rol], ['Planta o área', p.planta], ['Turno habitual', p.turno], ['Teléfono', '612 345 678'], ['DNI', '<span id="dniOculto">•••••••• X</span> <button class="ver" style="margin-left:6px" id="verDni">Ver</button>']]
-    .map(d => `<div class="dato"><span>${d[0]}</span><span>${d[0] === 'DNI' ? d[1] : esc(d[1])}</span></div>`).join('');
+    .map(d => `<div class="dato"><span>${d[0]}</span><span>${d[0] === 'DNI' ? d[1] : esc(d[1])}</span></div>`).join('') + (p.resp ? '<div class="dato"><span>Responsable de turno</span><span>Sí · puede restablecer PIN</span></div>' : '');
   $('#verDni').addEventListener('click', () => { $('#dniOculto').textContent = '50123456 X'; $('#verDni').remove(); });
 };
 
@@ -909,7 +957,7 @@ const pintarFicha = id => {
 const formPersona = (p, editar) => `
   <div class="info-velia"><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span>${editar ? 'Los cambios quedan registrados con la fecha y quién los hizo.' : 'El primer día, pulsa «Es mi primer día» en la tablet o el móvil y crea su PIN. No hace falta que le mandes nada.'}</span></div>
   <label class="campo">Nombre y apellidos<input value="${p ? esc(p.n) : ''}" placeholder="Por ejemplo, Laura Méndez García"></label>
-  <div class="campos-2"><label class="campo">Rol<select><option>Auxiliar de geriatría</option><option>Enfermería</option><option>Medicina</option><option>Otro</option></select></label><label class="campo">Planta o área<select><option>Planta 1</option><option>Planta 2</option><option>General</option></select></label></div>
+  <div class="campos-2"><label class="campo">Rol<select><option>Auxiliar de geriatría</option><option>Enfermería</option><option>Medicina</option>${tabsE.filter(t => t[0].startsWith('r-')).map(t => `<option>${esc(t[1])}</option>`).join('')}<option>Otro</option></select></label><label class="campo">Planta o área<select><option>Planta 1</option><option>Planta 2</option><option>General</option></select></label></div>
   <div class="campos-2"><label class="campo">Turno habitual<select><option>Mañana (08:00 — 15:00)</option><option ${p && p.turno === 'Tarde' ? 'selected' : ''}>Tarde (15:00 — 22:00)</option><option>Noche (22:00 — 08:00)</option></select></label><label class="campo">Teléfono (opcional)<input value="${p ? '612 345 678' : ''}"></label></div>
   <label class="campo">Correo (opcional)<input value="${p ? esc(p.correo) : ''}" placeholder="Para la dirección y enfermería"></label>
   ${editar ? '<label class="campo">Motivo del cambio<input placeholder="Por ejemplo, cambia de planta"></label>' : ''}`;
@@ -923,6 +971,51 @@ const abrirPanelForm = (p, editar) => {
 };
 const quitarPiePanel = () => { const pie = $('#panel .panel-pie'); if (pie) pie.remove(); };
 document.querySelectorAll('[data-area],[data-detalle]').forEach(b => b.addEventListener('click', quitarPiePanel, true));
+
+/* Añadir rol (icono «+» al final de las pestañas de Profesionales) */
+const abrirPanelPie = (txtBoton, alGuardar) => {
+  let pie = $('#panel .panel-pie'); if (!pie) { pie = document.createElement('div'); pie.className = 'panel-pie'; $('#panel').appendChild(pie); }
+  pie.innerHTML = `<button class="boton boton-blanco" id="cancelarPanel">Cancelar</button><button class="boton boton-primario" id="guardarPanel" ${alGuardar ? '' : 'data-proto'}>${txtBoton}</button>`;
+  $('#cancelarPanel').addEventListener('click', cerrarTodo);
+  if (alGuardar) $('#guardarPanel').addEventListener('click', alGuardar);
+  $('#panel').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true';
+};
+const abrirPanelRol = () => {
+  $('#panelTitulo').textContent = 'Añadir rol';
+  $('#panelCuerpo').innerHTML = `
+    <p class="nota" style="font-size:14px;margin:0">Para profesionales que no encajan en los roles de siempre. Aparecerá como pestaña en Profesionales y podrás elegirlo al añadir a alguien.</p>
+    <label class="campo">Nombre del rol<input id="nombreRol" placeholder="Por ejemplo, Ocio o Fisioterapia"></label>
+    <fieldset class="campo" style="border:0;padding:0;margin:0"><legend style="margin-bottom:6px">¿Cómo entra en Velia?</legend>
+      <label class="opcion"><input type="radio" name="accesoRol" checked><span>Con PIN en la tablet o el móvil<small>Como las auxiliares. Puede registrar y ver Mi planta.</small></span></label>
+      <label class="opcion" style="margin-top:8px"><input type="radio" name="accesoRol"><span>Con correo en el ordenador<small>Como la dirección. Ve la web de gestión.</small></span></label>
+      <label class="opcion" style="margin-top:8px"><input type="radio" name="accesoRol"><span>No entra en Velia<small>Solo aparece en el equipo.</small></span></label>
+    </fieldset>`;
+  abrirPanelPie('Crear rol', () => {
+    const n = ($('#nombreRol').value || 'Ocio').trim();
+    tabsE.splice(tabsE.length, 0, ['r-' + n.toLowerCase(), n, 0]); cerrarTodo(); pintarTabs();
+    const av = $('#avisoProto'); av.textContent = 'Rol «' + n + '» creado. Ya puedes elegirlo al añadir a alguien.'; av.style.display = 'block'; setTimeout(() => av.style.display = 'none', 2600);
+  });
+};
+/* Importar desde un documento (Excel con todo el equipo) */
+$('#botonImportar').addEventListener('click', () => {
+  $('#panelTitulo').textContent = 'Importar el equipo desde un documento';
+  $('#panelCuerpo').innerHTML = `
+    <div class="paso"><span class="num">1</span><span>Descarga la plantilla y rellénala con tu equipo: nombre, rol, planta y turno habitual.<br><button class="ver" style="margin:6px 0 0" data-proto>Descargar plantilla (Excel)</button></span></div>
+    <div class="paso"><span class="num">2</span><span style="flex:1">Súbela aquí.<div class="zona-subir" style="margin-top:8px">Arrastra el archivo o <button class="ver" style="display:inline" data-proto>elígelo</button><br>Excel o CSV</div></span></div>
+    <div class="paso"><span class="num">3</span><span>Revisa la vista previa. Velia marca lo que no cuadra (un rol que no existe, una fila sin nombre) y no se importa nada hasta que confirmes.</span></div>
+    <div class="info-velia"><span class="ia-punto" style="width:22px;height:22px"><svg class="i" style="width:12px;height:12px"><use href="#i-chispa"/></svg></span><span>Cada persona crea su PIN el primer día con «Es mi primer día».</span></div>`;
+  abrirPanelPie('Revisar e importar', null);
+});
+/* Restablecer PIN (desde el aviso, la fila, el menú «…» o la ficha) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-restablecer]'); if (!b) return;
+  e.stopPropagation();
+  const p = equipo.find(x => x.id === b.dataset.restablecer);
+  document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false');
+  $('#dialogoPin [data-nombre]').textContent = p.n; $('#dialogoPin').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true';
+}, true);
+document.querySelector('[data-cerrar-dialogo]').addEventListener('click', () => { $('#dialogoPin').dataset.abierto = 'false'; $('#velo').dataset.abierto = 'false'; });
+$('#velo').addEventListener('click', () => { $('#dialogoPin').dataset.abierto = 'false'; });
 
 /* «+ Crear» → Persona del equipo abre el alta; en Equipo va la primera */
 const botonPersona = [...document.querySelectorAll('#menuCrear button')].find(b => b.textContent.includes('Persona del equipo'));

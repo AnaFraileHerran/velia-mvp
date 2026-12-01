@@ -50,3 +50,4 @@ El prototipo incluye ahora Equipo (`#equipo`) y la ficha de cada persona (`#equi
 - Sin gestión de turnos en la v1 (Antonio, con el visto bueno de Pablo): fuera el cuadrante semanal, «Reorganizar», «Asignar turno», «Cambiar turno» y las etiquetas de carga.
 - Ficha sin pestañas, con «Editar datos» y «…» (Mover de planta, Añadir otro rol, Dar de baja con motivo). «Desactivar PIN» va junto a «Restablecer PIN».
 - Por alcance de la v1 (propuesta): fuera vacaciones, contrato y nóminas; DNI oculto con «Ver»; «Documentos y formación» para el apartado 7 de la UNE.
+- 01/12 (2): con los comentarios del Figma de wireframes (24–26/11): buscador «Buscar personal por nombre», columnas (Rol, Planta, Turno habitual, Estado), franja de filtro con «Limpiar filtro», «Importar desde un documento», «Añadir rol» (icono «+» al final de las pestañas) y aviso «No puede entrar» con «Restablecer PIN».
