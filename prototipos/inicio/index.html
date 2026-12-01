@@ -593,15 +593,6 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
         </div>
       </section>
 
-      <!-- «Hoy en el centro»: quién está en cada franja. Solo lectura; al pulsar una franja se filtra la lista -->
-      <section class="tarjeta" aria-labelledby="t-hoyc">
-        <div class="cab">
-          <span class="icono-c"><svg class="i"><use href="#i-reloj"/></svg></span>
-          <h2 id="t-hoyc">Hoy en el centro</h2>
-          <span class="nota">Quién ha entrado con su PIN y quién tiene cada turno habitual</span>
-        </div>
-        <div class="franjas" id="franjas"></div>
-      </section>
 
       <section class="tarjeta" aria-labelledby="t-prof">
         <div class="cab">
@@ -1070,7 +1061,7 @@ const franjas = [
 let tabsE = [['todos','Todos'],['aux','Auxiliares'],['san','Sanitarios'],['otros','Otros']];
 let buscaE = '';
 let filtroE = 'todos';
-$('#franjas').innerHTML = franjas.map(f => {
+if ($('#franjas')) $('#franjas').innerHTML = franjas.map(f => {
   const gente = equipo.filter(p => p.franja === f.id);
   return `<div class="franja-fija"><span class="franja-cab"><b style="font-weight:500">${f.n}</b><span class="pild ${f.est[1]}">${f.est[0]}</span></span><span class="nota">${f.h}</span><span class="personas"><span class="pila">${gente.map(p => `<span class="avatar" style="background:${p.col}">${p.ini}</span>`).join('')}</span>${f.id === 'm' ? 'En el centro: ' + esc(gente.filter(p => p.ahora).map(p => p.n.split(' ')[0]).join(', ')) : gente.length ? 'Turno habitual de ' + esc(gente.map(p => p.n.split(' ')[0]).join(', ')) : 'Nadie con este turno habitual'}</span></div>`;
 }).join('');
