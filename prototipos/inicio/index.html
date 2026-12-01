@@ -1072,7 +1072,7 @@ const nombreFranja = {m:'mañana', t:'tarde', n:'noche'};
 const necesita = p => p.bloqueo ? 2 : p.nuevo ? 1 : 0;
 const filaEquipo = p => {
   const n = necesita(p);
-  const motivo = p.bloqueo ? `<span class="necesita rojo">No puede entrar · avisó a las ${p.avisoHora}</span>` : p.nuevo ? `<span class="necesita ambar">Aún no ha entrado en Velia</span>` : '';
+  const motivo = p.bloqueo ? `<span class="necesita rojo">No puede entrar · avisó a las ${p.avisoHora}</span>` : p.nuevo ? `<span class="necesita ambar">Todavía no ha creado su PIN</span>` : '';
   const accion = p.bloqueo ? `<button class="boton boton-primario" data-restablecer="${p.id}">Restablecer PIN</button>` : p.nuevo ? `<a class="boton boton-borde" href="#equipo/${p.id}">Ver su acceso</a>` : '';
   return `<tr class="fila-eq ${n ? 'atencion-fila' : ''}" data-fila="${p.id}">
     <td><span class="col-nombre"><span class="avatar" style="background:${p.col}" aria-hidden="true">${p.ini}</span><span><a class="nombre-enlace" href="#equipo/${p.id}">${esc(p.n)}</a>${p.resp ? '<span class="persona-sub">Responsable de turno</span>' : ''}</span></span></td>
