@@ -41,7 +41,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .avatar{width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex:none}
 .principal{display:flex;flex-direction:column}
 .barra{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:64px;padding:0 24px;background:#fff;position:sticky;top:0;z-index:20}
-.buscador{display:flex;align-items:center;gap:10px;width:316px;height:40px;padding:0 10px 0 6px;border:1px solid var(--ia-l);border-radius:999px;background:#fff;color:var(--gris);text-align:left;font-size:14px}
+.buscador{display:flex;align-items:center;gap:10px;width:320px;height:40px;padding:0 10px 0 6px;border:1px solid var(--ia-l);border-radius:999px;background:#fff;color:var(--gris);text-align:left;font-size:14px}
 .buscador:hover{border-color:var(--ia)}
 .ia-punto{width:26px;height:26px;border-radius:999px;background:var(--ia);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ia-punto svg.i{width:15px;height:15px}
@@ -133,9 +133,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .grafica circle{opacity:0}.grafica circle.activo{opacity:1}
 .grafica .base{stroke:#E5E7EE;stroke-width:1;vector-effect:non-scaling-stroke}
 .tip{position:absolute;top:-30px;transform:translateX(-50%);background:#1A1B21;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none}
-.velia-linea{display:flex;align-items:center;gap:10px;margin-top:4px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #EDE9FE;font-size:12px;color:var(--gris);font-weight:400}
+.velia-linea{display:flex;align-items:center;gap:12px;margin-top:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #E5E7EE;font-size:13px;line-height:1.45;color:var(--gris);font-weight:400}
 .velia-linea b{font-size:14px;color:var(--tinta);font-weight:500}
-.velia-linea .icono-ia{width:24px;height:24px;border-radius:999px;background:var(--ia-s);color:var(--ia);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.velia-linea .icono-ia{width:28px;height:28px;border-radius:999px;background:#fff;border:1px solid var(--ia-l);color:var(--ia);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .velia-linea .icono-ia svg.i{width:14px;height:14px}
 .pie-velia{display:flex;align-items:center;gap:8px;margin:0;padding:0 16px 16px;font-size:12px;color:var(--gris);font-weight:400}
 [data-tip]{position:relative}
@@ -403,10 +403,9 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
   <div class="principal">
     <header class="barra">
       <button class="buscador" id="abrirBuscador" aria-label="Busca o pregunta a Velia (⌘K)">
-        <span class="ia-punto"><svg class="i"><use href="#i-chispa"/></svg></span>
+        <svg class="i" style="color:var(--ia);width:20px;height:20px;margin-left:6px" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><path d="M10.5 7.6c.25 1.5 1 2.25 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.25 2.25-1 2.5-2.5z" fill="currentColor" stroke="none"/></svg>
         <span style="flex:1">Busca o pregunta a Velia…</span>
         <svg class="i" style="color:var(--ia);width:16px;height:16px"><use href="#i-mic"/></svg>
-        <span class="kbd">⌘K</span>
       </button>
       <!-- «Crear»: lo que se puede crear, con lo que sugiere Velia arriba (Ana: «aparecen sugerencias y diferentes acciones») -->
       <div class="crear-envoltura">
@@ -514,7 +513,7 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
             <a href="#" class="ver" data-proto data-tip="Abre el calendario completo">Ver todos <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
           </div>
           <ul class="prox" id="prox"></ul>
-          <p class="prox-pie">Esta semana · 3 avisos</p>
+          
         </section>
       </div>
 
@@ -540,7 +539,7 @@ body:not([data-vista=inicio]) .selector-cab,body:not([data-vista=inicio]) .nota-
           <a href="#" class="ver" style="margin-left:12px" data-proto>Ver indicadores <svg class="i" style="width:13px;height:13px"><use href="#i-flecha"/></svg></a>
         </div>
         <div class="metricas" id="metricas"></div>
-        <p class="pie-velia"><span class="pild pild-gris">Ejemplo</span>Lo que ha hecho Velia se calcula con los registros del periodo. <span class="pild pild-ia" style="margin-left:auto"><svg class="i" style="width:12px;height:12px"><use href="#i-rayo"/></svg> <span id="turnosAhorrados">≈ 1 turno ahorrado</span></span></p>
+        <p class="pie-velia">Lo que ha hecho Velia se calcula con los registros del periodo. <span class="pild pild-ia" style="margin-left:auto"><svg class="i" style="width:12px;height:12px"><use href="#i-rayo"/></svg> <span id="turnosAhorrados">≈ 1 turno ahorrado</span></span></p>
       </section>
     </main>
 
@@ -727,9 +726,12 @@ document.querySelectorAll('[data-sug]').forEach(b => b.addEventListener('click',
 /* Próximamente: lo de Figma + la auditoría como un ítem más */
 const prox = [
   {t:'Plan vencido · Pilar Navarro', f:'13 nov.', v:true},
+  {t:'Auditoría UNE 158101', f:'4 días', une:true},
   {t:'Plan vencido · Francisco Moreno', f:'25 nov.', v:true},
   {t:'Resumen familias por revisar', f:'29 nov.'},
-  {t:'Auditoría UNE 158101', f:'94 días', une:true},
+  {t:'Resumen familias por revisar', f:'29 nov.'},
+  {t:'Resumen familias por revisar', f:'29 nov.'},
+  {t:'Resumen familias por revisar', f:'29 nov.'},
 ];
 $('#prox').innerHTML = prox.map(p => `<li><a href="#" data-proto>${p.une ? '<span class="pild pild-ambar">UNE</span>' : ''}${esc(p.t)}<span class="fecha ${p.v ? 'vencida' : ''}">${esc(p.f)}${ic('chev')}</span></a></li>`).join('');
 
@@ -738,7 +740,7 @@ const areas = [
   {id:'p1', nombre:'Planta 1', icono:'planta', dato:'Listo', listo:true, tip:'Todos los residentes registrados', personas:[['AN','#B5651D'],['CH','#6B8E23']], nombres:'Andrea, Charo'},
   {id:'p2', nombre:'Planta 2', icono:'planta', dato:'0/2 registros', tip:'Residentes registrados en este turno', personas:[['IN','#4682B4'],['AN','#A0522D']], nombres:'Inés, Ana'},
   {id:'enf', nombre:'Enfermería', icono:'cruz', dato:'hasta 8:00', tip:'En el centro hasta las 8:00', personas:[['MI','#2F4F4F']], nombres:'Miguel'},
-  {id:'med', nombre:'Medicina', icono:'esteto', dato:'a las 10:00', tip:'Pasa consulta a las 10:00', personas:[['AM','#8B4513']], nombres:'Amelia'},
+  {id:'med', nombre:'Medicina', icono:'esteto', dato:'hasta las 10:00', tip:'En el centro hasta las 10:00', personas:[['AM','#8B4513']], nombres:'Amelia'},
 ];
 $('#areas').innerHTML = areas.map(a => `
   <button class="area" data-area="${a.id}" aria-label="Ver ${esc(a.nombre)} en detalle">
@@ -766,16 +768,21 @@ const datos = {
   30: {etq:['Semana 1','Semana 2','Semana 3','Semana 4'], turnos:[79,81,83,85], inc:[7,6,5,4], res:[74,77,80,82], d:[4,-3,6], horas:'18 h', registros:49, patrones:5, satis:'95 %', ah:'≈ 2 turnos ahorrados'},
   90: {etq:['Septiembre','Octubre','Noviembre'], turnos:[76,81,85], inc:[8,6,4], res:[70,77,82], d:[9,-4,12], horas:'52 h', registros:146, patrones:11, satis:'94 %', ah:'≈ 6 turnos ahorrados'},
 };
+const frasesVelia = {
+  7:  ['Velia ha ahorrado 4,5 h por trabajador a lo largo de la semana.', 'Velia ha detectado 2 de ellas (1 caída y 1 sobrecarga).', 'Velia ha ahorrado 6 h en crear los resúmenes y avisos.'],
+  30: ['Velia ha ahorrado 18 h por trabajador a lo largo del mes.', 'Velia ha detectado 3 de ellas (2 caídas y 1 sobrecarga).', 'Velia ha ahorrado 24 h en crear los resúmenes y avisos.'],
+  90: ['Velia ha ahorrado 52 h por trabajador a lo largo del trimestre.', 'Velia ha detectado 3 de ellas (2 caídas y 1 sobrecarga).', 'Velia ha ahorrado 70 h en crear los resúmenes y avisos.'],
+};
 const pintar = dias => {
   const x = datos[dias];
   $('#turnosAhorrados').textContent = x.ah;
   const m = [
     {nombre:'Turnos completos', cifra:x.turnos.at(-1) + '%', d:x.d[0], cls:x.d[0] >= 0 ? 'bien' : 'mal', suf:'%', col:'#15803D', s:x.turnos, fmt:v => v + '%',
-     velia:[x.horas, 'Tiempo ganado', 'Redacción y cierres'], icono:'reloj'},
+     velia:frasesVelia[dias][0], icono:'reloj'},
     {nombre:'Incidencias abiertas', cifra:String(x.inc.at(-1)), d:x.d[1], cls:x.d[1] <= 0 ? 'bien' : 'mal', suf:'', col:'#0F3D95', s:x.inc, fmt:v => v + ' abiertas',
-     velia:[String(x.patrones), 'Patrones', 'Caídas y sobrecarga'], icono:'tend'},
+     velia:frasesVelia[dias][1], icono:'tend'},
     {nombre:'Resúmenes completados', cifra:x.res.at(-1) + '%', d:x.d[2], cls:'azul', suf:'%', col:'#0F3D95', s:x.res, fmt:v => v + '%',
-     velia:[String(x.registros), 'Registros listos', 'Resúmenes y avisos · ' + x.satis + ' de valoración del equipo'], icono:'cuadro'},
+     velia:frasesVelia[dias][2], icono:'cuadro'},
   ];
   $('#metricas').innerHTML = m.map((k, i) => {
     const W = 300, H = 72, min = Math.min(...k.s), max = Math.max(...k.s), n = k.s.length;
@@ -793,7 +800,7 @@ const pintar = dias => {
         ${pts.map((p, j) => `<span class="punto" style="position:absolute;left:${p[0] / W * 100}%;top:${p[1] / H * 100}%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:99px;background:#fff;border:2px solid ${k.col};opacity:${j === n - 1 ? 1 : 0}"></span>`).join('')}
         <span class="tip"></span>
       </div>
-      <div class="velia-linea"><span class="icono-ia">${ic(k.icono)}</span><span><b>${esc(k.velia[0])}</b> ${esc(k.velia[1])}<br>${esc(k.velia[2])}</span></div>
+      <div class="velia-linea"><span class="icono-ia">${ic(k.icono)}</span><span>${esc(k.velia)}</span></div>
     </div>`;
   }).join('');
   document.querySelectorAll('[data-g]').forEach(g => {
