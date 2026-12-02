@@ -37,6 +37,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 @media(max-width:760px){.escena{padding:0;display:block}.movil{width:100%;height:100dvh;border-radius:0;box-shadow:none}.nota-proto{display:none}}
 .pantalla{flex:1;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
 .pantalla.con-barra{padding-bottom:112px}
+.pantalla > *{flex-shrink:0}
 .estado-sist{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:600}
 @media(max-width:760px){.estado-sist{display:none}}
 
