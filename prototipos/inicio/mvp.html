@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velia · Versión MVP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
 /*
   Versión MVP (02/12/2026): solo lo que pide Ana para el piloto.
@@ -182,6 +182,108 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .aviso[data-ver=true]{opacity:1;transform:translate(-50%,0)}
 .aviso svg.i{color:#86EFAC;width:16px;height:16px}
 
+
+/* ===== Alta de la residencia (primer inicio) · línea visual de las pantallas de Ana ===== */
+:root{--v:#0F6B5C;--v-h:#0B574B;--v-s:#E8F3F0;--v-l:#BFDCD4;--v-osc:#0B3F37}
+body[data-vista=alta]{background:#F2F3EF}
+body[data-vista=alta] .app{display:none}
+.alta{display:none;min-height:100vh;align-items:center;justify-content:center;padding:32px 24px}
+body[data-vista=alta] .alta{display:flex}
+.alta-tarjeta{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);width:min(1080px,100%);min-height:640px;background:#fff;border-radius:28px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 24px 60px -24px rgba(16,24,40,.22);overflow:hidden;border:1px solid #E6E8E3}
+.alta-lado{position:relative;display:flex;flex-direction:column;padding:44px 44px 40px;color:#fff;background:
+  radial-gradient(60% 45% at 78% 8%,rgba(255,255,255,.22),transparent 70%),
+  radial-gradient(70% 60% at 100% 100%,#1FA08A 0%,transparent 70%),
+  radial-gradient(50% 35% at 0% 100%,rgba(255,255,255,.08),transparent 70%),
+  linear-gradient(160deg,#0A3B33 0%,#0F5C50 55%,#16806F 100%)}
+.alta-logo svg{display:block;height:30px;width:auto}
+.alta-lado h2{margin:auto 0 0;font:600 40px/1.12 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;max-width:360px}
+.alta-lado .entradilla{margin:16px 0 26px;font-size:16px;font-weight:400;color:rgba(255,255,255,.82)}
+.alta-ventajas{list-style:none;margin:0 0 auto;padding:0;display:flex;flex-direction:column;gap:14px}
+.alta-ventajas li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500}
+.alta-ventajas .ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center}
+.alta-ventajas svg.i{width:18px;height:18px}
+.alta-sello{align-self:flex-start;margin-top:48px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:600}
+.alta-sello svg.i{width:14px;height:14px}
+.alta-form{display:flex;flex-direction:column;padding:36px 48px 32px}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;padding:0;list-style:none}
+.paso{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--gris);font-weight:500}
+.paso::before{content:"";position:absolute;top:20px;left:calc(-50% + 26px);right:calc(50% + 26px);height:2px;background:#DDDFE2;border-radius:2px}
+.paso:first-child::before{display:none}
+.paso[data-estado=hecho]::before,.paso[data-estado=actual]::before{background:var(--v)}
+.paso .circulo{position:relative;width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #C9CDD3;background:#fff;color:var(--gris)}
+.paso .circulo svg.i{width:18px;height:18px}
+.paso[data-estado=hecho] .circulo{border-color:var(--v);background:var(--v-s);color:var(--v)}
+.paso[data-estado=hecho] .circulo::after{content:"";position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:999px;background:var(--v) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px #fff}
+.paso[data-estado=actual] .circulo{border-color:var(--v);background:var(--v);color:#fff;box-shadow:0 0 0 6px var(--v-s)}
+.paso[data-estado=actual]{color:var(--tinta);font-weight:600}
+button.paso{cursor:pointer}button.paso:hover .circulo{border-color:var(--v)}
+.alta-paso-num{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--v)}
+.alta-form h1{margin:0;font:600 30px/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.005em;color:var(--tinta)}
+.alta-form .alta-sub{margin:8px 0 24px;font-size:15px;font-weight:400;color:var(--gris)}
+.alta-campos{display:flex;flex-direction:column;gap:16px}
+.alta .campo{font-size:14px;font-weight:600;gap:8px}
+.alta .campo .opc{font-weight:600;color:var(--tinta)}
+.alta .campo input{height:50px;padding:0 14px;border:1px solid #C9CDD3;border-radius:10px;font-size:15px;font-weight:400}
+.alta .campo input:focus{border-color:var(--v);box-shadow:0 0 0 3px var(--v-l)}
+.alta .campo .ayuda{font-size:13px}
+.alta .campo .error{font-size:13px}
+.alta-acciones{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px}
+.alta .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:600;white-space:nowrap}
+.alta .bt-prim{background:var(--v);color:#fff;min-width:200px}.alta .bt-prim:hover{background:var(--v-h)}
+.alta .bt-sec{border:1px solid #C9CDD3;background:#fff;color:var(--tinta)}.alta .bt-sec:hover{background:#F6F7F5}
+.alta .bt-texto{height:auto;padding:0;text-decoration:underline;text-underline-offset:4px;color:var(--tinta)}
+.alta :focus-visible{outline-color:var(--v)}
+.alta-pie{margin:18px 0 0;text-align:center;font-size:14px;font-weight:400;color:var(--gris)}
+.alta-pie a{color:var(--v);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.chips-plantas{display:flex;gap:10px;flex-wrap:wrap}
+.chip-p{height:46px;padding:0 18px;border:1px solid #C9CDD3;border-radius:999px;font-size:15px;font-weight:600;background:#fff}
+.chip-p:hover{border-color:var(--v)}
+.chip-p[aria-pressed=true]{border-color:var(--v);background:var(--v-s);color:var(--v)}
+.fila-planta{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px;align-items:start}
+.fila-planta .campo{gap:0}
+.fila-planta .quitar{width:40px;height:50px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:var(--tinta)}
+.fila-planta .quitar:hover{background:#F2F3EF}
+.cab-plantas{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px;font-size:13px;font-weight:600;color:var(--gris);margin-bottom:-8px}
+.anadir-planta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border:1.5px dashed #C9CDD3;border-radius:12px;font-size:15px;font-weight:600;color:var(--v);width:100%}
+.anadir-planta:hover{border-color:var(--v);background:#F7FBFA}
+.reparto{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:10px 14px;border-radius:10px;background:#F6F7F5;color:var(--gris)}
+.reparto.bien{background:var(--v-s);color:var(--v)}
+.reparto.mal{background:var(--ambar-s);color:var(--ambar-t)}
+.reparto svg.i{width:16px;height:16px}
+.resumen-alta{border:1px solid #DDDFE2;border-radius:14px;overflow:hidden}
+.resumen-alta > div{display:flex;align-items:center;gap:16px;padding:12px 16px}
+.resumen-alta > div + div{border-top:1px solid #E8EAEC}
+.resumen-alta small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:2px}
+.resumen-alta span{flex:1;font-size:14px;font-weight:500;line-height:1.4}
+.resumen-alta button{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.piloto{border:1.5px solid var(--v);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#F1F8F6,#fff)}
+.piloto-cab{display:flex;align-items:center;gap:10px}
+.piloto-cab b{font:600 17px/1.3 "Source Serif 4",Georgia,serif}
+.piloto-cab .gratis{margin-left:auto;height:24px;padding:0 10px;border-radius:999px;background:var(--v);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center}
+.piloto p{margin:2px 0 10px;font-size:13px;color:var(--gris);font-weight:400}
+.piloto ul{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--v-l);display:flex;flex-direction:column;gap:6px}
+.piloto li{display:flex;gap:8px;font-size:13px;font-weight:400;line-height:1.45}
+.piloto li svg.i{width:15px;height:15px;color:var(--v);margin-top:2px}
+.ver-clave{position:relative;display:block}
+.ver-clave input{width:100%}
+.ver-clave input{padding-right:84px !important}
+.ver-clave button{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:34px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--v)}
+.ver-clave button:hover{background:var(--v-s)}
+.aceptar{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.45}
+.aceptar input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--v);flex:none}
+.aceptar a{color:var(--v);text-decoration:underline;text-underline-offset:3px}
+.aceptar-error{display:none;font-size:13px;color:var(--rojo);font-weight:400;margin:-8px 0 0 32px}
+.aceptar-envoltura[data-error] .aceptar-error{display:block}
+.listo{display:flex;flex-direction:column;gap:12px}
+.listo-paso{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #DDDFE2;border-radius:14px}
+.listo-paso .num{width:32px;height:32px;border-radius:999px;background:var(--v-s);color:var(--v);font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.listo-paso b{display:block;font-size:15px;font-weight:600}
+.listo-paso small{display:block;font-size:13px;color:var(--gris);font-weight:400}
+.listo-paso .bt{height:40px;padding:0 14px;font-size:14px;margin-left:auto}
+.listo-ok{width:56px;height:56px;border-radius:999px;background:var(--v-s);color:var(--v);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.listo-ok svg.i{width:28px;height:28px;stroke-width:2.2}
+@media(max-width:900px){.alta-tarjeta{grid-template-columns:1fr}.alta-lado{padding:28px}.alta-lado h2{margin-top:28px;font-size:30px}.alta-ventajas{display:none}.alta-sello{margin-top:20px}.alta-form{padding:28px 20px}}
+@media(max-width:520px){.alta{padding:0}.alta-tarjeta{border-radius:0;border:0}.paso{font-size:11px}.alta .campos-2{grid-template-columns:1fr}.alta-acciones .bt-prim{min-width:0;flex:1}}
 @media(max-width:1000px){.datos{grid-template-columns:1fr}.dato + .dato{border-left:0;border-top:1px solid var(--linea)}.cuidado{grid-template-columns:1fr;gap:6px}.tabla .col-sec{display:none}}
 @media(max-width:760px){.app{grid-template-columns:1fr}.lateral{position:static;height:auto;padding:16px}.logo{padding-bottom:16px}.nav{flex-direction:row;overflow-x:auto}.lateral-pie{display:none}.lienzo{padding:12px}.cab-pagina,.ficha-cab{flex-wrap:wrap}.cab-pagina .acciones,.ficha-cab .acciones{margin-left:0}.pin-fila{display:flex;gap:8px;align-items:center}
 .pin-fila input{width:120px;letter-spacing:.3em;font-size:16px;font-weight:500;text-align:center}
@@ -215,8 +317,44 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
   <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
   <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-cambio" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3c.5 3.5 2.5 5.5 6 6-3.5.5-5.5 2.5-6 6-.5-3.5-2.5-5.5-6-6 3.5-.5 5.5-2.5 6-6z"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-contacto" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.7-1.8 2.2-2.8 4-2.8s3.3 1 4 2.8"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
 </svg>
+
+<!-- ===================== ALTA DE LA RESIDENCIA (primer inicio) ===================== -->
+<div class="alta" id="vistaAlta">
+  <div class="alta-tarjeta">
+    <aside class="alta-lado" aria-hidden="false">
+      <span class="alta-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 394 160" role="img" aria-label="Velia">
+          <g fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 11 C20 48 32 89 47 89 C60 89 67 72 73 55"/><path d="M120 52 H192 C192 28 176 12 156 12 C134 12 118 30 118 51 C118 74 135 90 157 90 C170 90 180 85 186 77"/>
+            <path d="M222 -38 V70 C222 83 228 89 239 88"/><path d="M270 12 V89"/><path d="M339 51 m-38 0 a38 39 0 1 0 76 0 a38 39 0 1 0 -76 0 M377 51 V89"/>
+          </g>
+          <circle cx="88" cy="17" r="11" fill="#fff"/><circle cx="270" cy="-24" r="11" fill="#fff"/>
+        </svg>
+      </span>
+      <h2>Empieza en minutos, con calma.</h2>
+      <p class="entradilla">Da de alta tu residencia y prueba el piloto.</p>
+      <ul class="alta-ventajas">
+        <li><span class="ic"><svg class="i"><use href="#i-micro"/></svg></span>Registro por voz, sin papeles</li>
+        <li><span class="ic"><svg class="i"><use href="#i-cambio"/></svg></span>Relevos claros entre turnos</li>
+        <li><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span>Resúmenes listos para las familias</li>
+      </ul>
+      <span class="alta-sello"><svg class="i"><use href="#i-chispa"/></svg>Piloto gratuito 2 meses · sin tarjeta</span>
+    </aside>
+    <form class="alta-form" id="altaForm" novalidate>
+      <ol class="pasos" id="altaPasos" aria-label="Pasos del alta"></ol>
+      <div id="altaCuerpo"></div>
+    </form>
+  </div>
+</div>
 
 <div class="app">
   <aside class="lateral" aria-label="Menú principal">
@@ -631,10 +769,146 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('[data-residente]')) location.hash = '#residentes/' + e.target.dataset.residente;
 });
 
+
+/* ===== Alta de la residencia (primer inicio) ===== */
+const alta = {paso:1, centro:{nombre:'', cif:'', plazas:'', direccion:''}, contacto:{nombre:'', email:'', telefono:''}, plantas:[{nombre:'Planta 1', plazas:''}], clave:'', clave2:'', acepta:false};
+const pasosAlta = [['Residencia', 'edificio'], ['Contacto', 'contacto'], ['Plantas', 'casa'], ['Acceso', 'candado']];
+const finPiloto = () => { const d = new Date(); d.setMonth(d.getMonth() + 2); return d.toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'}); };
+const campoAlta = (id, etq, v, extra = '', {opc = false, ayuda = '', error = 'Este dato es obligatorio.'} = {}) =>
+  `<label class="campo" data-campo="${id}"><span>${etq}${opc ? ' <span class="opc">(opcional)</span>' : ''}</span><input name="${id}" value="${esc(v)}" ${extra}>${ayuda ? `<span class="ayuda">${ayuda}</span>` : ''}<span class="error">${error}</span></label>`;
+const valA = n => ($('#altaForm').elements[n] || {}).value?.trim() ?? '';
+const sumaPlantas = () => alta.plantas.reduce((t, p) => t + (Number(p.plazas) || 0), 0);
+const repartoHtml = () => {
+  const total = Number(alta.centro.plazas) || 0, suma = sumaPlantas(), quedan = total - suma;
+  const cls = quedan === 0 ? 'bien' : 'mal';
+  const txt = quedan === 0 ? `Repartidas las ${total} plazas autorizadas.` : quedan > 0 ? `Quedan ${quedan} de ${total} plazas por repartir.` : `Has repartido ${-quedan} plazas de más: la residencia tiene ${total}.`;
+  return `<div class="reparto ${cls}" id="reparto">${ic(quedan === 0 ? 'check' : 'alerta')}${txt}</div>`;
+};
+const filasPlantas = () => alta.plantas.map((p, i) => `<div class="fila-planta">
+  <label class="campo" data-campo="planta${i}"><input name="planta${i}" value="${esc(p.nombre)}" aria-label="Nombre de la planta ${i + 1}" data-planta-nombre="${i}"><span class="error">Ponle un nombre.</span></label>
+  <label class="campo" data-campo="plazas${i}"><input name="plazas${i}" value="${esc(p.plazas)}" type="number" min="1" inputmode="numeric" placeholder="Plazas" aria-label="Plazas de ${esc(p.nombre || 'la planta ' + (i + 1))}" data-planta-plazas="${i}"><span class="error">Plazas.</span></label>
+  ${alta.plantas.length > 1 ? `<button type="button" class="quitar" data-quitar-planta="${i}" aria-label="Quitar ${esc(p.nombre || 'planta')}">${ic('x')}</button>` : '<span></span>'}</div>`).join('');
+const pintarAlta = () => {
+  const n = alta.paso;
+  $('#altaPasos').innerHTML = n > 4 ? '' : pasosAlta.map(([t, icono], i) => {
+    const est = i + 1 < n ? 'hecho' : i + 1 === n ? 'actual' : 'pendiente', tag = est === 'hecho' ? 'button' : 'li';
+    return `<li class="paso" data-estado="${est}" ${est === 'actual' ? 'aria-current="step"' : ''}>${est === 'hecho' ? `<button type="button" class="paso-ir" data-ir-paso="${i + 1}" aria-label="Volver a ${t}" style="display:contents">` : ''}<span class="circulo">${ic(icono)}</span>${t}${est === 'hecho' ? '</button>' : ''}</li>`;
+  }).join('');
+  $('#altaPasos').hidden = n > 4;
+  const pie = '<p class="alta-pie">¿Ya tienes cuenta? <a href="#residentes">Entrar</a></p>';
+  const cab = (num, t, sub) => `<p class="alta-paso-num">Paso ${num} de 4</p><h1 tabindex="-1">${t}</h1><p class="alta-sub">${sub}</p>`;
+  let h = '';
+  if (n === 1) h = cab(1, 'Cuéntanos sobre tu residencia', 'Lo básico para identificar el centro.') + `<div class="alta-campos">
+      ${campoAlta('nombre', 'Nombre de la residencia', alta.centro.nombre, 'autocomplete="organization" placeholder="Residencia Los Almendros"')}
+      ${campoAlta('direccion', 'Dirección del centro', alta.centro.direccion, 'autocomplete="street-address" placeholder="Calle, número, código postal y municipio"')}
+      <div class="campos-2">${campoAlta('cif', 'CIF', alta.centro.cif, 'autocomplete="off" placeholder="B12345678" style="text-transform:uppercase"', {error:'Revisa el CIF: una letra y 8 caracteres.'})}${campoAlta('plazas', 'Plazas autorizadas', alta.centro.plazas, 'type="number" min="1" inputmode="numeric" placeholder="32"', {error:'Escribe cuántas plazas tiene.'})}</div></div>
+    <div class="alta-acciones"><a href="#residentes" class="bt bt-texto">Cancelar</a><button class="bt bt-prim" type="submit">Continuar</button></div>${pie}`;
+  if (n === 2) h = cab(2, '¿Quién dirige la residencia?', 'Recibirá el acceso y los avisos del piloto.') + `<div class="alta-campos">
+      ${campoAlta('cnombre', 'Nombre y apellidos', alta.contacto.nombre, 'autocomplete="name" placeholder="María Fernández López"')}
+      <div class="campos-2">${campoAlta('email', 'Email', alta.contacto.email, 'type="email" autocomplete="email" placeholder="direccion@turesidencia.es"', {error:'Revisa el email.'})}${campoAlta('telefono', 'Teléfono', alta.contacto.telefono, 'type="tel" autocomplete="tel" placeholder="600 123 456"', {opc:true, error:'Revisa el teléfono: 9 cifras.'})}</div></div>
+    <div class="alta-acciones"><button type="button" class="bt bt-sec" data-alta-atras>Atrás</button><button class="bt bt-prim" type="submit">Continuar</button></div>${pie}`;
+  if (n === 3) h = cab(3, '¿Cómo se organiza el centro?', 'Sirven para repartir residentes y equipo. Podrás cambiarlas luego.') + `<div class="alta-campos">
+      <div class="chips-plantas" role="group" aria-label="Número de plantas">${[1, 2, 3].map(k => `<button type="button" class="chip-p" data-n-plantas="${k}" aria-pressed="${alta.plantas.length === k}">${k} planta${k > 1 ? 's' : ''}</button>`).join('')}</div>
+      <div class="cab-plantas"><span>Nombre</span><span>Plazas</span><span></span></div>
+      <div class="alta-campos" id="filasPlantas" style="gap:10px">${filasPlantas()}</div>
+      <button type="button" class="anadir-planta" data-anadir-planta>${ic('mas')}Añadir planta</button>
+      ${repartoHtml()}</div>
+    <div class="alta-acciones"><button type="button" class="bt bt-sec" data-alta-atras>Atrás</button><button class="bt bt-prim" type="submit">Continuar</button></div>${pie}`;
+  if (n === 4) h = cab(4, 'Crea tu acceso y revisa', 'Último paso: contraseña y confirmación de los datos.') + `<div class="alta-campos">
+      <div class="resumen-alta">
+        <div><span><small>Residencia</small>${esc(alta.centro.nombre)} · CIF ${esc(alta.centro.cif)} · ${esc(alta.centro.plazas)} plazas<br><span style="color:var(--gris);font-weight:400">${esc(alta.centro.direccion)}</span></span><button type="button" data-ir-paso="1">Editar</button></div>
+        <div><span><small>Responsable</small>${esc(alta.contacto.nombre)} · ${esc(alta.contacto.email)}</span><button type="button" data-ir-paso="2">Editar</button></div>
+        <div><span><small>Plantas</small>${alta.plantas.map(p => `${esc(p.nombre)} (${esc(p.plazas)})`).join(' · ')}</span><button type="button" data-ir-paso="3">Editar</button></div>
+      </div>
+      <div class="piloto">
+        <div class="piloto-cab"><b>Piloto gratuito · 2 meses</b><span class="gratis">Gratis</span></div>
+        <p>Hasta el ${finPiloto()}</p>
+        <ul>
+          <li>${ic('check')}No pedimos tarjeta.</li>
+          <li>${ic('check')}Al terminar, el servicio se pausa hasta que tú confirmes. No cobramos nada sin tu confirmación.</li>
+          <li>${ic('check')}Sin permanencia y con usuarios ilimitados.</li>
+          <li>${ic('check')}Te avisamos 7 días antes de que termine y te contamos las condiciones para seguir.</li>
+        </ul>
+      </div>
+      <div class="campos-2">
+        <label class="campo" data-campo="clave"><span>Contraseña</span><span class="ver-clave"><input name="clave" type="password" autocomplete="new-password" value="${esc(alta.clave)}"><button type="button" data-ver-clave="clave">Mostrar</button></span><span class="ayuda">Mínimo 8 caracteres.</span><span class="error">Mínimo 8 caracteres.</span></label>
+        <label class="campo" data-campo="clave2"><span>Repite la contraseña</span><span class="ver-clave"><input name="clave2" type="password" autocomplete="new-password" value="${esc(alta.clave2)}"><button type="button" data-ver-clave="clave2">Mostrar</button></span><span class="error">Las contraseñas no coinciden.</span></label>
+      </div>
+      <div class="aceptar-envoltura" id="aceptarEnv"><label class="aceptar"><input type="checkbox" name="acepta" ${alta.acepta ? 'checked' : ''}><span>Acepto las <a href="#" onclick="return false">condiciones del piloto</a> y el <a href="#" onclick="return false">tratamiento de los datos de la residencia</a>.</span></label><p class="aceptar-error">Para crear la residencia, acepta las condiciones.</p></div>
+    </div>
+    <div class="alta-acciones"><button type="button" class="bt bt-sec" data-alta-atras>Atrás</button><button class="bt bt-prim" type="submit">Crear mi residencia</button></div>${pie}`;
+  if (n === 5) h = `<span class="listo-ok">${ic('check')}</span><h1 tabindex="-1">${esc(alta.centro.nombre)} ya está en Velia</h1><p class="alta-sub">Te hemos enviado el acceso a ${esc(alta.contacto.email)}. Para empezar a registrar, te quedan dos pasos.</p>
+    <div class="listo">
+      <div class="listo-paso"><span class="num">1</span><span><b>Añade a tu equipo</b><small>Nombre, cargo, turno, planta y su PIN para la tablet.</small></span></div>
+      <div class="listo-paso"><span class="num">2</span><span><b>Añade a tus residentes</b><small>Nombre, planta y cómo cuidarle.</small></span></div>
+    </div>
+    <div class="alta-acciones"><span></span><a class="bt bt-prim" href="#equipo">Empezar por el equipo</a></div>`;
+  $('#altaCuerpo').innerHTML = h;
+  const t = $('#altaCuerpo h1'); if (t && document.body.dataset.vista === 'alta') t.focus({preventScroll:true});
+};
+const marcarA = (id, hay, txt) => { const c = document.querySelector(`#altaForm [data-campo="${id}"]`); if (!c) return hay; if (hay) { c.dataset.error = ''; if (txt) c.querySelector('.error').textContent = txt; } else delete c.dataset.error; return hay; };
+const guardarPasoAlta = () => {
+  const n = alta.paso;
+  if (n === 1) {
+    Object.assign(alta.centro, {nombre:valA('nombre'), direccion:valA('direccion'), cif:valA('cif').toUpperCase().replace(/[\s-]/g, ''), plazas:valA('plazas')});
+    return !(marcarA('nombre', !alta.centro.nombre) | marcarA('direccion', !alta.centro.direccion) | marcarA('cif', !/^[A-Z]\d{7}[A-Z0-9]$/.test(alta.centro.cif)) | marcarA('plazas', !(Number(alta.centro.plazas) > 0)));
+  }
+  if (n === 2) {
+    Object.assign(alta.contacto, {nombre:valA('cnombre'), email:valA('email'), telefono:valA('telefono')});
+    return !(marcarA('cnombre', !alta.contacto.nombre) | marcarA('email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(alta.contacto.email)) | marcarA('telefono', !!alta.contacto.telefono && alta.contacto.telefono.replace(/\D/g, '').length !== 9));
+  }
+  if (n === 3) {
+    let mal = false;
+    alta.plantas.forEach((p, i) => { mal = marcarA('planta' + i, !p.nombre.trim()) | marcarA('plazas' + i, !(Number(p.plazas) > 0)) | mal; });
+    if (!mal && sumaPlantas() !== Number(alta.centro.plazas)) { const r = $('#reparto'); r.classList.add('mal'); r.animate([{transform:'translateX(0)'}, {transform:'translateX(-4px)'}, {transform:'translateX(4px)'}, {transform:'translateX(0)'}], {duration:240}); return false; }
+    return !mal;
+  }
+  if (n === 4) {
+    alta.clave = $('#altaForm').elements.clave.value; alta.clave2 = $('#altaForm').elements.clave2.value; alta.acepta = $('#altaForm').elements.acepta.checked;
+    const mal = marcarA('clave', alta.clave.length < 8) | marcarA('clave2', alta.clave.length >= 8 && alta.clave !== alta.clave2);
+    if (alta.acepta) delete $('#aceptarEnv').dataset.error; else $('#aceptarEnv').dataset.error = '';
+    return !mal && alta.acepta;
+  }
+  return true;
+};
+const crearResidencia = () => {
+  Object.assign(centro, {nombre:alta.centro.nombre, direccion:alta.centro.direccion, plazas:Number(alta.centro.plazas)});
+  plantas.splice(0, plantas.length, ...alta.plantas.map((p, i) => ({id:'p' + (i + 1), nombre:p.nombre.trim(), plazas:Number(p.plazas)})));
+  residentes.splice(0); equipo.splice(0);
+  const [nom, ...ap] = alta.contacto.nombre.split(' ');
+  document.querySelector('.usuaria').innerHTML = `<span class="avatar" style="background:#6B4E9C">${esc(iniciales(nom, ap[0] || ''))}</span><span><b>${esc(alta.contacto.nombre)}</b><small>Dirección</small></span>`;
+};
+$('#altaForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!guardarPasoAlta()) { const c = $('#altaForm [data-error] input'); if (c) c.focus(); return; }
+  if (alta.paso === 4) crearResidencia();
+  alta.paso++; pintarAlta(); window.scrollTo(0, 0);
+});
+$('#altaForm').addEventListener('input', e => {
+  const c = e.target.closest('[data-campo]'); if (c) delete c.dataset.error;
+  if (e.target.name === 'acepta') delete $('#aceptarEnv').dataset.error;
+  if (e.target.dataset.plantaNombre !== undefined) alta.plantas[e.target.dataset.plantaNombre].nombre = e.target.value;
+  if (e.target.dataset.plantaPlazas !== undefined) { alta.plantas[e.target.dataset.plantaPlazas].plazas = e.target.value; $('#reparto').outerHTML = repartoHtml(); }
+});
+$('#altaForm').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-alta-atras]')) { if (alta.paso === 1) return; guardarPasoAlta(); alta.paso--; document.querySelectorAll('#altaForm [data-error]').forEach(x => delete x.dataset.error); pintarAlta(); return; }
+  const ir = t.closest('[data-ir-paso]'); if (ir) { alta.paso = Number(ir.dataset.irPaso); pintarAlta(); return; }
+  const np = t.closest('[data-n-plantas]');
+  if (np) { const k = Number(np.dataset.nPlantas); while (alta.plantas.length < k) alta.plantas.push({nombre:`Planta ${alta.plantas.length + 1}`, plazas:''}); alta.plantas.length = k;
+    const tot = Number(alta.centro.plazas) || 0; if (tot && alta.plantas.every(p => !p.plazas)) { const base = Math.floor(tot / k); alta.plantas.forEach((p, i) => p.plazas = String(base + (i < tot % k ? 1 : 0))); }
+    pintarAlta(); return; }
+  if (t.closest('[data-anadir-planta]')) { alta.plantas.push({nombre:`Planta ${alta.plantas.length + 1}`, plazas:''}); pintarAlta(); const f = $('#altaForm').elements['planta' + (alta.plantas.length - 1)]; if (f) f.focus(); return; }
+  const q = t.closest('[data-quitar-planta]'); if (q) { alta.plantas.splice(Number(q.dataset.quitarPlanta), 1); pintarAlta(); return; }
+  const vc = t.closest('[data-ver-clave]'); if (vc) { const f = $('#altaForm').elements[vc.dataset.verClave]; const ver = f.type === 'password'; f.type = ver ? 'text' : 'password'; vc.textContent = ver ? 'Ocultar' : 'Mostrar'; }
+});
+
 /* ===== Navegación ===== */
 const ruta = () => {
   const [base, id] = (location.hash || '#residentes').slice(1).split('/');
+  if (base === 'alta') { document.body.dataset.vista = 'alta'; if (alta.paso > 4) alta.paso = 1; pintarAlta(); document.title = 'Velia · Alta de la residencia'; return; }
   const vista = base === 'equipo' ? 'equipo' : base === 'residencia' ? 'residencia' : id ? 'ficha' : 'residentes';
+  document.body.dataset.vista = vista;
   $('#vistaResidentes').hidden = vista !== 'residentes'; $('#vistaFicha').hidden = vista !== 'ficha';
   $('#vistaEquipo').hidden = vista !== 'equipo'; $('#vistaResidencia').hidden = vista !== 'residencia';
   document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
