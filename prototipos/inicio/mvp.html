@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velia · Versión MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+  Versión MVP (02/12/2026): solo lo que pide Ana para el piloto.
+  Residentes (ficha con «Cómo cuidarle»), Equipo básico y Mi residencia. Logo de Velia del proyecto.
+  Mismos tokens que el prototipo de Inicio: Albert Sans, tinta #1A1B21, acción #0F3D95, fondo #F4F5F9, tarjetas de radio 20.
+*/
+:root{--fondo:#F4F5F9;--tinta:#1A1B21;--gris:#4B4E59;--gris2:#747683;--linea:#F0F0F2;--borde:#E5E7EE;--azul:#0F3D95;--azul-h:#0B2F75;--azul-s:#F4F6FF;--azul-l:#CCD8FA;
+--verde:#15803D;--verde-s:#F0FDF4;--verde-t:#14532D;--rojo:#BA1A1A;--rojo-s:#FFF2F1;--rojo-t:#93000A;--ambar-s:#FEF9EC;--ambar-t:#78350F;
+--sombra:0 1px 2px rgba(16,24,40,.04),0 4px 16px -8px rgba(16,24,40,.10)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:500 14px/1.45 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:8px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Estructura */
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+.lateral{background:#fff;border-right:1px solid var(--borde);display:flex;flex-direction:column;padding:24px 12px 16px;position:sticky;top:0;height:100vh}
+.logo{display:block;padding:0 12px 40px}
+.logo svg{display:block;height:30px;width:auto}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:14px;height:40px;padding:0 12px;border-radius:999px;font-size:15px;color:#373C46}
+.nav a svg.i{width:22px;height:22px;color:var(--gris)}
+.nav a[aria-current=page]{background:#EEF1FB;color:var(--azul)}
+.nav a[aria-current=page] svg.i{color:var(--azul)}
+.nav a:hover:not([aria-current]){background:#F7F8FB}
+.lateral-pie{margin-top:auto;display:flex;flex-direction:column;gap:16px}
+.res-nombre{white-space:nowrap;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:999px;background:#F4F5F9;font-size:13px}
+.res-nombre svg.i{width:16px;height:16px;color:var(--azul)}
+.usuaria{display:flex;align-items:center;gap:10px;padding:16px 8px 0;border-top:1px solid var(--borde)}
+.usuaria b{display:block;font-weight:500;font-size:14px}
+.usuaria small{display:block;font-size:12px;color:var(--gris2);font-weight:400}
+.lienzo{padding:24px;display:flex;flex-direction:column;gap:16px;max-width:1216px;width:100%}
+.tarjeta{background:#fff;border-radius:20px;box-shadow:var(--sombra)}
+
+/* Cabeceras */
+.cab-pagina{padding:20px;display:flex;align-items:center;gap:16px}
+.cab-pagina h1{margin:0;font-size:26px;font-weight:600;line-height:1.2;display:flex;align-items:center;gap:10px}
+.cab-pagina .sub{margin:6px 0 0;font-size:14px;color:var(--gris);font-weight:400}
+.cab-pagina .acciones{margin-left:auto;display:flex;gap:8px;align-items:center}
+.cab{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-bottom:1px solid var(--linea)}
+.cab h2{margin:0;font-size:18px;font-weight:500}
+.cab .derecha{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icono-c{width:32px;height:32px;border-radius:999px;background:var(--azul-s);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icono-c svg.i{width:17px;height:17px}
+.migas{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris)}
+.migas a{color:var(--tinta);display:inline-flex;align-items:center;gap:6px}
+.migas a:hover{color:var(--azul)}
+
+/* Botones y etiquetas */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap}
+.boton svg.i{width:16px;height:16px}
+.boton-primario{background:var(--azul);color:#fff}.boton-primario:hover{background:var(--azul-h)}
+.boton-borde{border:1px solid var(--azul);color:var(--azul);background:#fff}.boton-borde:hover{background:var(--azul-s)}
+.boton-blanco{border:1px solid var(--borde);background:#fff}.boton-blanco:hover{background:#F7F8FB}
+.boton-rojo{background:var(--rojo);color:#fff}.boton-rojo:hover{background:var(--rojo-t)}
+.boton-peq{min-height:34px;padding:0 14px;font-size:13px}
+.boton-icono{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--gris)}
+.boton-icono:hover{background:#F0F1F5;color:var(--tinta)}
+.pild{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;white-space:nowrap;font-weight:500}
+.pild-azul{background:var(--azul-s);color:#00286D}.pild-gris{background:#F0F0F2;color:var(--gris)}
+.pild-ambar{background:var(--ambar-s);color:var(--ambar-t)}.pild-rojo{background:var(--rojo-s);color:var(--rojo-t)}.pild-verde{background:var(--verde-s);color:var(--verde-t)}
+.nota{font-size:12px;color:var(--gris2);font-weight:400}
+.avatar{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex:none}
+.avatar.grande{width:56px;height:56px;font-size:18px}
+
+/* Tablas */
+.tabla{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tabla th{text-align:left;font-size:12px;font-weight:500;color:var(--gris2);padding:12px 12px;border-bottom:1px solid var(--linea);white-space:nowrap}
+.tabla th:first-child,.tabla td:first-child{padding-left:20px}
+.tabla th:last-child,.tabla td:last-child{padding-right:16px}
+.tabla td{padding:12px;border-bottom:1px solid var(--linea);vertical-align:middle;font-weight:400;color:#373C46}
+.tabla tbody tr:last-child td{border-bottom:0}
+.tabla tr.clic{cursor:pointer}
+.tabla tr.clic:hover td{background:#F7F8FB}
+.tabla .nombre{display:flex;align-items:center;gap:12px;color:var(--tinta);font-weight:500}
+.tabla .fin{text-align:right;width:56px}
+.tabla .chips{display:flex;flex-wrap:wrap;gap:4px}
+.tabla tfoot td{background:#FAFAFC;border-top:1px solid var(--linea);border-bottom:0;font-weight:500;color:var(--tinta);border-radius:0 0 20px 20px}
+.tabla tfoot td:first-child{border-radius:0 0 0 20px}.tabla tfoot td:last-child{border-radius:0 0 20px 0}
+.vacio{padding:40px 20px;text-align:center;color:var(--gris);font-weight:400}
+.vacio b{display:block;color:var(--tinta);font-weight:600;font-size:15px;margin-bottom:4px}
+
+/* Menú «…» */
+.mas-envoltura{position:relative;display:inline-block}
+.menu-mini{position:absolute;right:0;top:40px;min-width:200px;background:#fff;border:1px solid var(--borde);border-radius:14px;box-shadow:0 16px 40px -12px rgba(16,24,40,.25);padding:6px;display:none;z-index:30}
+.menu-mini[data-abierto=true]{display:block}
+.menu-mini button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;text-align:left;font-size:14px}
+.menu-mini button:hover{background:#F7F8FB}
+.menu-mini button.peligro{color:var(--rojo)}
+.menu-mini button.peligro:hover{background:var(--rojo-s)}
+.menu-mini hr{border:0;border-top:1px solid var(--linea);margin:6px 4px}
+.menu-mini svg.i{width:16px;height:16px}
+
+/* Ficha del residente */
+.ficha-cab{display:flex;align-items:center;gap:16px;padding:20px}
+.ficha-cab h1{margin:0;font-size:26px;font-weight:600;line-height:1.2}
+.ficha-cab .sub{margin:4px 0 0;font-size:14px;color:var(--gris);font-weight:400}
+.ficha-cab .acciones{margin-left:auto}
+.cuidados{margin:0;padding:4px 20px 8px}
+.cuidado{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.cuidado:last-child{border-bottom:0}
+.cuidado dt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris);font-weight:500;align-self:start;min-height:26px}
+.cuidado dt svg.i{width:18px;height:18px;color:var(--gris2)}
+.cuidado dd{margin:0;min-height:26px;font-size:15px;font-weight:400;color:var(--tinta);line-height:1.5;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cuidado dd .pild{height:26px;padding:0 10px;font-size:13px}
+.cuidado dd .sin{color:var(--gris)}
+.historial{margin:0;padding:12px 20px 16px;border-top:1px solid var(--linea);background:#FAFAFC;border-radius:0 0 20px 20px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.historial li{font-size:13px;color:var(--gris);font-weight:400}
+.historial li b{color:var(--tinta);font-weight:500}
+.historial .titulo{font-size:12px;color:var(--gris2);font-weight:500}
+
+/* Mi residencia */
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:4px 0}
+.dato{padding:16px 20px}
+.dato + .dato{border-left:1px solid var(--linea)}
+.dato span{display:block;font-size:13px;color:var(--gris);font-weight:400;margin-bottom:4px}
+.dato b{font-size:16px;font-weight:500}
+.ocupacion{display:flex;align-items:center;gap:10px;min-width:180px}
+.pista{flex:1;height:8px;border-radius:99px;background:#E5E7EE;position:relative;overflow:hidden;max-width:140px}
+.relleno{position:absolute;top:0;bottom:0;left:0;border-radius:99px;background:var(--azul)}
+.aviso-linea{display:flex;align-items:center;gap:10px;margin:0 20px 16px;padding:10px 14px;border-radius:12px;background:var(--ambar-s);color:var(--ambar-t);font-size:13px;font-weight:400}
+.aviso-linea svg.i{width:16px;height:16px}
+
+/* Panel lateral y diálogo */
+.velo{position:fixed;inset:0;background:rgba(16,24,40,.32);z-index:50;display:none}
+.velo[data-abierto=true]{display:block}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s ease;box-shadow:-24px 0 60px -24px rgba(16,24,40,.35)}
+.panel:not([data-abierto=true]){visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+.panel[data-abierto=true]{transform:none}
+.panel-cab{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid var(--linea)}
+.panel-cab h3{margin:0;font-size:20px;font-weight:600}
+.panel-cab p{margin:4px 0 0;font-size:13px;color:var(--gris);font-weight:400}
+.panel-cab .boton-icono{margin-left:auto;margin-top:-6px}
+.panel-cuerpo{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.panel-pie{display:flex;justify-content:flex-end;gap:8px;padding:16px 20px;border-top:1px solid var(--linea)}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--tinta)}
+.campo .opc{color:var(--gris2);font-weight:400}
+.campo input,.campo select,.campo textarea{height:42px;padding:0 12px;border:1px solid var(--borde);border-radius:10px;background:#fff;font-size:14px;font-weight:400}
+.campo textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical;line-height:1.5}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--azul-l)}
+.campo .ayuda{font-size:12px;color:var(--gris2);font-weight:400}
+.campo .error{font-size:12px;color:var(--rojo);font-weight:400;display:none}
+.campo[data-error] input,.campo[data-error] select,.campo[data-error] textarea{border-color:var(--rojo)}
+.campo[data-error] .error{display:block}
+.campo[data-error] .ayuda{display:none}
+.campo select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4E59' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.campos-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grupo-campos{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.grupo-campos legend{font-size:13px;font-weight:500;padding:0;margin-bottom:8px}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opcion{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--borde);border-radius:999px;font-size:13px;font-weight:500;background:#fff;color:var(--tinta)}
+.opcion:hover{border-color:var(--azul-l)}
+.opcion[aria-pressed=true]{background:var(--azul-s);border-color:var(--azul);color:var(--azul)}
+.opcion[aria-pressed=true] svg.i{display:inline}
+.opcion svg.i{display:none;width:14px;height:14px}
+.separador{font-size:12px;color:var(--gris2);font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin:4px 0 -6px}
+.dialogo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:#fff;border-radius:20px;padding:24px;z-index:70;display:none;box-shadow:0 24px 60px -16px rgba(16,24,40,.35)}
+.dialogo[data-abierto=true]{display:block}
+.dialogo h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.dialogo p{margin:0 0 16px;font-size:14px;color:var(--gris);font-weight:400;line-height:1.5}
+.dialogo .pie{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:#1A1B21;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:80;transition:opacity .2s,transform .2s;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px)}
+.aviso[data-ver=true]{opacity:1;transform:translate(-50%,0)}
+.aviso svg.i{color:#86EFAC;width:16px;height:16px}
+
+@media(max-width:1000px){.datos{grid-template-columns:1fr}.dato + .dato{border-left:0;border-top:1px solid var(--linea)}.cuidado{grid-template-columns:1fr;gap:6px}.tabla .col-sec{display:none}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.lateral{position:static;height:auto;padding:16px}.logo{padding-bottom:16px}.nav{flex-direction:row;overflow-x:auto}.lateral-pie{display:none}.lienzo{padding:12px}.cab-pagina,.ficha-cab{flex-wrap:wrap}.cab-pagina .acciones,.ficha-cab .acciones{margin-left:0}.campos-2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.panel,.aviso{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-res" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3.3 0 6 2 6 5"/></symbol>
+  <symbol id="i-equipo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></symbol>
+  <symbol id="i-edificio" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M9 8h2M9 12h2M9 16h2"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-puntos" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-andar" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M10 21l1.5-6-2-2 1-5 3 2.5 2.5 1M13.5 15l2 6M9 11l-2 2"/></symbol>
+  <symbol id="i-cinta" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M9 9v6M15 9v6"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-baja" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 21V10l4-3 4 3 4-3 4 3v11"/></symbol>
+  <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+  <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+  <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="lateral" aria-label="Menú principal">
+    <a class="logo" href="#residentes" aria-label="Velia, ir a Residentes">
+      <!-- Logo de Velia (proyecto, 19/11/2026): isotipo «la v es el gesto» y logotipo monolínea -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 394 160" role="img" aria-label="Velia">
+        <g fill="none" stroke="#141413" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 11 C20 48 32 89 47 89 C60 89 67 72 73 55"/>
+          <path d="M120 52 H192 C192 28 176 12 156 12 C134 12 118 30 118 51 C118 74 135 90 157 90 C170 90 180 85 186 77"/>
+          <path d="M222 -38 V70 C222 83 228 89 239 88"/>
+          <path d="M270 12 V89"/>
+          <path d="M339 51 m-38 0 a38 39 0 1 0 76 0 a38 39 0 1 0 -76 0 M377 51 V89"/>
+        </g>
+        <circle cx="88" cy="17" r="11" fill="#3B5BA9"/>
+        <circle cx="270" cy="-24" r="11" fill="#141413"/>
+      </svg>
+    </a>
+    <nav class="nav">
+      <a href="#residentes" data-nav="residentes"><svg class="i"><use href="#i-res"/></svg>Residentes</a>
+      <a href="#equipo" data-nav="equipo"><svg class="i"><use href="#i-equipo"/></svg>Equipo</a>
+      <a href="#residencia" data-nav="residencia"><svg class="i"><use href="#i-edificio"/></svg>Mi residencia</a>
+    </nav>
+    <div class="lateral-pie">
+      <span class="res-nombre"><svg class="i"><use href="#i-edificio"/></svg><span id="nombreResLateral"></span></span>
+      <div class="usuaria"><span class="avatar" style="background:#6B4E9C">MI</span><span><b>Marta Iglesias</b><small>Dirección</small></span></div>
+    </div>
+  </aside>
+
+  <div>
+    <!-- ===================== RESIDENTES ===================== -->
+    <main class="lienzo" id="vistaResidentes" hidden>
+      <section class="tarjeta">
+        <div class="cab-pagina">
+          <div>
+            <h1>Residentes <span class="pild pild-azul" id="cuentaResidentes"></span></h1>
+            <p class="sub" id="subResidentes"></p>
+          </div>
+          <div class="acciones"><button class="boton boton-primario" data-abrir="residente"><svg class="i"><use href="#i-mas"/></svg>Añadir residente</button></div>
+        </div>
+      </section>
+      <section class="tarjeta">
+        <table class="tabla" id="tablaResidentes"></table>
+      </section>
+    </main>
+
+    <!-- ===================== FICHA DEL RESIDENTE ===================== -->
+    <main class="lienzo" id="vistaFicha" hidden>
+      <nav class="migas" aria-label="Migas de pan"><a href="#residentes"><svg class="i" style="width:16px;height:16px;transform:rotate(180deg)"><use href="#i-flecha"/></svg>Volver a Residentes</a><span>/</span><span id="migaResidente" style="color:var(--tinta)"></span></nav>
+      <section class="tarjeta"><div class="ficha-cab" id="fichaCab"></div></section>
+      <section class="tarjeta" aria-labelledby="tCuidar">
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-corazon"/></svg></span>
+          <h2 id="tCuidar">Cómo cuidarle</h2>
+          <div class="derecha"><span class="nota">Lo ve el equipo en la tablet</span><button class="boton boton-borde boton-peq" data-corregir="cuidados"><svg class="i"><use href="#i-lapiz"/></svg>Corregir</button></div>
+        </div>
+        <dl class="cuidados" id="fichaCuidados"></dl>
+        <ul class="historial" id="historialCuidados" hidden></ul>
+      </section>
+      <section class="tarjeta" aria-labelledby="tDatos">
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-persona"/></svg></span>
+          <h2 id="tDatos">Datos personales</h2>
+          <div class="derecha"><button class="boton boton-borde boton-peq" data-corregir="datos"><svg class="i"><use href="#i-lapiz"/></svg>Corregir</button></div>
+        </div>
+        <dl class="cuidados" id="fichaDatos"></dl>
+        <ul class="historial" id="historialDatos" hidden></ul>
+      </section>
+    </main>
+
+    <!-- ===================== EQUIPO ===================== -->
+    <main class="lienzo" id="vistaEquipo" hidden>
+      <section class="tarjeta">
+        <div class="cab-pagina">
+          <div>
+            <h1>Equipo <span class="pild pild-azul" id="cuentaEquipo"></span></h1>
+            <p class="sub">Quién trabaja en la residencia, con su cargo, turno y planta.</p>
+          </div>
+          <div class="acciones">
+            <button class="boton boton-borde" data-abrir="cargo"><svg class="i"><use href="#i-maletin"/></svg>Añadir cargo</button>
+            <button class="boton boton-primario" data-abrir="persona"><svg class="i"><use href="#i-mas"/></svg>Añadir persona</button>
+          </div>
+        </div>
+      </section>
+      <section class="tarjeta">
+        <table class="tabla" id="tablaEquipo"></table>
+      </section>
+    </main>
+
+    <!-- ===================== MI RESIDENCIA ===================== -->
+    <main class="lienzo" id="vistaResidencia" hidden>
+      <section class="tarjeta">
+        <div class="cab-pagina">
+          <div>
+            <h1>Mi residencia</h1>
+            <p class="sub">Los datos del centro y cómo se reparten las plazas por planta.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tarjeta" aria-labelledby="tCentro">
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-edificio"/></svg></span>
+          <h2 id="tCentro">Datos de la residencia</h2>
+          <div class="derecha"><button class="boton boton-borde boton-peq" data-abrir="centro"><svg class="i"><use href="#i-lapiz"/></svg>Corregir</button></div>
+        </div>
+        <div class="datos" id="datosCentro"></div>
+      </section>
+      <section class="tarjeta" aria-labelledby="tPlantas">
+        <div class="cab">
+          <span class="icono-c"><svg class="i"><use href="#i-planta"/></svg></span>
+          <h2 id="tPlantas">Plantas</h2>
+          <div class="derecha"><button class="boton boton-borde boton-peq" data-abrir="planta"><svg class="i"><use href="#i-mas"/></svg>Añadir planta</button></div>
+        </div>
+        <div id="avisoPlazas"></div>
+        <table class="tabla" id="tablaPlantas"></table>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo">
+  <div class="panel-cab"><div><h3 id="panelTitulo"></h3><p id="panelSub"></p></div><button class="boton-icono" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <form class="panel-cuerpo" id="panelForm" novalidate></form>
+  <div class="panel-pie"><button class="boton boton-blanco" data-cerrar>Cancelar</button><button class="boton boton-primario" id="panelGuardar" form="panelForm" type="submit">Guardar</button></div>
+</aside>
+<div class="dialogo" id="dialogoBaja" role="dialog" aria-modal="true" aria-labelledby="tBaja">
+  <h3 id="tBaja"></h3>
+  <p id="pBaja"></p>
+  <label class="campo" id="campoMotivoBaja"><span>Motivo</span><select id="motivoBaja"></select><span class="error">Elige un motivo.</span></label>
+  <div class="pie"><button class="boton boton-blanco" data-cerrar>Cancelar</button><button class="boton boton-rojo" id="confirmarBaja">Dar de baja</button></div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span></span></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const hoy = () => new Date().toLocaleDateString('es-ES', {day:'numeric', month:'short'});
+const colores = ['#9C6B4E', '#3E7A6B', '#4F6BB0', '#8A5A9E', '#B0683E', '#5B7A3E', '#A04E6B'];
+const iniciales = (n, a) => ((n || '')[0] + (a || '')[0]).toUpperCase();
+const nombreCompleto = p => `${p.nombre} ${p.apellidos}`;
+
+/* ===== Datos de ejemplo (Residencia Los Almendros) ===== */
+const centro = {nombre:'Residencia Los Almendros', direccion:'Calle del Olmo 12, 28901 Getafe (Madrid)', plazas:20};
+const plantas = [{id:'p1', nombre:'Planta 1', plazas:10}, {id:'p2', nombre:'Planta 2', plazas:10}];
+const riesgosLista = ['Caídas', 'Desorientación', 'Úlceras por presión', 'Deshidratación', 'Atragantamiento', 'Fuga'];
+const movilidadLista = ['Autónomo', 'Con bastón', 'Con andador', 'Silla de ruedas', 'Encamado'];
+const residentes = [
+  {id:'carmen', nombre:'Carmen', apellidos:'Ruiz Sánchez', planta:'p1', alergias:['Penicilina'], riesgos:['Caídas'], movilidad:'Con andador', sujecion:false,
+   trato:'Hablarle despacio y de frente. Acompañarla al levantarse. Le gusta la radio por la mañana.', hist:{cuidados:[], datos:[]}},
+  {id:'antonio', nombre:'Antonio', apellidos:'Gil Martín', planta:'p2', alergias:[], riesgos:['Desorientación'], movilidad:'Con bastón', sujecion:true,
+   trato:'Le tranquiliza que le expliquen lo que se va a hacer antes de hacerlo. De noche, dejar una luz encendida.', hist:{cuidados:[], datos:[]}},
+];
+const cargos = ['Auxiliar de geriatría', 'Responsable de turno', 'Enfermería', 'Medicina', 'Dirección'];
+const turnos = ['Mañana', 'Tarde', 'Noche'];
+const equipo = [
+  {id:'ana', nombre:'Ana', apellidos:'Torres Gil', cargo:'Responsable de turno', turno:'Mañana', planta:'todas'},
+  {id:'lucia', nombre:'Lucía', apellidos:'Martín Ruiz', cargo:'Auxiliar de geriatría', turno:'Mañana', planta:'p1'},
+  {id:'rosa', nombre:'Rosa', apellidos:'Delgado Pérez', cargo:'Auxiliar de geriatría', turno:'Noche', planta:'p2'},
+  {id:'elena', nombre:'Elena', apellidos:'Vidal Romero', cargo:'Enfermería', turno:'Mañana', planta:'todas'},
+];
+const nombrePlanta = id => id === 'todas' ? 'Todas las plantas' : (plantas.find(p => p.id === id) || {}).nombre || '—';
+const residentesDe = id => residentes.filter(r => r.planta === id);
+const plazasLibres = () => Math.max(0, centro.plazas - residentes.length);
+
+/* ===== Aviso breve ===== */
+let tAviso;
+const avisar = t => { const a = $('#aviso'); a.querySelector('span').textContent = t; a.dataset.ver = 'true'; clearTimeout(tAviso); tAviso = setTimeout(() => a.dataset.ver = 'false', 2600); };
+
+/* ===== Residentes ===== */
+const pintarResidentes = () => {
+  $('#cuentaResidentes').textContent = residentes.length === 1 ? '1 residente' : `${residentes.length} residentes`;
+  $('#subResidentes').textContent = `${plazasLibres()} de ${centro.plazas} plazas libres. Pulsa un residente para ver cómo cuidarle.`;
+  if (!residentes.length) { $('#tablaResidentes').innerHTML = `<tbody><tr><td class="vacio"><b>Aún no hay residentes</b>Añade el primero con «Añadir residente».</td></tr></tbody>`; return; }
+  $('#tablaResidentes').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Planta</th><th scope="col">Riesgos</th><th scope="col" class="col-sec">Movilidad</th><th scope="col">Sujeción</th><th scope="col"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Abrir</span></th></tr></thead>
+  <tbody>${residentes.map((r, i) => `<tr class="clic" data-residente="${r.id}" tabindex="0">
+    <td><span class="nombre"><span class="avatar" style="background:${colores[i % colores.length]}">${esc(iniciales(r.nombre, r.apellidos))}</span>${esc(nombreCompleto(r))}</span></td>
+    <td>${esc(nombrePlanta(r.planta))}</td>
+    <td><span class="chips">${r.riesgos.length ? r.riesgos.map(x => `<span class="pild pild-ambar">${esc(x)}</span>`).join('') : '<span class="nota">Sin riesgos</span>'}</span></td>
+    <td class="col-sec">${esc(r.movilidad)}</td>
+    <td>${r.sujecion ? '<span class="pild pild-ambar">Sí</span>' : '<span class="pild pild-gris">No</span>'}</td>
+    <td class="fin">${ic('chev')}</td></tr>`).join('')}</tbody>`;
+};
+
+const filaCuidado = (icono, etiqueta, valor) => `<div class="cuidado"><dt>${ic(icono)}${etiqueta}</dt><dd>${valor}</dd></div>`;
+const pintarFicha = id => {
+  const r = residentes.find(x => x.id === id); if (!r) { location.hash = '#residentes'; return; }
+  const i = residentes.indexOf(r);
+  $('#migaResidente').textContent = nombreCompleto(r);
+  $('#fichaCab').innerHTML = `<span class="avatar grande" style="background:${colores[i % colores.length]}">${esc(iniciales(r.nombre, r.apellidos))}</span>
+    <div><h1>${esc(nombreCompleto(r))}</h1><p class="sub">${esc(nombrePlanta(r.planta))}</p></div>
+    <div class="acciones mas-envoltura"><button class="boton-icono" data-mas="res-${r.id}" aria-label="Más acciones" aria-haspopup="menu">${ic('puntos')}</button>
+      <div class="menu-mini" role="menu" data-menu="res-${r.id}"><button role="menuitem" class="peligro" data-baja="residente:${r.id}">${ic('baja')}Dar de baja…</button></div></div>`;
+  $('#fichaCuidados').innerHTML =
+    filaCuidado('alerta', 'Alergias', r.alergias.length ? r.alergias.map(a => `<span class="pild pild-rojo">${esc(a)}</span>`).join('') : '<span class="sin">Sin alergias conocidas</span>') +
+    filaCuidado('escudo', 'Riesgos', r.riesgos.length ? r.riesgos.map(a => `<span class="pild pild-ambar">${esc(a)}</span>`).join('') : '<span class="sin">Sin riesgos señalados</span>') +
+    filaCuidado('andar', 'Movilidad', esc(r.movilidad)) +
+    filaCuidado('cinta', 'Sujeción', r.sujecion ? '<span class="pild pild-ambar">Sí</span>' : '<span class="pild pild-gris">No</span>') +
+    filaCuidado('corazon', 'Cómo tratarle', r.trato ? esc(r.trato) : '<span class="sin">Sin indicaciones</span>');
+  $('#fichaDatos').innerHTML =
+    filaCuidado('persona', 'Nombre y apellidos', esc(nombreCompleto(r))) +
+    filaCuidado('planta', 'Planta', esc(nombrePlanta(r.planta)));
+  const hist = (lista, el) => { el.hidden = !lista.length; el.innerHTML = lista.length ? '<li class="titulo">Correcciones</li>' + lista.map(h => `<li><b>${esc(h.fecha)}</b> · ${esc(h.quien)} · ${esc(h.que)} · Motivo: ${esc(h.motivo)}</li>`).join('') : ''; };
+  hist(r.hist.cuidados, $('#historialCuidados')); hist(r.hist.datos, $('#historialDatos'));
+};
+
+/* ===== Equipo ===== */
+const pintarEquipo = () => {
+  $('#cuentaEquipo').textContent = equipo.length === 1 ? '1 persona' : `${equipo.length} personas`;
+  if (!equipo.length) { $('#tablaEquipo').innerHTML = `<tbody><tr><td class="vacio"><b>Aún no hay nadie en el equipo</b>Añade a la primera persona con «Añadir persona».</td></tr></tbody>`; return; }
+  const orden = [...equipo].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  $('#tablaEquipo').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Cargo</th><th scope="col">Turno</th><th scope="col">Planta</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
+  <tbody>${orden.map(p => { const i = equipo.indexOf(p); return `<tr>
+    <td><span class="nombre"><span class="avatar" style="background:${colores[(i + 3) % colores.length]}">${esc(iniciales(p.nombre, p.apellidos))}</span>${esc(nombreCompleto(p))}</span></td>
+    <td>${esc(p.cargo)}</td><td>${esc(p.turno)}</td><td>${esc(nombrePlanta(p.planta))}</td>
+    <td class="fin"><span class="mas-envoltura"><button class="boton-icono" data-mas="eq-${p.id}" aria-label="Más acciones para ${esc(nombreCompleto(p))}" aria-haspopup="menu">${ic('puntos')}</button>
+      <span class="menu-mini" role="menu" data-menu="eq-${p.id}"><button role="menuitem" data-editar-persona="${p.id}">${ic('lapiz')}Corregir datos</button><hr><button role="menuitem" class="peligro" data-baja="persona:${p.id}">${ic('baja')}Dar de baja…</button></span></span></td></tr>`; }).join('')}</tbody>`;
+};
+
+/* ===== Mi residencia ===== */
+const pintarResidencia = () => {
+  $('#nombreResLateral').textContent = centro.nombre;
+  $('#datosCentro').innerHTML = `<div class="dato"><span>Nombre</span><b>${esc(centro.nombre)}</b></div><div class="dato"><span>Dirección</span><b>${esc(centro.direccion)}</b></div><div class="dato"><span>Plazas autorizadas</span><b>${centro.plazas}</b></div>`;
+  const suma = plantas.reduce((t, p) => t + p.plazas, 0);
+  $('#avisoPlazas').innerHTML = suma !== centro.plazas ? `<div class="aviso-linea">${ic('alerta')}Las plazas de las plantas suman ${suma} y la residencia tiene ${centro.plazas} autorizadas. Revisa los números.</div>` : '';
+  $('#tablaPlantas').innerHTML = `<thead><tr><th scope="col">Planta</th><th scope="col">Plazas</th><th scope="col">Residentes</th><th scope="col">Ocupación</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
+  <tbody>${plantas.map(p => { const rs = residentesDe(p.id), pct = p.plazas ? Math.round(rs.length / p.plazas * 100) : 0; return `<tr>
+    <td style="color:var(--tinta);font-weight:500">${esc(p.nombre)}</td>
+    <td>${p.plazas}</td>
+    <td>${rs.length ? `${rs.length} · <span class="nota" style="font-size:13px">${rs.map(r => esc(nombreCompleto(r))).join(', ')}</span>` : '<span class="nota" style="font-size:13px">Sin residentes</span>'}</td>
+    <td><span class="ocupacion"><span class="pista"><span class="relleno" style="width:${pct}%"></span></span><span>${rs.length} de ${p.plazas}</span></span></td>
+    <td class="fin"><button class="boton-icono" data-editar-planta="${p.id}" aria-label="Corregir ${esc(p.nombre)}">${ic('lapiz')}</button></td></tr>`; }).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td>${suma}</td><td>${residentes.length}</td><td>${residentes.length} de ${suma} ocupadas</td><td></td></tr></tfoot>`;
+};
+
+/* ===== Panel con formulario ===== */
+let alGuardar = null;
+const abrirPanel = (titulo, sub, html, boton, guardar) => {
+  $('#panelTitulo').textContent = titulo; $('#panelSub').textContent = sub || ''; $('#panelSub').hidden = !sub;
+  $('#panelForm').innerHTML = html; $('#panelGuardar').textContent = boton; alGuardar = guardar;
+  $('#panel').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true';
+  setTimeout(() => { const f = $('#panelForm').querySelector('input,select,textarea'); if (f) f.focus(); }, 60);
+};
+const cerrarTodo = () => { ['#panel', '#velo', '#dialogoBaja'].forEach(s => $(s).dataset.abierto = 'false'); document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false'); };
+const campo = (id, etiqueta, control, {opc = false, ayuda = '', error = 'Este dato es obligatorio.'} = {}) =>
+  `<label class="campo" data-campo="${id}"><span>${etiqueta}${opc ? ' <span class="opc">(opcional)</span>' : ''}</span>${control}${ayuda ? `<span class="ayuda">${ayuda}</span>` : ''}<span class="error">${error}</span></label>`;
+const entrada = (id, v = '', extra = '') => `<input name="${id}" value="${esc(v)}" ${extra}>`;
+const lista = (id, ops, v, vacio) => `<select name="${id}">${vacio ? `<option value="">${vacio}</option>` : ''}${ops.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${val === v ? 'selected' : ''}>${esc(txt)}</option>`; }).join('')}</select>`;
+const opcionesPlanta = (conTodas) => [...(conTodas ? [['todas', 'Todas las plantas']] : []), ...plantas.map(p => [p.id, p.nombre])];
+const botonesOpcion = (nombre, ops, sel, multiple) => `<div class="opciones" role="group" data-opciones="${nombre}" data-multiple="${multiple ? 1 : 0}">${ops.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; const on = multiple ? sel.includes(val) : sel === val; return `<button type="button" class="opcion" data-valor="${esc(val)}" aria-pressed="${on}">${ic('check')}${esc(txt)}</button>`; }).join('')}</div>`;
+const leerOpciones = nombre => { const g = document.querySelector(`[data-opciones="${nombre}"]`); const v = [...g.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.valor); return g.dataset.multiple === '1' ? v : v[0]; };
+const valor = n => ($('#panelForm').elements[n] || {}).value?.trim() ?? '';
+const marcarError = (id, hay, txt) => { const c = document.querySelector(`[data-campo="${id}"]`); if (!c) return hay; if (hay) { c.dataset.error = ''; if (txt) c.querySelector('.error').textContent = txt; } else delete c.dataset.error; return hay; };
+const motivosCorreccion = ['Se registró mal', 'Ha cambiado su situación', 'Lo indica la familia', 'Lo indica el equipo de enfermería', 'Otro'];
+
+const formResidente = (r, bloque) => {
+  const partes = [];
+  if (!bloque || bloque === 'datos') partes.push(
+    (bloque ? '' : '<p class="separador">Datos personales</p>') +
+    `<div class="campos-2">${campo('nombre', 'Nombre', entrada('nombre', r?.nombre, 'autocomplete="off"'))}${campo('apellidos', 'Apellidos', entrada('apellidos', r?.apellidos, 'autocomplete="off"'))}</div>` +
+    campo('planta', 'Planta', lista('planta', opcionesPlanta(false), r?.planta, 'Elige una planta'), {error:'Elige una planta.'}));
+  if (!bloque || bloque === 'cuidados') partes.push(
+    (bloque ? '' : '<p class="separador">Cómo cuidarle</p>') +
+    campo('alergias', 'Alergias', entrada('alergias', r ? r.alergias.join(', ') : '', 'placeholder="Por ejemplo: penicilina, látex"'), {opc:true, ayuda:'Sepáralas con comas. Déjalo vacío si no tiene alergias conocidas.'}) +
+    `<fieldset class="grupo-campos"><legend>Riesgos <span class="opc" style="color:var(--gris2);font-weight:400">(opcional)</span></legend>${botonesOpcion('riesgos', riesgosLista, r ? r.riesgos : [], true)}</fieldset>` +
+    campo('movilidad', 'Movilidad', lista('movilidad', movilidadLista, r?.movilidad, 'Elige cómo se mueve'), {error:'Elige cómo se mueve.'}) +
+    `<fieldset class="grupo-campos"><legend>Sujeción</legend>${botonesOpcion('sujecion', [['no', 'No'], ['si', 'Sí']], r ? (r.sujecion ? 'si' : 'no') : 'no', false)}</fieldset>` +
+    campo('trato', 'Cómo tratarle', `<textarea name="trato" placeholder="Por ejemplo: hablarle despacio y de frente; le gusta la radio por la mañana.">${esc(r?.trato)}</textarea>`, {opc:true, ayuda:'Lo que ayuda a cuidarle bien: cómo hablarle, qué le tranquiliza, qué le gusta.'}));
+  if (bloque) partes.push(campo('motivo', 'Motivo de la corrección', lista('motivo', motivosCorreccion, '', 'Elige un motivo'), {error:'Elige un motivo. Queda guardado en el historial.', ayuda:'Se guarda la versión anterior y el motivo.'}));
+  return partes.join('');
+};
+const leerResidente = (bloque) => {
+  const d = {};
+  let mal = false;
+  if (!bloque || bloque === 'datos') {
+    d.nombre = valor('nombre'); d.apellidos = valor('apellidos'); d.planta = valor('planta');
+    mal = marcarError('nombre', !d.nombre) | marcarError('apellidos', !d.apellidos) | marcarError('planta', !d.planta);
+  }
+  if (!bloque || bloque === 'cuidados') {
+    d.alergias = valor('alergias').split(',').map(s => s.trim()).filter(Boolean);
+    d.riesgos = leerOpciones('riesgos'); d.movilidad = valor('movilidad'); d.sujecion = leerOpciones('sujecion') === 'si'; d.trato = valor('trato');
+    mal = marcarError('movilidad', !d.movilidad) | mal;
+  }
+  if (bloque) { d.motivo = valor('motivo'); mal = marcarError('motivo', !d.motivo) | mal; }
+  return mal ? null : d;
+};
+const abrirAltaResidente = () => {
+  if (!plazasLibres()) { avisar('No quedan plazas libres. Revisa las plazas en Mi residencia.'); return; }
+  abrirPanel('Añadir residente', 'Al dar de alta puedes rellenar todo. Después, cada bloque se corrige con un motivo.', formResidente(null), 'Añadir residente', () => {
+    const d = leerResidente(); if (!d) return false;
+    const id = (d.nombre + '-' + Date.now()).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '');
+    residentes.push({id, ...d, hist:{cuidados:[], datos:[]}});
+    avisar(`${d.nombre} ${d.apellidos} ya está en Residentes.`); location.hash = '#residentes/' + id; return true;
+  });
+};
+const abrirCorreccion = (id, bloque) => {
+  const r = residentes.find(x => x.id === id);
+  const titulo = bloque === 'cuidados' ? 'Corregir «Cómo cuidarle»' : 'Corregir datos personales';
+  abrirPanel(titulo, nombreCompleto(r), formResidente(r, bloque), 'Guardar corrección', () => {
+    const d = leerResidente(bloque); if (!d) return false;
+    const etiquetas = {nombre:'Nombre', apellidos:'Apellidos', planta:'Planta', alergias:'Alergias', riesgos:'Riesgos', movilidad:'Movilidad', sujecion:'Sujeción', trato:'Cómo tratarle'};
+    const cambios = Object.keys(etiquetas).filter(k => k in d && JSON.stringify(d[k]) !== JSON.stringify(r[k])).map(k => etiquetas[k]);
+    if (!cambios.length) { avisar('No has cambiado nada.'); return true; }
+    const {motivo, ...nuevo} = d; Object.assign(r, nuevo);
+    r.hist[bloque].unshift({fecha:hoy(), quien:'Marta Iglesias', que:'Cambia ' + cambios.join(', ').toLowerCase(), motivo});
+    pintarFicha(id); avisar('Corrección guardada con su motivo.'); return true;
+  });
+};
+
+const formPersona = p => `<div class="campos-2">${campo('nombre', 'Nombre', entrada('nombre', p?.nombre, 'autocomplete="off"'))}${campo('apellidos', 'Apellidos', entrada('apellidos', p?.apellidos, 'autocomplete="off"'))}</div>` +
+  campo('cargo', 'Cargo', lista('cargo', cargos, p?.cargo, 'Elige un cargo'), {error:'Elige un cargo.', ayuda:'¿No está el cargo? Créalo con «Añadir cargo».'}) +
+  `<div class="campos-2">${campo('turno', 'Turno', lista('turno', turnos, p?.turno, 'Elige un turno'), {error:'Elige un turno.'})}${campo('planta', 'Planta', lista('planta', opcionesPlanta(true), p?.planta, 'Elige una planta'), {error:'Elige una planta.'})}</div>`;
+const leerPersona = () => {
+  const d = {nombre:valor('nombre'), apellidos:valor('apellidos'), cargo:valor('cargo'), turno:valor('turno'), planta:valor('planta')};
+  const mal = marcarError('nombre', !d.nombre) | marcarError('apellidos', !d.apellidos) | marcarError('cargo', !d.cargo) | marcarError('turno', !d.turno) | marcarError('planta', !d.planta);
+  return mal ? null : d;
+};
+const abrirPersona = id => {
+  const p = id ? equipo.find(x => x.id === id) : null;
+  abrirPanel(p ? 'Corregir datos' : 'Añadir persona', p ? nombreCompleto(p) : 'Nombre y apellidos, cargo, turno y planta. Lo demás puede esperar.', formPersona(p), p ? 'Guardar' : 'Añadir persona', () => {
+    const d = leerPersona(); if (!d) return false;
+    if (p) { Object.assign(p, d); avisar('Datos guardados.'); }
+    else { equipo.push({id:'p' + Date.now(), ...d}); avisar(`${d.nombre} ${d.apellidos} ya está en el equipo.`); }
+    pintarEquipo(); return true;
+  });
+};
+const abrirCargo = () => abrirPanel('Añadir cargo', 'Después podrás elegirlo al añadir a una persona.',
+  campo('cargoNuevo', 'Nombre del cargo', entrada('cargoNuevo', '', 'placeholder="Por ejemplo: Fisioterapia" autocomplete="off"')) +
+  `<div class="campo">Cargos que ya tienes<div class="opciones">${cargos.map(c => `<span class="pild pild-gris" style="height:28px;padding:0 12px;font-size:13px">${esc(c)}</span>`).join('')}</div></div>`, 'Añadir cargo', () => {
+    const c = valor('cargoNuevo');
+    if (marcarError('cargoNuevo', !c, 'Escribe el nombre del cargo.')) return false;
+    if (marcarError('cargoNuevo', cargos.some(x => x.toLowerCase() === c.toLowerCase()), 'Ese cargo ya existe.')) return false;
+    cargos.push(c); avisar(`Cargo «${c}» añadido.`); return true;
+  });
+
+const abrirCentro = () => abrirPanel('Corregir datos de la residencia', centro.nombre,
+  campo('nombre', 'Nombre', entrada('nombre', centro.nombre)) + campo('direccion', 'Dirección', entrada('direccion', centro.direccion)) +
+  campo('plazas', 'Plazas autorizadas', entrada('plazas', centro.plazas, 'type="number" min="1" inputmode="numeric"'), {error:'Escribe un número de plazas.'}), 'Guardar', () => {
+    const d = {nombre:valor('nombre'), direccion:valor('direccion'), plazas:Number(valor('plazas'))};
+    const mal = marcarError('nombre', !d.nombre) | marcarError('direccion', !d.direccion) | marcarError('plazas', !(d.plazas > 0) , 'Escribe un número de plazas.') | marcarError('plazas', d.plazas > 0 && d.plazas < residentes.length, `Tienes ${residentes.length} residentes; no puede haber menos plazas.`);
+    if (mal) return false; Object.assign(centro, d); pintarResidencia(); avisar('Datos de la residencia guardados.'); return true;
+  });
+const abrirPlanta = id => {
+  const p = id ? plantas.find(x => x.id === id) : null;
+  abrirPanel(p ? `Corregir ${p.nombre}` : 'Añadir planta', '', campo('nombre', 'Nombre de la planta', entrada('nombre', p ? p.nombre : `Planta ${plantas.length + 1}`)) +
+    campo('plazas', 'Plazas', entrada('plazas', p ? p.plazas : '', 'type="number" min="0" inputmode="numeric"'), {error:'Escribe un número de plazas.'}), p ? 'Guardar' : 'Añadir planta', () => {
+    const d = {nombre:valor('nombre'), plazas:Number(valor('plazas'))}, ocupadas = p ? residentesDe(p.id).length : 0;
+    const mal = marcarError('nombre', !d.nombre) | marcarError('plazas', valor('plazas') === '' || d.plazas < ocupadas, d.plazas < ocupadas ? `Tiene ${ocupadas} residentes; no puede tener menos plazas.` : 'Escribe un número de plazas.');
+    if (mal) return false;
+    if (p) Object.assign(p, d); else plantas.push({id:'p' + Date.now(), ...d});
+    pintarResidencia(); avisar(p ? 'Planta guardada.' : `${d.nombre} añadida.`); return true;
+  });
+};
+
+/* ===== Dar de baja (regla 6: dentro de «…», con motivo y confirmación) ===== */
+let bajaPendiente = null;
+const abrirBaja = (tipo, id) => {
+  const x = tipo === 'residente' ? residentes.find(r => r.id === id) : equipo.find(p => p.id === id);
+  bajaPendiente = {tipo, id};
+  $('#tBaja').textContent = `Dar de baja a ${nombreCompleto(x)}`;
+  $('#pBaja').textContent = tipo === 'residente' ? 'Deja de aparecer en Residentes y en la tablet. Su historial se conserva para la auditoría.' : 'Deja de poder entrar en Velia y sale del equipo. Sus registros se conservan.';
+  $('#motivoBaja').innerHTML = '<option value="">Elige un motivo</option>' + (tipo === 'residente' ? ['Traslado a otro centro', 'Vuelve a su domicilio', 'Fallecimiento', 'Otro'] : ['Fin de contrato', 'Baja voluntaria', 'Traslado a otra residencia', 'Otro']).map(m => `<option>${m}</option>`).join('');
+  delete $('#campoMotivoBaja').dataset.error;
+  document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false');
+  $('#dialogoBaja').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; $('#motivoBaja').focus();
+};
+$('#confirmarBaja').addEventListener('click', () => {
+  if (!$('#motivoBaja').value) { $('#campoMotivoBaja').dataset.error = ''; return; }
+  const {tipo, id} = bajaPendiente, l = tipo === 'residente' ? residentes : equipo, i = l.findIndex(x => x.id === id), x = l[i];
+  l.splice(i, 1); cerrarTodo(); avisar(`${nombreCompleto(x)} dado de baja. Motivo: ${$('#motivoBaja').value}.`);
+  if (tipo === 'residente') location.hash = '#residentes'; else pintarEquipo();
+});
+
+/* ===== Eventos ===== */
+$('#panelForm').addEventListener('submit', e => { e.preventDefault(); if (alGuardar && alGuardar()) { cerrarTodo(); ruta(); } });
+$('#panelForm').addEventListener('input', e => { const c = e.target.closest('[data-campo]'); if (c) delete c.dataset.error; });
+document.addEventListener('click', e => {
+  const t = e.target;
+  const op = t.closest('.opcion[data-valor]');
+  if (op) { const g = op.closest('[data-opciones]'); if (g.dataset.multiple === '1') op.setAttribute('aria-pressed', op.getAttribute('aria-pressed') !== 'true'); else g.querySelectorAll('.opcion').forEach(b => b.setAttribute('aria-pressed', b === op)); return; }
+  const mas = t.closest('[data-mas]');
+  document.querySelectorAll('.menu-mini').forEach(m => { if (!mas || m.dataset.menu !== mas.dataset.mas) m.dataset.abierto = 'false'; });
+  if (mas) { const m = document.querySelector(`[data-menu="${mas.dataset.mas}"]`); m.dataset.abierto = m.dataset.abierto !== 'true'; mas.setAttribute('aria-expanded', m.dataset.abierto); return; }
+  if (t.closest('[data-cerrar]') || t === $('#velo')) { cerrarTodo(); return; }
+  const ab = t.closest('[data-abrir]');
+  if (ab) { ({residente:abrirAltaResidente, persona:() => abrirPersona(), cargo:abrirCargo, centro:abrirCentro, planta:() => abrirPlanta()})[ab.dataset.abrir](); return; }
+  const co = t.closest('[data-corregir]'); if (co) { abrirCorreccion(location.hash.split('/')[1], co.dataset.corregir); return; }
+  const ep = t.closest('[data-editar-persona]'); if (ep) { document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false'); abrirPersona(ep.dataset.editarPersona); return; }
+  const pl = t.closest('[data-editar-planta]'); if (pl) { abrirPlanta(pl.dataset.editarPlanta); return; }
+  const bj = t.closest('[data-baja]'); if (bj) { const [tipo, id] = bj.dataset.baja.split(':'); abrirBaja(tipo, id); return; }
+  const fr = t.closest('[data-residente]'); if (fr) location.hash = '#residentes/' + fr.dataset.residente;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cerrarTodo();
+  if (e.key === 'Enter' && e.target.matches('[data-residente]')) location.hash = '#residentes/' + e.target.dataset.residente;
+});
+
+/* ===== Navegación ===== */
+const ruta = () => {
+  const [base, id] = (location.hash || '#residentes').slice(1).split('/');
+  const vista = base === 'equipo' ? 'equipo' : base === 'residencia' ? 'residencia' : id ? 'ficha' : 'residentes';
+  $('#vistaResidentes').hidden = vista !== 'residentes'; $('#vistaFicha').hidden = vista !== 'ficha';
+  $('#vistaEquipo').hidden = vista !== 'equipo'; $('#vistaResidencia').hidden = vista !== 'residencia';
+  document.querySelectorAll('[data-nav]').forEach(a => a.toggleAttribute('aria-current', false));
+  document.querySelector(`[data-nav="${vista === 'ficha' ? 'residentes' : vista}"]`).setAttribute('aria-current', 'page');
+  pintarResidencia();
+  if (vista === 'residentes') pintarResidentes();
+  if (vista === 'ficha') pintarFicha(id);
+  if (vista === 'equipo') pintarEquipo();
+  document.title = 'Velia · ' + ({residentes:'Residentes', ficha:'Residente', equipo:'Equipo', residencia:'Mi residencia'})[vista];
+};
+window.addEventListener('hashchange', () => { cerrarTodo(); ruta(); window.scrollTo(0, 0); });
+ruta();
+}
+</script>
+</body>
+</html>
