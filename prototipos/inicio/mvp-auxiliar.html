@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D95">
+<title>Velia · Auxiliar (MVP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+  Versión MVP de la app de la auxiliar en el móvil (02/12/2026).
+  Solo: entrar con PIN (o pedir que lo restablezca la responsable de turno), onboarding corto y guía,
+  ver cómo cuidar a cada residente y completar su registro del turno con la voz (o escribiendo).
+  DS de Velia: Albert Sans, tinta #1A1B21, acción #0F3D95, fondo #F4F5F9, tarjetas de radio 20, botones de píldora.
+*/
+:root{--fondo:#F4F5F9;--tinta:#1A1B21;--gris:#4B4E59;--gris2:#747683;--linea:#F0F0F2;--borde:#E5E7EE;--azul:#0F3D95;--azul-h:#0B2F75;--azul-s:#F4F6FF;--azul-l:#CCD8FA;--azul-m:#EEF1FB;
+--ia:#6D28D9;--ia-s:#F5F3FF;--ia-l:#DDD6FE;--verde:#15803D;--verde-s:#F0FDF4;--verde-t:#14532D;--rojo:#BA1A1A;--rojo-s:#FFF2F1;--rojo-t:#93000A;--ambar-s:#FEF9EC;--ambar-t:#78350F;
+--sombra:0 1px 2px rgba(16,24,40,.04),0 4px 16px -8px rgba(16,24,40,.10)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:500 15px/1.45 "Albert Sans",system-ui,sans-serif;color:var(--tinta);background:#E9EBF1;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:10px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Marco: a pantalla completa en el móvil; en el ordenador, un móvil de 390 × 844 */
+.escena{min-height:100%;display:flex;align-items:center;justify-content:center;gap:32px;padding:24px}
+.movil{position:relative;width:390px;height:844px;background:var(--fondo);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1A1B21,0 30px 80px -20px rgba(16,24,40,.45);display:flex;flex-direction:column}
+.nota-proto{width:260px;font-size:13px;color:var(--gris);font-weight:400;line-height:1.5}
+.nota-proto b{display:block;color:var(--tinta);font-weight:600;margin-bottom:6px;font-size:14px}
+.nota-proto code{font:600 13px/1 "Albert Sans";background:#fff;border:1px solid var(--borde);padding:2px 6px;border-radius:6px}
+.nota-proto ul{padding-left:18px;margin:8px 0}
+@media(max-width:760px){.escena{padding:0;display:block}.movil{width:100%;height:100dvh;border-radius:0;box-shadow:none}.nota-proto{display:none}}
+.pantalla{flex:1;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.pantalla.con-barra{padding-bottom:112px}
+.estado-sist{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:600}
+@media(max-width:760px){.estado-sist{display:none}}
+
+/* Tipografía */
+h1{margin:0;font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+h2{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+.sub{margin:6px 0 0;font-size:15px;color:var(--gris);font-weight:400;line-height:1.5}
+.rotulo{margin:20px 0 8px;font-size:13px;color:var(--gris2);font-weight:500}
+.nota{font-size:13px;color:var(--gris2);font-weight:400}
+
+/* Botones */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:600;white-space:nowrap;width:100%}
+.bt svg.i{width:20px;height:20px}
+.bt-prim{background:var(--azul);color:#fff}.bt-prim:active{background:var(--azul-h)}
+.bt-sec{background:#fff;border:1px solid var(--borde);color:var(--tinta)}
+.bt-texto{min-height:44px;color:var(--azul);font-size:15px;font-weight:600;width:auto;padding:0 8px}
+.bt-icono{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:var(--tinta)}
+.bt-icono:active{background:#E6E8EF}
+.acciones-pie{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+
+/* Etiquetas */
+.pild{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pild svg.i{width:12px;height:12px;stroke-width:2.4}
+.pild-gris{background:#ECEDF1;color:var(--gris)}.pild-ambar{background:var(--ambar-s);color:var(--ambar-t)}.pild-rojo{background:var(--rojo-s);color:var(--rojo-t)}.pild-verde{background:var(--verde-s);color:var(--verde-t)}.pild-azul{background:var(--azul-m);color:var(--azul)}.pild-ia{background:var(--ia-s);color:var(--ia)}
+
+/* Cabecera de pantalla */
+.cab{display:flex;align-items:center;gap:8px;padding:8px 0 4px;margin:0 -8px}
+.cab .titulo{flex:1;font-size:16px;font-weight:600;text-align:center;margin-right:44px}
+.logo-peq svg{display:block;height:26px;width:auto}
+
+/* PIN */
+.pin-cab{padding-top:28px;text-align:center}
+.pin-cab .logo-peq{display:inline-block;margin-bottom:28px}
+.pin-lugar{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gris);font-weight:500;background:#fff;border:1px solid var(--borde);height:30px;padding:0 12px;border-radius:999px;margin-bottom:22px}
+.pin-lugar svg.i{width:14px;height:14px;color:var(--azul)}
+.puntos{display:flex;justify-content:center;gap:18px;margin:26px 0 8px}
+.puntos span{width:16px;height:16px;border-radius:999px;border:2px solid #B9BDC8;transition:background .1s,border-color .1s}
+.puntos span.lleno{background:var(--azul);border-color:var(--azul)}
+.puntos.error{animation:temblor .3s}
+.puntos.error span{border-color:var(--rojo)}
+@keyframes temblor{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pin-msg{min-height:22px;text-align:center;font-size:14px;color:var(--rojo);font-weight:500}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px auto 0;width:100%;max-width:300px}
+.tecla{height:64px;border-radius:999px;background:#fff;font-size:26px;font-weight:500;box-shadow:var(--sombra)}
+.tecla:active{background:var(--azul-m)}
+.tecla.vacia{background:none;box-shadow:none;cursor:default}
+.tecla.borrar{background:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center}
+.tecla.borrar svg.i{width:26px;height:26px}
+.pin-enlaces{display:flex;justify-content:space-between;margin-top:auto;padding-top:16px}
+
+/* Listas y tarjetas */
+.tarjeta{background:#fff;border-radius:20px;box-shadow:var(--sombra);overflow:hidden}
+.residente{display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;text-align:left}
+.residente + .residente{border-top:1px solid var(--linea)}
+.residente .datos{flex:1;display:flex;flex-direction:column;gap:6px}
+.residente b{font-size:16px;font-weight:600}
+.residente .chips{display:flex;flex-wrap:wrap;gap:4px}
+.residente > svg.i{color:var(--gris2)}
+.avatar{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;flex:none}
+.avatar.peq{width:36px;height:36px;font-size:13px}
+.avatar.grande{width:56px;height:56px;font-size:19px}
+
+/* Inicio */
+.saludo{display:flex;align-items:center;gap:12px;padding:12px 0 4px}
+.saludo .txt{flex:1}
+.saludo b{display:block;font-size:20px;font-weight:600;line-height:1.2}
+.saludo small{display:block;font-size:13px;color:var(--gris);font-weight:400;margin-top:2px}
+.aviso-resp{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid #F5C9C5;margin-top:16px}
+.aviso-resp .ic{width:36px;height:36px;border-radius:999px;background:var(--rojo-s);color:var(--rojo);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.aviso-resp b{display:block;font-size:15px;font-weight:600}
+.aviso-resp p{margin:2px 0 10px;font-size:14px;color:var(--gris);font-weight:400}
+.aviso-resp .bt{min-height:42px;font-size:15px;width:auto}
+.barra-micro{position:absolute;left:0;right:0;bottom:0;padding:16px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(244,245,249,0),var(--fondo) 30%)}
+.barra-micro .bt{min-height:60px;font-size:17px;box-shadow:0 10px 24px -10px rgba(15,61,149,.6)}
+
+/* Ficha */
+.ficha-cab{display:flex;align-items:center;gap:14px;padding:8px 0 4px}
+.ficha-cab b{display:block;font-size:22px;font-weight:600;line-height:1.2}
+.ficha-cab small{display:block;font-size:14px;color:var(--gris);font-weight:400;margin-top:2px}
+.cuidado{display:flex;gap:12px;padding:14px 16px}
+.cuidado + .cuidado{border-top:1px solid var(--linea)}
+.cuidado > svg.i{color:var(--gris2);margin-top:2px}
+.cuidado .et{display:block;font-size:13px;color:var(--gris);font-weight:500;margin-bottom:4px}
+.cuidado .val{display:flex;flex-wrap:wrap;gap:6px;font-size:16px;font-weight:400;line-height:1.5}
+.cuidado .val .pild{height:28px;padding:0 11px;font-size:13px}
+.cuidado.importante{background:#FFFBFA}
+.hoy-vacio{padding:16px;font-size:15px;color:var(--gris);font-weight:400}
+.hoy-cat{padding:12px 16px}
+.hoy-cat + .hoy-cat{border-top:1px solid var(--linea)}
+.hoy-cat .et{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris);font-weight:600;margin-bottom:2px}
+.hoy-cat p{margin:0;font-size:15px;font-weight:400}
+
+/* Registrar */
+.escucha{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:8px}
+.boton-micro{position:relative;width:132px;height:132px;border-radius:999px;background:var(--azul);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin:22px 0 14px;box-shadow:0 16px 36px -12px rgba(15,61,149,.7)}
+.boton-micro svg.i{width:48px;height:48px;stroke-width:1.8}
+.boton-micro.activo::before,.boton-micro.activo::after{content:"";position:absolute;inset:-14px;border-radius:999px;border:2px solid var(--azul-l);animation:onda 1.6s ease-out infinite}
+.boton-micro.activo::after{animation-delay:.8s}
+@keyframes onda{from{transform:scale(.9);opacity:1}to{transform:scale(1.3);opacity:0}}
+.escucha .estado{font-size:18px;font-weight:600}
+.escucha .estado-sub{font-size:14px;color:var(--gris);font-weight:400;margin-top:2px}
+.transcripcion{width:100%;min-height:96px;margin-top:18px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--borde);text-align:left;font-size:16px;font-weight:400;line-height:1.55;color:var(--tinta)}
+.transcripcion:empty::before{content:"Lo que digas aparecerá aquí.";color:var(--gris2)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.cat{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--borde);color:var(--gris)}
+.cat svg.i{width:14px;height:14px;stroke-width:2.4;display:none}
+.cat.ok{background:var(--verde-s);border-color:#BBE5C8;color:var(--verde-t)}
+.cat.ok svg.i{display:inline}
+button.cat:active{background:var(--azul-m)}
+textarea.escribir{width:100%;min-height:180px;margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--borde);font-size:16px;font-weight:400;line-height:1.55;resize:none}
+textarea.escribir:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--azul-l)}
+.ia-nota{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--ia-s);color:#4C1D95;font-size:14px;font-weight:400;line-height:1.45;margin-top:12px}
+.ia-nota svg.i{width:18px;height:18px;color:var(--ia);margin-top:1px}
+.revisar-cat{padding:14px 16px}
+.revisar-cat + .revisar-cat{border-top:1px solid var(--linea)}
+.revisar-cat .cab-cat{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.revisar-cat .cab-cat b{flex:1;font-size:14px;font-weight:600;color:var(--gris)}
+.revisar-cat textarea{overflow:hidden;width:100%;border:1px solid transparent;border-radius:10px;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);font-size:16px;font-weight:400;line-height:1.5;resize:none;background:transparent}
+.revisar-cat textarea:focus{outline:none;border-color:var(--azul-l);background:var(--azul-s)}
+.revisar-cat .quitar{font-size:13px;font-weight:600;color:var(--gris2);height:32px;padding:0 6px}
+.faltan{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.faltan button{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:999px;border:1px dashed var(--azul-l);color:var(--azul);font-size:14px;font-weight:600;background:#fff}
+.faltan svg.i{width:15px;height:15px}
+.incidencia{padding:14px 16px;border-radius:20px;border:1px solid #F5C9C5;background:#FFFBFA;margin-top:12px}
+.interruptor{display:flex;align-items:center;gap:12px}
+.interruptor b{flex:1;font-size:15px;font-weight:600}
+.interruptor b small{display:block;font-size:13px;color:var(--gris);font-weight:400;margin-top:2px}
+.switch{position:relative;width:52px;height:32px;border-radius:999px;background:#C9CDD6;flex:none;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch[aria-checked=true]{background:var(--azul)}
+.switch[aria-checked=true]::after{transform:translateX(20px)}
+.incidencia textarea{overflow:hidden;width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--borde);border-radius:12px;font-size:15px;font-weight:400;resize:none;background:#fff}
+
+/* Onboarding y guía */
+.progreso{display:flex;gap:6px;justify-content:center;padding:14px 0 4px}
+.progreso span{width:28px;height:4px;border-radius:999px;background:#D6D9E1}
+.progreso span.on{background:var(--azul)}
+.icono-grande{width:72px;height:72px;border-radius:999px;background:var(--azul-m);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;margin:28px 0 18px}
+.icono-grande svg.i{width:32px;height:32px}
+.icono-grande.verde{background:var(--verde-s);color:var(--verde)}
+.icono-grande.ambar{background:var(--ambar-s);color:var(--ambar-t)}
+.campo-pin{display:flex;gap:10px;margin-top:18px}
+.campo-pin input{flex:1;height:56px;border:1px solid var(--borde);border-radius:14px;text-align:center;font-size:26px;letter-spacing:.5em;font-weight:600;background:#fff;padding-left:.5em}
+.campo-pin input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--azul-l)}
+.error-txt{margin:8px 0 0;font-size:14px;color:var(--rojo);font-weight:500;min-height:20px}
+.guia{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.guia-paso{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#fff;border-radius:20px;box-shadow:var(--sombra)}
+.guia-paso .num{width:36px;height:36px;border-radius:999px;background:var(--azul-m);color:var(--azul);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.guia-paso b{display:block;font-size:16px;font-weight:600}
+.guia-paso p{margin:2px 0 0;font-size:14px;color:var(--gris);font-weight:400;line-height:1.45}
+.lista-personas{display:flex;flex-direction:column;margin-top:16px}
+.lista-personas button{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;font-size:16px;font-weight:500}
+.lista-personas button + button{border-top:1px solid var(--linea)}
+.lista-personas button[aria-pressed=true]{background:var(--azul-s)}
+.lista-personas button[aria-pressed=true]::after{content:"";margin-left:auto;width:22px;height:22px;border-radius:999px;background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.pin-nuevo{margin:18px 0 0;padding:18px;border-radius:20px;background:#fff;text-align:center;box-shadow:var(--sombra)}
+.pin-nuevo b{display:block;font-size:40px;letter-spacing:.3em;font-weight:600;margin:6px 0;padding-left:.3em}
+
+/* Hoja inferior */
+.velo{position:absolute;inset:0;background:rgba(16,24,40,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.velo[data-abierto=true]{opacity:1;pointer-events:auto}
+.hoja{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease}
+.hoja[data-abierto=true]{transform:none}
+.hoja .asa{width:40px;height:5px;border-radius:999px;background:#D6D9E1;margin:0 auto 14px}
+.hoja h2{margin-bottom:12px}
+.aviso{position:absolute;left:20px;right:20px;bottom:110px;z-index:40;background:#1A1B21;color:#fff;padding:14px 16px;border-radius:14px;font-size:15px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
+.aviso[data-ver=true]{opacity:1;transform:none}
+.aviso svg.i{color:#86EFAC}
+@media (prefers-reduced-motion:reduce){.boton-micro.activo::before,.boton-micro.activo::after{animation:none}.hoja,.velo,.aviso{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9 5 5M17 9l-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-andar" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M10 21l1.5-6-2-2 1-5 3 2.5 2.5 1M13.5 15l2 6M9 11l-2 2"/></symbol>
+  <symbol id="i-cinta" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M9 9v6M15 9v6"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-salir" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 9h4v12M9 8h2M9 12h2M9 16h2"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3c.5 3.5 2.5 5.5 6 6-3.5.5-5.5 2.5-6 6-.5-3.5-2.5-5.5-6-6 3.5-.5 5.5-2.5 6-6z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+</svg>
+
+<div class="escena">
+  <div class="movil" id="movil">
+    <div class="estado-sist" aria-hidden="true"><span>9:41</span><span>●●● 100 %</span></div>
+    <main class="pantalla" id="pantalla" aria-live="polite"></main>
+    <div class="velo" id="velo"></div>
+    <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaTitulo"></div>
+    <div class="aviso" id="aviso" role="status"><svg class="i"><use href="#i-check"/></svg><span></span></div>
+  </div>
+  <aside class="nota-proto">
+    <b>Prototipo · Auxiliar en el móvil (MVP)</b>
+    Para probar:
+    <ul>
+      <li><code>1234</code> Lucía Martín: primera vez, con onboarding y guía.</li>
+      <li><code>2468</code> Ana Torres: responsable de turno; restablece los PIN olvidados.</li>
+    </ul>
+    La voz está simulada: al pulsar el micro, Velia «escucha» un ejemplo. «Escribir» funciona de verdad.
+  </aside>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const hora = () => new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+const logo = `<span class="logo-peq"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 394 160" role="img" aria-label="Velia"><g fill="none" stroke="#141413" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"><path d="M11 11 C20 48 32 89 47 89 C60 89 67 72 73 55"/><path d="M120 52 H192 C192 28 176 12 156 12 C134 12 118 30 118 51 C118 74 135 90 157 90 C170 90 180 85 186 77"/><path d="M222 -38 V70 C222 83 228 89 239 88"/><path d="M270 12 V89"/><path d="M339 51 m-38 0 a38 39 0 1 0 76 0 a38 39 0 1 0 -76 0 M377 51 V89"/></g><circle cx="88" cy="17" r="11" fill="#3B5BA9"/><circle cx="270" cy="-24" r="11" fill="#141413"/></svg></span>`;
+
+/* ===== Datos (los mismos que la versión MVP de dirección) ===== */
+const centro = 'Residencia Los Almendros';
+const equipo = [
+  {id:'ana', nombre:'Ana', apellidos:'Torres Gil', cargo:'Responsable de turno', turno:'Mañana', planta:'Todas las plantas', pin:'2468', responsable:true, primeraVez:false, color:'#8A5A9E'},
+  {id:'lucia', nombre:'Lucía', apellidos:'Martín Ruiz', cargo:'Auxiliar de geriatría', turno:'Mañana', planta:'Planta 1', pin:'1234', primeraVez:true, color:'#4F6BB0'},
+  {id:'rosa', nombre:'Rosa', apellidos:'Delgado Pérez', cargo:'Auxiliar de geriatría', turno:'Noche', planta:'Planta 2', pin:'7351', primeraVez:false, color:'#5B7A3E'},
+];
+const residentes = [
+  {id:'carmen', nombre:'Carmen', apellidos:'Ruiz Sánchez', planta:'Planta 1', color:'#9C6B4E', alergias:['Penicilina'], riesgos:['Caídas'], movilidad:'Con andador', sujecion:false,
+   trato:'Hablarle despacio y de frente. Acompañarla al levantarse. Le gusta la radio por la mañana.',
+   ejemplo:'Carmen ha desayunado todo y ha bebido dos vasos de agua. La he duchado sin problema. Ha caminado con el andador por el pasillo. Está contenta, ha escuchado la radio.', registro:null},
+  {id:'antonio', nombre:'Antonio', apellidos:'Gil Martín', planta:'Planta 2', color:'#3E7A6B', alergias:[], riesgos:['Desorientación'], movilidad:'Con bastón', sujecion:true,
+   trato:'Le tranquiliza que le expliquen lo que se va a hacer antes de hacerlo. De noche, dejar una luz encendida.',
+   ejemplo:'Antonio ha comido poco, la mitad del plato. Se ha desorientado un momento al volver del baño y le he acompañado a la habitación. La sujeción de la cama está puesta según lo indicado.', registro:null},
+];
+const categorias = ['Alimentación e hidratación', 'Higiene', 'Movilidad', 'Sujeción', 'Descanso', 'Ánimo', 'Incidencias'];
+const claves = {
+  'Incidencias':/ca[íi]d|cay[óo]|desorient|golpe|herid|se ha perdido|agitad/i,
+  'Sujeción':/sujeci/i,
+  'Alimentación e hidratación':/desayun|com(id|i)o|cen(a|ó)|merend|beb|agua|hidrat|plato/i,
+  'Higiene':/duch|lav|higien|aseo|pañal|baño/i,
+  'Movilidad':/camin|andador|bast[óo]n|silla|levant|paseo|pasillo|acompañ/i,
+  'Descanso':/dorm|descans|sueño|siesta/i,
+  'Ánimo':/content|triste|ánimo|tranquil|nervios|alegre|radio|ríe|llor/i,
+};
+const iniciales = p => (p.nombre[0] + p.apellidos[0]).toUpperCase();
+const nombre = p => `${p.nombre} ${p.apellidos}`;
+const ordenar = texto => {
+  const r = {};
+  texto.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean).forEach(frase => {
+    const cat = Object.keys(claves).find(c => claves[c].test(frase));
+    if (cat) r[cat] = r[cat] ? r[cat] + ' ' + frase : frase;
+  });
+  return r;
+};
+
+/* ===== Estado ===== */
+const st = {pantalla:'pin', pin:'', intentos:0, yo:null, res:null, olvido:null, avisoPin:null, onb:1, nuevoPin:'', textoVoz:'', modo:'voz', escuchando:false, revisado:{}, incidencia:true, motivoInc:''};
+let tVoz, tAviso;
+const ir = (p, extra = {}) => { Object.assign(st, extra); st.pantalla = p; pintar(); $('#pantalla').scrollTop = 0; const h = $('#pantalla h1'); if (h) h.focus({preventScroll:true}); };
+const avisar = t => { const a = $('#aviso'); a.querySelector('span').textContent = t; a.dataset.ver = 'true'; clearTimeout(tAviso); tAviso = setTimeout(() => a.dataset.ver = 'false', 2800); };
+const abrirHoja = html => { $('#hoja').innerHTML = '<div class="asa"></div>' + html; $('#hoja').dataset.abierto = 'true'; $('#velo').dataset.abierto = 'true'; };
+const cerrarHoja = () => { $('#hoja').dataset.abierto = 'false'; $('#velo').dataset.abierto = 'false'; };
+const cab = (titulo, atras) => `<div class="cab"><button class="bt-icono" data-ir="${atras}" aria-label="Volver">${ic('atras')}</button><span class="titulo">${titulo}</span></div>`;
+
+/* ===== Pantallas ===== */
+const P = {};
+
+P.pin = () => `
+  <div class="pin-cab">${logo}<br>
+    <span class="pin-lugar">${ic('casa')}${centro}</span>
+    <h1 tabindex="-1">Escribe tu PIN</h1>
+    <p class="sub">Las 4 cifras con las que entras en Velia.</p>
+  </div>
+  <div class="puntos" id="puntos" aria-label="${st.pin.length} de 4 cifras">${[0, 1, 2, 3].map(i => `<span class="${i < st.pin.length ? 'lleno' : ''}"></span>`).join('')}</div>
+  <p class="pin-msg" id="pinMsg"></p>
+  <div class="teclado" role="group" aria-label="Teclado del PIN">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="tecla" data-tecla="${n}">${n}</button>`).join('')}<span class="tecla vacia"></span><button class="tecla" data-tecla="0">0</button><button class="tecla borrar" data-tecla="borrar" aria-label="Borrar">${ic('borrar')}</button></div>
+  <div class="pin-enlaces"><button class="bt-texto" data-ir="olvido">¿Has olvidado tu PIN?</button><button class="bt-texto" data-ir="primerdia">Es mi primer día</button></div>`;
+
+P.primerdia = () => `${cab('', 'pin')}
+  <div style="text-align:center"><span class="icono-grande">${ic('persona')}</span></div>
+  <h1 tabindex="-1">Bienvenida a Velia</h1>
+  <p class="sub">Entra con el PIN que te ha dado la dirección. Al entrar por primera vez podrás cambiarlo por uno que recuerdes mejor y verás cómo funciona.</p>
+  <p class="sub">¿Aún no tienes PIN? Pídeselo a la dirección o a la responsable de turno.</p>
+  <div class="acciones-pie"><button class="bt bt-prim" data-ir="pin">Escribir mi PIN</button></div>`;
+
+P.olvido = () => `${cab('', 'pin')}
+  <h1 tabindex="-1">¿Has olvidado tu PIN?</h1>
+  <p class="sub">Te lo da nuevo la responsable de turno. Así nadie puede entrar con tu nombre. Dinos quién eres:</p>
+  <div class="tarjeta lista-personas" role="group" aria-label="¿Quién eres?">${equipo.filter(p => !p.responsable).map(p => `<button data-soy="${p.id}" aria-pressed="${st.olvido === p.id}"><span class="avatar peq" style="background:${p.color}">${iniciales(p)}</span>${esc(nombre(p))}</button>`).join('')}</div>
+  <p class="error-txt" id="olvidoErr"></p>
+  <div class="acciones-pie"><button class="bt bt-prim" data-avisar-resp>${ic('campana')}Avisar a Ana Torres</button><p class="nota" style="text-align:center;margin:0">Ana Torres es la responsable de turno de hoy.</p></div>`;
+
+P.olvidoEnviado = () => { const p = equipo.find(x => x.id === st.olvido); return `${cab('', 'pin')}
+  <div style="text-align:center"><span class="icono-grande verde">${ic('check')}</span></div>
+  <h1 tabindex="-1" style="text-align:center">Aviso enviado a Ana Torres</h1>
+  <p class="sub" style="text-align:center">${esc(p.nombre)}, Ana te dará un PIN nuevo en persona. Si en 15 minutos no puede, Velia avisa a la dirección.</p>
+  <div class="ia-nota" style="background:var(--azul-s);color:var(--tinta)">${ic('alerta')}<span>Mientras tanto, apunta en un papel lo que tengas que registrar. Podrás pasarlo a Velia en cuanto entres.</span></div>
+  <div class="acciones-pie"><button class="bt bt-prim" data-ir="pin">Ya tengo el PIN nuevo</button></div>`; };
+
+/* Onboarding corto (solo la primera vez de cada persona) */
+P.onb = () => {
+  const p = st.yo, n = st.onb, prog = `<div class="progreso" aria-label="Paso ${n} de 3">${[1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}"></span>`).join('')}</div>`;
+  if (n === 1) return `${prog}
+    <h1 tabindex="-1" style="margin-top:24px">Hola, ${esc(p.nombre)}</h1>
+    <p class="sub">Es tu primera vez en Velia. ¿Quieres cambiar el PIN que te dio la dirección por uno que recuerdes mejor?</p>
+    <label class="campo-pin"><input id="nuevoPin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-label="PIN nuevo de 4 cifras" value="${esc(st.nuevoPin)}"></label>
+    <p class="nota" style="margin:8px 0 0">4 cifras que no sean tu fecha de nacimiento ni 1111.</p>
+    <p class="error-txt" id="pinErr"></p>
+    <div class="acciones-pie"><button class="bt bt-prim" data-onb-pin>Guardar mi PIN</button><button class="bt bt-sec" data-onb="2">Seguir con el mismo</button></div>`;
+  if (n === 2) return `${prog}
+    <h1 tabindex="-1" style="margin-top:24px">Probamos el micrófono</h1>
+    <p class="sub">Pulsa el micro y di: «Carmen ha desayunado bien».</p>
+    <div class="escucha">
+      <button class="boton-micro ${st.escuchando ? 'activo' : ''}" data-prueba-micro aria-label="Probar el micrófono">${ic('micro')}</button>
+      <span class="estado" id="estadoPrueba">${st.pruebaOk ? 'Te he entendido' : st.escuchando ? 'Te escucho…' : 'Pulsa para hablar'}</span>
+      <div class="transcripcion" id="transPrueba">${st.pruebaOk ? 'Carmen ha desayunado bien.' : ''}</div>
+    </div>
+    <div class="acciones-pie"><button class="bt bt-prim" data-onb="3" ${st.pruebaOk ? '' : 'hidden'}>Continuar</button><button class="bt bt-sec" data-onb="3">${ic('teclado')}Prefiero escribir</button></div>`;
+  return `${prog}
+    <h1 tabindex="-1" style="margin-top:24px">Así funciona Velia</h1>
+    <p class="sub">Tres cosas y listo.</p>
+    <div class="guia">
+      <div class="guia-paso"><span class="num">${ic('corazon')}</span><span><b>Mira cómo cuidar a cada residente</b><p>Alergias, riesgos, movilidad, sujeción y cómo tratarle.</p></span></div>
+      <div class="guia-paso"><span class="num">${ic('micro')}</span><span><b>Cuenta cómo ha ido, con la voz</b><p>Pulsa el micro y habla. Si no puedes, escribe.</p></span></div>
+      <div class="guia-paso"><span class="num">${ic('check')}</span><span><b>Revisa y confirma</b><p>Velia lo ordena por categorías. No se guarda nada hasta que confirmas.</p></span></div>
+    </div>
+    <div class="acciones-pie"><button class="bt bt-prim" data-fin-onb>Empezar</button></div>`;
+};
+
+/* Inicio: mis residentes */
+P.inicio = () => {
+  const p = st.yo, mios = residentes.filter(r => p.planta === 'Todas las plantas' || r.planta === p.planta), otros = residentes.filter(r => !mios.includes(r));
+  const fila = r => `<button class="residente" data-res="${r.id}"><span class="avatar" style="background:${r.color}">${iniciales(r)}</span><span class="datos"><b>${esc(nombre(r))}</b><span class="chips">
+      ${r.registro ? `<span class="pild pild-verde">${ic('check')}Registrado ${r.registro.hora}</span>` : '<span class="pild pild-ambar">Por registrar</span>'}
+      ${r.alergias.length ? '<span class="pild pild-rojo">Alergia</span>' : ''}${r.sujecion ? '<span class="pild pild-gris">Sujeción</span>' : ''}</span></span>${ic('chev')}</button>`;
+  const pend = mios.filter(r => !r.registro).length;
+  const aviso = p.responsable && st.avisoPin ? (() => { const q = equipo.find(x => x.id === st.avisoPin); return `<div class="aviso-resp"><span class="ic">${ic('llave')}</span><span><b>${esc(q.nombre)} no puede entrar</b><p>Ha olvidado su PIN. Dale uno nuevo en persona.</p><button class="bt bt-prim" data-dar-pin="${q.id}">Darle un PIN nuevo</button></span></div>`; })() : '';
+  return `<div class="saludo"><span class="avatar" style="background:${p.color}">${iniciales(p)}</span><span class="txt"><b>Hola, ${esc(p.nombre)}</b><small>Turno de ${p.turno.toLowerCase()} · ${esc(p.planta)}</small></span>
+      <button class="bt-icono" data-guia aria-label="Ver la guía">${ic('ayuda')}</button><button class="bt-icono" data-salir aria-label="Salir">${ic('salir')}</button></div>
+    ${aviso}
+    <p class="rotulo">${pend ? `Te ${pend === 1 ? 'queda 1 residente' : `quedan ${pend} residentes`} por registrar` : 'Has registrado a todos tus residentes'}</p>
+    <div class="tarjeta">${mios.map(fila).join('')}</div>
+    ${otros.length ? `<p class="rotulo">Otras plantas</p><div class="tarjeta">${otros.map(fila).join('')}</div>` : ''}
+    <div class="barra-micro"><button class="bt bt-prim" data-registrar>${ic('micro')}Registrar con la voz</button></div>`;
+};
+
+/* Ficha: cómo cuidarle y lo registrado hoy */
+P.ficha = () => {
+  const r = st.res, reg = r.registro;
+  return `${cab('', 'inicio')}
+    <div class="ficha-cab"><span class="avatar grande" style="background:${r.color}">${iniciales(r)}</span><span><b>${esc(nombre(r))}</b><small>${esc(r.planta)}</small></span></div>
+    <p class="rotulo">Cómo cuidarle</p>
+    <div class="tarjeta">
+      <div class="cuidado ${r.alergias.length ? 'importante' : ''}">${ic('alerta')}<span><span class="et">Alergias</span><span class="val">${r.alergias.length ? r.alergias.map(a => `<span class="pild pild-rojo">${esc(a)}</span>`).join('') : 'Sin alergias conocidas'}</span></span></div>
+      <div class="cuidado">${ic('escudo')}<span><span class="et">Riesgos</span><span class="val">${r.riesgos.length ? r.riesgos.map(a => `<span class="pild pild-ambar">${esc(a)}</span>`).join('') : 'Sin riesgos señalados'}</span></span></div>
+      <div class="cuidado">${ic('andar')}<span><span class="et">Movilidad</span><span class="val">${esc(r.movilidad)}</span></span></div>
+      <div class="cuidado">${ic('cinta')}<span><span class="et">Sujeción</span><span class="val">${r.sujecion ? '<span class="pild pild-ambar">Sí</span>' : '<span class="pild pild-gris">No</span>'}</span></span></div>
+      <div class="cuidado">${ic('corazon')}<span><span class="et">Cómo tratarle</span><span class="val">${esc(r.trato)}</span></span></div>
+    </div>
+    <p class="rotulo">Hoy</p>
+    <div class="tarjeta">${reg ? Object.entries(reg.cats).map(([c, t]) => `<div class="hoy-cat"><span class="et">${c === 'Incidencias' ? ic('alerta') : ''}${c}</span><p>${esc(t)}</p></div>`).join('') + `<div class="hoy-cat"><span class="nota">Registrado por ${esc(reg.quien)} a las ${reg.hora}${reg.avisada ? ' · Dirección avisada' : ''}</span></div>` : '<p class="hoy-vacio">Aún no has registrado nada de este turno.</p>'}</div>
+    <div class="acciones-pie"><button class="bt bt-prim" data-voz>${ic('micro')}${reg ? 'Añadir algo más' : 'Registrar con la voz'}</button><button class="bt bt-sec" data-escribir>${ic('teclado')}Escribir</button></div>`;
+};
+
+/* Registrar · escuchar o escribir */
+P.contar = () => {
+  const r = st.res, det = ordenar(st.textoVoz);
+  const cats = `<div class="cats" aria-label="Categorías">${categorias.map(c => `<${st.modo === 'escribir' ? 'button' : 'span'} class="cat ${det[c] ? 'ok' : ''}" ${st.modo === 'escribir' ? `data-cat-escribir="${c}"` : ''}>${ic('check')}${c}</${st.modo === 'escribir' ? 'button' : 'span'}>`).join('')}</div>`;
+  if (st.modo === 'escribir') return `${cab(esc(nombre(r)), 'ficha')}
+    <h1 tabindex="-1" style="font-size:22px">¿Cómo ha ido?</h1>
+    <p class="sub">Escribe como lo contarías. Toca una categoría para empezar por ella.</p>
+    <textarea class="escribir" id="texto" placeholder="Por ejemplo: ha desayunado todo y ha bebido agua.">${esc(st.textoVoz)}</textarea>
+    ${cats}
+    <div class="acciones-pie"><button class="bt bt-prim" data-a-revisar>Ordenar con Velia</button><button class="bt bt-sec" data-modo="voz">${ic('micro')}Mejor con la voz</button></div>`;
+  return `${cab(esc(nombre(r)), 'ficha')}
+    <div class="escucha">
+      <button class="boton-micro ${st.escuchando ? 'activo' : ''}" data-micro aria-label="${st.escuchando ? 'Parar' : 'Empezar a hablar'}">${ic('micro')}</button>
+      <span class="estado">${st.escuchando ? 'Te escucho…' : st.textoVoz ? 'Listo' : 'Pulsa y cuenta cómo ha ido'}</span>
+      <span class="estado-sub">${st.escuchando ? 'Pulsa otra vez cuando termines' : 'Comida, higiene, descanso, ánimo…'}</span>
+      <div class="transcripcion" id="trans">${esc(st.textoVoz)}</div>
+      ${cats}
+    </div>
+    <div class="acciones-pie"><button class="bt bt-prim" data-a-revisar ${st.textoVoz && !st.escuchando ? '' : 'disabled style="opacity:.4"'}>Revisar</button><button class="bt bt-sec" data-modo="escribir">${ic('teclado')}Escribir</button></div>`;
+};
+
+/* Revisar · lo principal es lo que ha entendido Velia, editable */
+P.revisar = () => {
+  const r = st.res, rv = st.revisado, faltan = categorias.filter(c => !(c in rv));
+  return `${cab('Revisar', 'contar')}
+    <h1 tabindex="-1" style="font-size:22px">${esc(nombre(r))}</h1>
+    <div class="ia-nota">${ic('chispa')}<span>Velia lo ha ordenado por categorías. Revisa y cambia lo que haga falta antes de confirmar.</span></div>
+    <div class="tarjeta" style="margin-top:12px">${Object.keys(rv).length ? categorias.filter(c => c in rv).map(c => `<div class="revisar-cat"><div class="cab-cat"><b>${c}</b><button class="quitar" data-quitar-cat="${c}">Quitar</button></div><textarea rows="2" data-cat="${c}" aria-label="${c}" placeholder="Escribe qué ha pasado">${esc(rv[c])}</textarea></div>`).join('') : '<p class="hoy-vacio">No he entendido ninguna categoría. Añade una abajo.</p>'}</div>
+    ${'Incidencias' in rv ? `<div class="incidencia"><div class="interruptor"><b>Avisar a la dirección<small>Lo verá en «Hoy necesita tu decisión».</small></b><button class="switch" role="switch" aria-checked="${st.incidencia}" data-switch aria-label="Avisar a la dirección"></button></div>${st.incidencia ? `<textarea rows="2" id="motivoInc" aria-label="Qué le dices a la dirección">${esc(st.motivoInc)}</textarea>` : ''}</div>` : ''}
+    ${faltan.length ? `<p class="rotulo">Suele anotarse también</p><div class="faltan">${faltan.map(c => `<button data-anadir-cat="${c}">${ic('mas')}${c}</button>`).join('')}</div>` : ''}
+    <div class="acciones-pie"><button class="bt bt-prim" data-confirmar ${Object.keys(rv).length ? '' : 'disabled style="opacity:.4"'}>${ic('check')}Confirmar registro</button><button class="bt bt-sec" data-ir="contar">Volver a contar</button></div>`;
+};
+
+/* Restablecer un PIN (responsable de turno) */
+P.darPin = () => { const q = equipo.find(x => x.id === st.avisoPin); return `${cab('', 'inicio')}
+  <h1 tabindex="-1">PIN nuevo para ${esc(q.nombre)}</h1>
+  <p class="sub">Díselo en persona. El anterior ya no funciona. Al entrar, podrá cambiarlo.</p>
+  <div class="pin-nuevo"><span class="nota">PIN de ${esc(nombre(q))}</span><b>${q.pin}</b><span class="nota">Solo lo ves ahora</span></div>
+  <div class="acciones-pie"><button class="bt bt-prim" data-pin-entregado>Ya se lo he dado</button></div>`; };
+
+const pintar = () => {
+  const html = P[st.pantalla]();
+  $('#pantalla').innerHTML = html;
+  $('#pantalla').classList.toggle('con-barra', st.pantalla === 'inicio');
+  document.querySelectorAll('.revisar-cat textarea, #motivoInc').forEach(crecer);
+};
+const crecer = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+document.addEventListener('input', e => { if (e.target.matches('.revisar-cat textarea, #motivoInc')) crecer(e.target); });
+
+/* ===== Lógica ===== */
+const pinFacil = v => /^(\d)\1{3}$/.test(v) || '0123456789'.includes(v) || '9876543210'.includes(v);
+const teclear = t => {
+  if (t === 'borrar') st.pin = st.pin.slice(0, -1); else if (st.pin.length < 4) st.pin += t;
+  pintar();
+  if (st.pin.length === 4) setTimeout(comprobarPin, 150);
+};
+const comprobarPin = () => {
+  const p = equipo.find(x => x.pin === st.pin);
+  if (!p) {
+    st.intentos++; st.pin = ''; pintar();
+    $('#puntos').classList.add('error');
+    $('#pinMsg').textContent = st.intentos >= 3 ? 'PIN incorrecto. Si lo has olvidado, pide uno nuevo abajo.' : 'PIN incorrecto. Prueba otra vez.';
+    return;
+  }
+  st.intentos = 0; st.pin = ''; st.yo = p;
+  if (p.primeraVez) ir('onb', {onb:1, nuevoPin:'', pruebaOk:false, escuchando:false}); else ir('inicio');
+};
+const escribirSimulado = (texto, el, alAcabar) => {
+  clearInterval(tVoz); const palabras = texto.split(' '); let i = 0;
+  tVoz = setInterval(() => {
+    i++; const parcial = palabras.slice(0, i).join(' ');
+    alAcabar(parcial, i >= palabras.length);
+    if (i >= palabras.length) clearInterval(tVoz);
+  }, 140);
+};
+const empezarRegistro = (r, modo) => { clearInterval(tVoz); ir('contar', {res:r, textoVoz:'', modo, escuchando:false}); if (modo === 'escribir') setTimeout(() => $('#texto')?.focus(), 50); };
+const aRevisar = () => {
+  if (st.modo === 'escribir') st.textoVoz = $('#texto').value.trim();
+  if (!st.textoVoz) { avisar('Cuenta o escribe algo primero.'); return; }
+  st.revisado = ordenar(st.textoVoz);
+  if (!Object.keys(st.revisado).length) st.revisado = {'Ánimo': st.textoVoz};
+  st.incidencia = true; st.motivoInc = st.revisado['Incidencias'] ? `${st.res.nombre}: ${st.revisado['Incidencias']}` : '';
+  ir('revisar');
+};
+const leerRevisado = () => { document.querySelectorAll('[data-cat]').forEach(t => st.revisado[t.dataset.cat] = t.value.trim()); const m = $('#motivoInc'); if (m) st.motivoInc = m.value; };
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t === $('#velo')) { cerrarHoja(); return; }
+  const k = t.closest('[data-tecla]'); if (k) { teclear(k.dataset.tecla); return; }
+  const a = t.closest('[data-ir]'); if (a) { clearInterval(tVoz); st.escuchando = false; if (a.dataset.ir === 'pin') st.pin = ''; if (a.dataset.ir === 'contar') { ir('contar'); return; } ir(a.dataset.ir); return; }
+  const soy = t.closest('[data-soy]'); if (soy) { st.olvido = soy.dataset.soy; pintar(); return; }
+  if (t.closest('[data-avisar-resp]')) { if (!st.olvido) { $('#olvidoErr').textContent = 'Elige tu nombre para avisar a Ana.'; return; } st.avisoPin = st.olvido; ir('olvidoEnviado'); return; }
+  /* Onboarding */
+  if (t.closest('[data-onb-pin]')) {
+    const v = $('#nuevoPin').value.trim();
+    if (!/^\d{4}$/.test(v)) { $('#pinErr').textContent = 'Escribe 4 cifras.'; return; }
+    if (pinFacil(v)) { $('#pinErr').textContent = 'Es demasiado fácil de adivinar. Elige otro.'; return; }
+    if (equipo.some(x => x.pin === v && x !== st.yo)) { $('#pinErr').textContent = 'Ese PIN no está disponible. Elige otro.'; return; }
+    st.yo.pin = v; avisar('PIN guardado. Desde ahora entras con este.'); ir('onb', {onb:2}); return;
+  }
+  const o = t.closest('[data-onb]'); if (o) { clearInterval(tVoz); ir('onb', {onb:Number(o.dataset.onb), escuchando:false}); return; }
+  if (t.closest('[data-prueba-micro]')) {
+    if (st.escuchando || st.pruebaOk) return;
+    st.escuchando = true; pintar();
+    escribirSimulado('Carmen ha desayunado bien.', null, (txt, fin) => { const el = $('#transPrueba'); if (el) el.textContent = txt; if (fin) { st.escuchando = false; st.pruebaOk = true; pintar(); } });
+    return;
+  }
+  if (t.closest('[data-fin-onb]')) { st.yo.primeraVez = false; ir('inicio'); avisar('Listo. Ya puedes empezar.'); return; }
+  if (t.closest('[data-guia]')) { ir('onb', {onb:3}); return; }
+  if (t.closest('[data-salir]')) { st.yo = null; ir('pin', {pin:''}); avisar('Has salido. El dispositivo queda listo para otra persona.'); return; }
+  /* Residentes */
+  const rs = t.closest('[data-res]'); if (rs) { ir('ficha', {res:residentes.find(r => r.id === rs.dataset.res)}); return; }
+  if (t.closest('[data-registrar]')) {
+    const mios = residentes.filter(r => st.yo.planta === 'Todas las plantas' || r.planta === st.yo.planta);
+    abrirHoja(`<h2 id="hojaTitulo">¿De quién vas a contar?</h2><div class="tarjeta" style="box-shadow:none;border:1px solid var(--borde)">${residentes.map(r => `<button class="residente" data-hoja-res="${r.id}"><span class="avatar" style="background:${r.color}">${iniciales(r)}</span><span class="datos"><b>${esc(nombre(r))}</b><span class="nota">${esc(r.planta)}${mios.includes(r) ? ' · tu planta' : ''}</span></span>${ic('micro')}</button>`).join('')}</div>`);
+    return;
+  }
+  const hr = t.closest('[data-hoja-res]'); if (hr) { cerrarHoja(); empezarRegistro(residentes.find(r => r.id === hr.dataset.hojaRes), 'voz'); setTimeout(() => $('[data-micro]')?.click(), 250); return; }
+  if (t.closest('[data-voz]')) { empezarRegistro(st.res, 'voz'); return; }
+  if (t.closest('[data-escribir]')) { empezarRegistro(st.res, 'escribir'); return; }
+  const md = t.closest('[data-modo]'); if (md) { clearInterval(tVoz); if (st.modo === 'escribir') st.textoVoz = $('#texto').value; st.escuchando = false; st.modo = md.dataset.modo; pintar(); if (st.modo === 'escribir') $('#texto').focus(); return; }
+  if (t.closest('[data-micro]')) {
+    if (st.escuchando) { clearInterval(tVoz); st.escuchando = false; pintar(); return; }
+    st.escuchando = true; st.textoVoz = ''; pintar();
+    escribirSimulado(st.res.ejemplo, null, (txt, fin) => {
+      st.textoVoz = txt; const el = $('#trans'); if (el) el.textContent = txt;
+      const det = ordenar(txt); document.querySelectorAll('.cats .cat').forEach((c, i) => c.classList.toggle('ok', !!det[categorias[i]]));
+      if (fin) { st.escuchando = false; pintar(); }
+    });
+    return;
+  }
+  const ce = t.closest('[data-cat-escribir]'); if (ce) { const ta = $('#texto'); ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + ce.dataset.catEscribir + ': '; ta.focus(); return; }
+  if (t.closest('[data-a-revisar]')) { aRevisar(); return; }
+  /* Revisar */
+  const qc = t.closest('[data-quitar-cat]'); if (qc) { leerRevisado(); delete st.revisado[qc.dataset.quitarCat]; pintar(); return; }
+  const ac = t.closest('[data-anadir-cat]'); if (ac) { leerRevisado(); st.revisado[ac.dataset.anadirCat] = ''; pintar(); document.querySelector(`[data-cat="${ac.dataset.anadirCat}"]`)?.focus(); return; }
+  if (t.closest('[data-switch]')) { leerRevisado(); st.incidencia = !st.incidencia; pintar(); return; }
+  if (t.closest('[data-confirmar]')) {
+    leerRevisado();
+    const cats = Object.fromEntries(Object.entries(st.revisado).filter(([, v]) => v));
+    if (!Object.keys(cats).length) { avisar('Escribe algo en al menos una categoría.'); return; }
+    const avisada = 'Incidencias' in cats && st.incidencia;
+    const previo = st.res.registro?.cats || {};
+    Object.entries(cats).forEach(([c, v]) => previo[c] = previo[c] ? previo[c] + ' ' + v : v);
+    st.res.registro = {cats:previo, hora:hora(), quien:st.yo.nombre, avisada:avisada || st.res.registro?.avisada};
+    ir('ficha'); avisar(avisada ? 'Registro guardado. La dirección está avisada.' : 'Registro guardado.');
+    return;
+  }
+  /* Responsable: dar PIN nuevo */
+  const dp = t.closest('[data-dar-pin]'); if (dp) { const q = equipo.find(x => x.id === dp.dataset.darPin); let n; do { n = String(Math.floor(1000 + Math.random() * 9000)); } while (pinFacil(n) || equipo.some(x => x.pin === n)); q.pin = n; q.primeraVez = true; ir('darPin'); return; }
+  if (t.closest('[data-pin-entregado]')) { const q = equipo.find(x => x.id === st.avisoPin); st.avisoPin = null; ir('inicio'); avisar(`${q.nombre} ya puede entrar con su PIN nuevo.`); return; }
+});
+document.addEventListener('keydown', e => {
+  if (st.pantalla === 'pin' && /^\d$/.test(e.key)) teclear(e.key);
+  if (st.pantalla === 'pin' && e.key === 'Backspace') teclear('borrar');
+  if (e.key === 'Escape') cerrarHoja();
+});
+pintar();
+}
+</script>
+</body>
+</html>

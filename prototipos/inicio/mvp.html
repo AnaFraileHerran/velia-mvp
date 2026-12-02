@@ -406,7 +406,7 @@ button.paso{cursor:pointer}button.paso:hover .circulo{border-color:var(--v)}
         <div class="cab">
           <span class="icono-c"><svg class="i"><use href="#i-corazon"/></svg></span>
           <h2 id="tCuidar">Cómo cuidarle</h2>
-          <div class="derecha"><span class="nota">Lo ve el equipo en la tablet</span><button class="boton boton-borde boton-peq" data-corregir="cuidados"><svg class="i"><use href="#i-lapiz"/></svg>Corregir</button></div>
+          <div class="derecha"><span class="nota">Lo ve el equipo en su dispositivo</span><button class="boton boton-borde boton-peq" data-corregir="cuidados"><svg class="i"><use href="#i-lapiz"/></svg>Corregir</button></div>
         </div>
         <dl class="cuidados" id="fichaCuidados"></dl>
         <ul class="historial" id="historialCuidados" hidden></ul>
@@ -428,7 +428,7 @@ button.paso{cursor:pointer}button.paso:hover .circulo{border-color:var(--v)}
         <div class="cab-pagina">
           <div>
             <h1>Equipo <span class="pild pild-azul" id="cuentaEquipo"></span></h1>
-            <p class="sub">Quién trabaja en la residencia, con su cargo, turno, planta y PIN para entrar en la tablet.</p>
+            <p class="sub">Quién trabaja en la residencia, con su cargo, turno, planta y PIN para entrar en el dispositivo.</p>
           </div>
           <div class="acciones">
             <button class="boton boton-primario" data-abrir="persona"><svg class="i"><use href="#i-mas"/></svg>Añadir persona</button>
@@ -564,7 +564,7 @@ const pintarEquipo = () => {
   $('#cuentaEquipo').textContent = equipo.length === 1 ? '1 persona' : `${equipo.length} personas`;
   if (!equipo.length) { $('#tablaEquipo').innerHTML = `<tbody><tr><td class="vacio"><b>Aún no hay nadie en el equipo</b>Añade a la primera persona con «Añadir persona».</td></tr></tbody>`; return; }
   const orden = [...equipo].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  $('#tablaEquipo').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Cargo</th><th scope="col">Turno</th><th scope="col">Planta</th><th scope="col">Acceso a la tablet</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
+  $('#tablaEquipo').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Cargo</th><th scope="col">Turno</th><th scope="col">Planta</th><th scope="col">Acceso al dispositivo</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
   <tbody>${orden.map(p => { const i = equipo.indexOf(p); return `<tr>
     <td><span class="nombre"><span class="avatar" style="background:${colores[(i + 3) % colores.length]}">${esc(iniciales(p.nombre, p.apellidos))}</span>${esc(nombreCompleto(p))}</span></td>
     <td>${esc(p.cargo)}</td><td>${esc(p.turno)}</td><td>${esc(nombrePlanta(p.planta))}</td>
@@ -669,7 +669,7 @@ const formPersona = p => `<div class="campos-2">${campo('nombre', 'Nombre', entr
   (p ? '' : campoPin(''));
 const pinOcupado = (pin, salvo) => equipo.some(x => x.pin === pin && x.id !== salvo);
 const pinNuevo = () => { let n; do { n = String(Math.floor(1000 + Math.random() * 9000)); } while (pinOcupado(n) || /^(\d)\1{3}$/.test(n) || '0123456789'.includes(n) || '9876543210'.includes(n)); return n; };
-const campoPin = v => `<div class="campo" data-campo="pin"><span>PIN para entrar en la tablet</span>
+const campoPin = v => `<div class="campo" data-campo="pin"><span>PIN para entrar en el dispositivo</span>
   <span class="pin-fila"><input name="pin" value="${esc(v)}" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 cifras" aria-label="PIN de 4 cifras"><button type="button" class="boton boton-blanco boton-peq" data-generar-pin>Generar uno</button></span>
   <span class="ayuda">4 cifras, distinto del de las demás personas. Díselo en persona; puede cambiarlo al entrar.</span><span class="error">Escribe 4 cifras.</span></div>`;
 const validarPin = (pin, salvo) => {
@@ -696,7 +696,7 @@ const abrirPin = id => {
 };
 const abrirPersona = id => {
   const p = id ? equipo.find(x => x.id === id) : null;
-  abrirPanel(p ? 'Corregir datos' : 'Añadir persona', p ? nombreCompleto(p) : 'Nombre y apellidos, cargo, turno, planta y su PIN para la tablet.', formPersona(p), p ? 'Guardar' : 'Añadir persona', () => {
+  abrirPanel(p ? 'Corregir datos' : 'Añadir persona', p ? nombreCompleto(p) : 'Nombre y apellidos, cargo, turno, planta y su PIN para entrar en el dispositivo.', formPersona(p), p ? 'Guardar' : 'Añadir persona', () => {
     const d = leerPersona(!p); if (!d) return false;
     if (p) { Object.assign(p, d); avisar('Datos guardados.'); }
     else { equipo.push({id:'p' + Date.now(), ...d}); avisar(`${d.nombre} ya está en el equipo. Su PIN: ${d.pin}. Díselo en persona.`); }
@@ -728,7 +728,7 @@ const abrirBaja = (tipo, id) => {
   const x = tipo === 'residente' ? residentes.find(r => r.id === id) : equipo.find(p => p.id === id);
   bajaPendiente = {tipo, id};
   $('#tBaja').textContent = `Dar de baja a ${nombreCompleto(x)}`;
-  $('#pBaja').textContent = tipo === 'residente' ? 'Deja de aparecer en Residentes y en la tablet. Su historial se conserva para la auditoría.' : 'Deja de poder entrar en Velia y sale del equipo. Sus registros se conservan.';
+  $('#pBaja').textContent = tipo === 'residente' ? 'Deja de aparecer en Residentes y en los dispositivos. Su historial se conserva para la auditoría.' : 'Deja de poder entrar en Velia y sale del equipo. Sus registros se conservan.';
   $('#motivoBaja').innerHTML = '<option value="">Elige un motivo</option>' + (tipo === 'residente' ? ['Traslado a otro centro', 'Vuelve a su domicilio', 'Fallecimiento', 'Otro'] : ['Fin de contrato', 'Baja voluntaria', 'Traslado a otra residencia', 'Otro']).map(m => `<option>${m}</option>`).join('');
   delete $('#campoMotivoBaja').dataset.error;
   document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false');
@@ -837,7 +837,7 @@ const pintarAlta = () => {
     <div class="alta-acciones"><button type="button" class="bt bt-sec" data-alta-atras>Atrás</button><button class="bt bt-prim" type="submit">Crear mi residencia</button></div>${pie}`;
   if (n === 5) h = `<span class="listo-ok">${ic('check')}</span><h1 tabindex="-1">${esc(alta.centro.nombre)} ya está en Velia</h1><p class="alta-sub">Te hemos enviado el acceso a ${esc(alta.contacto.email)}. Para empezar a registrar, te quedan dos pasos.</p>
     <div class="listo">
-      <div class="listo-paso"><span class="num">1</span><span><b>Añade a tu equipo</b><small>Nombre, cargo, turno, planta y su PIN para la tablet.</small></span></div>
+      <div class="listo-paso"><span class="num">1</span><span><b>Añade a tu equipo</b><small>Nombre, cargo, turno, planta y su PIN para entrar en el dispositivo.</small></span></div>
       <div class="listo-paso"><span class="num">2</span><span><b>Añade a tus residentes</b><small>Nombre, planta y cómo cuidarle.</small></span></div>
     </div>
     <div class="alta-acciones"><span></span><a class="bt bt-prim" href="#equipo">Empezar por el equipo</a></div>`;
