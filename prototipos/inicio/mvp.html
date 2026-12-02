@@ -335,7 +335,7 @@ button.paso{cursor:pointer}button.paso:hover .circulo{border-color:var(--v)}
             <path d="M11 11 C20 48 32 89 47 89 C60 89 67 72 73 55"/><path d="M120 52 H192 C192 28 176 12 156 12 C134 12 118 30 118 51 C118 74 135 90 157 90 C170 90 180 85 186 77"/>
             <path d="M222 -38 V70 C222 83 228 89 239 88"/><path d="M270 12 V89"/><path d="M339 51 m-38 0 a38 39 0 1 0 76 0 a38 39 0 1 0 -76 0 M377 51 V89"/>
           </g>
-          <circle cx="88" cy="17" r="11" fill="#C9D4EE"/><circle cx="270" cy="-24" r="11" fill="#fff"/>
+          <circle cx="88" cy="17" r="11" fill="#fff"/><circle cx="270" cy="-24" r="11" fill="#fff"/>
         </svg>
       </span>
       <h2>Empieza en minutos, con calma.</h2>
@@ -796,7 +796,7 @@ const pintarAlta = () => {
   const pie = '<p class="alta-pie">¿Ya tienes cuenta? <a href="#residentes">Entrar</a></p>';
   const cab = (num, t, sub) => `<p class="alta-paso-num">Paso ${num} de 4</p><h1 tabindex="-1">${t}</h1><p class="alta-sub">${sub}</p>`;
   let h = '';
-  if (n === 1) h = cab(1, 'Cuéntanos todo sobre tu residencia', 'Lo básico para identificar el centro.') + `<div class="alta-campos">
+  if (n === 1) h = cab(1, 'Cuéntanos todo sobre tu residencia', 'Nombre, dirección y plazas: con esto identificamos el centro.') + `<div class="alta-campos">
       ${campoAlta('nombre', 'Nombre de la residencia', alta.centro.nombre, 'autocomplete="organization" placeholder="Residencia Los Almendros"')}
       ${campoAlta('direccion', 'Dirección del centro', alta.centro.direccion, 'autocomplete="street-address" placeholder="Calle, número, código postal y municipio"')}
       <div class="campos-2">${campoAlta('cif', 'CIF', alta.centro.cif, 'autocomplete="off" placeholder="B12345678" style="text-transform:uppercase"', {error:'Revisa el CIF: una letra y 8 caracteres.'})}${campoAlta('plazas', 'Plazas autorizadas', alta.centro.plazas, 'type="number" min="1" inputmode="numeric" placeholder="32"', {error:'Escribe cuántas plazas tiene.'})}</div></div>
