@@ -157,6 +157,12 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .campo[data-error] .error{display:block}
 .campo[data-error] .ayuda{display:none}
 .campo select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B4E59' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.pin-fila{display:flex;gap:8px;align-items:center}
+.pin-fila input{width:120px;letter-spacing:.3em;font-size:16px;font-weight:500;text-align:center}
+.nota-panel{margin:0;padding:12px 14px;border-radius:12px;background:var(--ambar-s);color:var(--ambar-t);font-size:13px;font-weight:400;line-height:1.5}
+.acceso-sin{display:inline-flex;align-items:center;gap:10px}
+.enlace{color:var(--azul);font-size:13px;font-weight:500}.enlace:hover{text-decoration:underline}
+.pild svg.i{width:12px;height:12px}
 .campos-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grupo-campos{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .grupo-campos legend{font-size:13px;font-weight:500;padding:0;margin-bottom:8px}
@@ -177,7 +183,13 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .aviso svg.i{color:#86EFAC;width:16px;height:16px}
 
 @media(max-width:1000px){.datos{grid-template-columns:1fr}.dato + .dato{border-left:0;border-top:1px solid var(--linea)}.cuidado{grid-template-columns:1fr;gap:6px}.tabla .col-sec{display:none}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.lateral{position:static;height:auto;padding:16px}.logo{padding-bottom:16px}.nav{flex-direction:row;overflow-x:auto}.lateral-pie{display:none}.lienzo{padding:12px}.cab-pagina,.ficha-cab{flex-wrap:wrap}.cab-pagina .acciones,.ficha-cab .acciones{margin-left:0}.campos-2{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.lateral{position:static;height:auto;padding:16px}.logo{padding-bottom:16px}.nav{flex-direction:row;overflow-x:auto}.lateral-pie{display:none}.lienzo{padding:12px}.cab-pagina,.ficha-cab{flex-wrap:wrap}.cab-pagina .acciones,.ficha-cab .acciones{margin-left:0}.pin-fila{display:flex;gap:8px;align-items:center}
+.pin-fila input{width:120px;letter-spacing:.3em;font-size:16px;font-weight:500;text-align:center}
+.nota-panel{margin:0;padding:12px 14px;border-radius:12px;background:var(--ambar-s);color:var(--ambar-t);font-size:13px;font-weight:400;line-height:1.5}
+.acceso-sin{display:inline-flex;align-items:center;gap:10px}
+.enlace{color:var(--azul);font-size:13px;font-weight:500}.enlace:hover{text-decoration:underline}
+.pild svg.i{width:12px;height:12px}
+.campos-2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.panel,.aviso{transition:none}}
 </style>
 </head>
@@ -202,6 +214,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   <symbol id="i-planta" viewBox="0 0 24 24"><path d="M4 21V10l4-3 4 3 4-3 4 3v11"/></symbol>
   <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
   <symbol id="i-maletin" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
   <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></symbol>
 </svg>
 
@@ -279,10 +292,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
         <div class="cab-pagina">
           <div>
             <h1>Equipo <span class="pild pild-azul" id="cuentaEquipo"></span></h1>
-            <p class="sub">Quién trabaja en la residencia, con su cargo, turno y planta.</p>
+            <p class="sub">Quién trabaja en la residencia, con su cargo, turno, planta y PIN para entrar en la tablet.</p>
           </div>
           <div class="acciones">
-            <button class="boton boton-borde" data-abrir="cargo"><svg class="i"><use href="#i-maletin"/></svg>Añadir cargo</button>
             <button class="boton boton-primario" data-abrir="persona"><svg class="i"><use href="#i-mas"/></svg>Añadir persona</button>
           </div>
         </div>
@@ -361,10 +373,10 @@ const residentes = [
 const cargos = ['Auxiliar de geriatría', 'Responsable de turno', 'Enfermería', 'Medicina', 'Dirección'];
 const turnos = ['Mañana', 'Tarde', 'Noche'];
 const equipo = [
-  {id:'ana', nombre:'Ana', apellidos:'Torres Gil', cargo:'Responsable de turno', turno:'Mañana', planta:'todas'},
-  {id:'lucia', nombre:'Lucía', apellidos:'Martín Ruiz', cargo:'Auxiliar de geriatría', turno:'Mañana', planta:'p1'},
-  {id:'rosa', nombre:'Rosa', apellidos:'Delgado Pérez', cargo:'Auxiliar de geriatría', turno:'Noche', planta:'p2'},
-  {id:'elena', nombre:'Elena', apellidos:'Vidal Romero', cargo:'Enfermería', turno:'Mañana', planta:'todas'},
+  {id:'ana', nombre:'Ana', apellidos:'Torres Gil', cargo:'Responsable de turno', turno:'Mañana', planta:'todas', pin:'2468'},
+  {id:'lucia', nombre:'Lucía', apellidos:'Martín Ruiz', cargo:'Auxiliar de geriatría', turno:'Mañana', planta:'p1', pin:'1234'},
+  {id:'rosa', nombre:'Rosa', apellidos:'Delgado Pérez', cargo:'Auxiliar de geriatría', turno:'Noche', planta:'p2', pin:''},
+  {id:'elena', nombre:'Elena', apellidos:'Vidal Romero', cargo:'Enfermería', turno:'Mañana', planta:'todas', pin:'5310'},
 ];
 const nombrePlanta = id => id === 'todas' ? 'Todas las plantas' : (plantas.find(p => p.id === id) || {}).nombre || '—';
 const residentesDe = id => residentes.filter(r => r.planta === id);
@@ -416,12 +428,13 @@ const pintarEquipo = () => {
   $('#cuentaEquipo').textContent = equipo.length === 1 ? '1 persona' : `${equipo.length} personas`;
   if (!equipo.length) { $('#tablaEquipo').innerHTML = `<tbody><tr><td class="vacio"><b>Aún no hay nadie en el equipo</b>Añade a la primera persona con «Añadir persona».</td></tr></tbody>`; return; }
   const orden = [...equipo].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  $('#tablaEquipo').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Cargo</th><th scope="col">Turno</th><th scope="col">Planta</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
+  $('#tablaEquipo').innerHTML = `<thead><tr><th scope="col">Nombre y apellidos</th><th scope="col">Cargo</th><th scope="col">Turno</th><th scope="col">Planta</th><th scope="col">Acceso a la tablet</th><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead>
   <tbody>${orden.map(p => { const i = equipo.indexOf(p); return `<tr>
     <td><span class="nombre"><span class="avatar" style="background:${colores[(i + 3) % colores.length]}">${esc(iniciales(p.nombre, p.apellidos))}</span>${esc(nombreCompleto(p))}</span></td>
     <td>${esc(p.cargo)}</td><td>${esc(p.turno)}</td><td>${esc(nombrePlanta(p.planta))}</td>
+    <td>${p.pin ? '<span class="pild pild-verde">'+ic('check')+'Tiene PIN</span>' : `<span class="acceso-sin"><span class="pild pild-ambar">Sin PIN</span><button class="enlace" data-pin="${p.id}">Crear PIN</button></span>`}</td>
     <td class="fin"><span class="mas-envoltura"><button class="boton-icono" data-mas="eq-${p.id}" aria-label="Más acciones para ${esc(nombreCompleto(p))}" aria-haspopup="menu">${ic('puntos')}</button>
-      <span class="menu-mini" role="menu" data-menu="eq-${p.id}"><button role="menuitem" data-editar-persona="${p.id}">${ic('lapiz')}Corregir datos</button><hr><button role="menuitem" class="peligro" data-baja="persona:${p.id}">${ic('baja')}Dar de baja…</button></span></span></td></tr>`; }).join('')}</tbody>`;
+      <span class="menu-mini" role="menu" data-menu="eq-${p.id}"><button role="menuitem" data-editar-persona="${p.id}">${ic('lapiz')}Corregir datos</button><button role="menuitem" data-pin="${p.id}">${ic('llave')}${p.pin ? 'Restablecer PIN' : 'Crear PIN'}</button><hr><button role="menuitem" class="peligro" data-baja="persona:${p.id}">${ic('baja')}Dar de baja…</button></span></span></td></tr>`; }).join('')}</tbody>`;
 };
 
 /* ===== Mi residencia ===== */
@@ -515,31 +528,45 @@ const abrirCorreccion = (id, bloque) => {
 };
 
 const formPersona = p => `<div class="campos-2">${campo('nombre', 'Nombre', entrada('nombre', p?.nombre, 'autocomplete="off"'))}${campo('apellidos', 'Apellidos', entrada('apellidos', p?.apellidos, 'autocomplete="off"'))}</div>` +
-  campo('cargo', 'Cargo', lista('cargo', cargos, p?.cargo, 'Elige un cargo'), {error:'Elige un cargo.', ayuda:'¿No está el cargo? Créalo con «Añadir cargo».'}) +
-  `<div class="campos-2">${campo('turno', 'Turno', lista('turno', turnos, p?.turno, 'Elige un turno'), {error:'Elige un turno.'})}${campo('planta', 'Planta', lista('planta', opcionesPlanta(true), p?.planta, 'Elige una planta'), {error:'Elige una planta.'})}</div>`;
-const leerPersona = () => {
+  campo('cargo', 'Cargo', lista('cargo', cargos, p?.cargo, 'Elige un cargo'), {error:'Elige un cargo.'}) +
+  `<div class="campos-2">${campo('turno', 'Turno', lista('turno', turnos, p?.turno, 'Elige un turno'), {error:'Elige un turno.'})}${campo('planta', 'Planta', lista('planta', opcionesPlanta(true), p?.planta, 'Elige una planta'), {error:'Elige una planta.'})}</div>` +
+  (p ? '' : campoPin(''));
+const pinOcupado = (pin, salvo) => equipo.some(x => x.pin === pin && x.id !== salvo);
+const pinNuevo = () => { let n; do { n = String(Math.floor(1000 + Math.random() * 9000)); } while (pinOcupado(n) || /^(\d)\1{3}$/.test(n) || '0123456789'.includes(n) || '9876543210'.includes(n)); return n; };
+const campoPin = v => `<div class="campo" data-campo="pin"><span>PIN para entrar en la tablet</span>
+  <span class="pin-fila"><input name="pin" value="${esc(v)}" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 cifras" aria-label="PIN de 4 cifras"><button type="button" class="boton boton-blanco boton-peq" data-generar-pin>Generar uno</button></span>
+  <span class="ayuda">4 cifras, distinto del de las demás personas. Díselo en persona; puede cambiarlo al entrar.</span><span class="error">Escribe 4 cifras.</span></div>`;
+const validarPin = (pin, salvo) => {
+  if (!/^\d{4}$/.test(pin)) return marcarError('pin', true, 'Escribe 4 cifras.');
+  if (pinOcupado(pin, salvo)) return marcarError('pin', true, 'Ese PIN ya lo tiene otra persona. Elige otro.');
+  if (/^(\d)\1{3}$/.test(pin) || '0123456789'.includes(pin) || '9876543210'.includes(pin)) return marcarError('pin', true, 'Es demasiado fácil de adivinar. Elige otro.');
+  return marcarError('pin', false);
+};
+const leerPersona = (nueva) => {
   const d = {nombre:valor('nombre'), apellidos:valor('apellidos'), cargo:valor('cargo'), turno:valor('turno'), planta:valor('planta')};
-  const mal = marcarError('nombre', !d.nombre) | marcarError('apellidos', !d.apellidos) | marcarError('cargo', !d.cargo) | marcarError('turno', !d.turno) | marcarError('planta', !d.planta);
+  let mal = marcarError('nombre', !d.nombre) | marcarError('apellidos', !d.apellidos) | marcarError('cargo', !d.cargo) | marcarError('turno', !d.turno) | marcarError('planta', !d.planta);
+  if (nueva) { d.pin = valor('pin'); mal = validarPin(d.pin) | mal; }
   return mal ? null : d;
+};
+const abrirPin = id => {
+  const p = equipo.find(x => x.id === id), habia = !!p.pin;
+  document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false');
+  abrirPanel(habia ? 'Restablecer PIN' : 'Crear PIN', nombreCompleto(p),
+    (habia ? '<p class="nota-panel">El PIN anterior deja de funcionar en cuanto guardes. Úsalo si lo ha olvidado o si otra persona lo conoce.</p>' : '') + campoPin(pinNuevo()),
+    habia ? 'Restablecer PIN' : 'Crear PIN', () => {
+      const pin = valor('pin'); if (validarPin(pin, p.id)) return false;
+      p.pin = pin; pintarEquipo(); avisar(`PIN de ${p.nombre}: ${pin}. Díselo en persona.`); return true;
+    });
 };
 const abrirPersona = id => {
   const p = id ? equipo.find(x => x.id === id) : null;
-  abrirPanel(p ? 'Corregir datos' : 'Añadir persona', p ? nombreCompleto(p) : 'Nombre y apellidos, cargo, turno y planta. Lo demás puede esperar.', formPersona(p), p ? 'Guardar' : 'Añadir persona', () => {
-    const d = leerPersona(); if (!d) return false;
+  abrirPanel(p ? 'Corregir datos' : 'Añadir persona', p ? nombreCompleto(p) : 'Nombre y apellidos, cargo, turno, planta y su PIN para la tablet.', formPersona(p), p ? 'Guardar' : 'Añadir persona', () => {
+    const d = leerPersona(!p); if (!d) return false;
     if (p) { Object.assign(p, d); avisar('Datos guardados.'); }
-    else { equipo.push({id:'p' + Date.now(), ...d}); avisar(`${d.nombre} ${d.apellidos} ya está en el equipo.`); }
+    else { equipo.push({id:'p' + Date.now(), ...d}); avisar(`${d.nombre} ya está en el equipo. Su PIN: ${d.pin}. Díselo en persona.`); }
     pintarEquipo(); return true;
   });
 };
-const abrirCargo = () => abrirPanel('Añadir cargo', 'Después podrás elegirlo al añadir a una persona.',
-  campo('cargoNuevo', 'Nombre del cargo', entrada('cargoNuevo', '', 'placeholder="Por ejemplo: Fisioterapia" autocomplete="off"')) +
-  `<div class="campo">Cargos que ya tienes<div class="opciones">${cargos.map(c => `<span class="pild pild-gris" style="height:28px;padding:0 12px;font-size:13px">${esc(c)}</span>`).join('')}</div></div>`, 'Añadir cargo', () => {
-    const c = valor('cargoNuevo');
-    if (marcarError('cargoNuevo', !c, 'Escribe el nombre del cargo.')) return false;
-    if (marcarError('cargoNuevo', cargos.some(x => x.toLowerCase() === c.toLowerCase()), 'Ese cargo ya existe.')) return false;
-    cargos.push(c); avisar(`Cargo «${c}» añadido.`); return true;
-  });
-
 const abrirCentro = () => abrirPanel('Corregir datos de la residencia', centro.nombre,
   campo('nombre', 'Nombre', entrada('nombre', centro.nombre)) + campo('direccion', 'Dirección', entrada('direccion', centro.direccion)) +
   campo('plazas', 'Plazas autorizadas', entrada('plazas', centro.plazas, 'type="number" min="1" inputmode="numeric"'), {error:'Escribe un número de plazas.'}), 'Guardar', () => {
@@ -590,9 +617,11 @@ document.addEventListener('click', e => {
   if (mas) { const m = document.querySelector(`[data-menu="${mas.dataset.mas}"]`); m.dataset.abierto = m.dataset.abierto !== 'true'; mas.setAttribute('aria-expanded', m.dataset.abierto); return; }
   if (t.closest('[data-cerrar]') || t === $('#velo')) { cerrarTodo(); return; }
   const ab = t.closest('[data-abrir]');
-  if (ab) { ({residente:abrirAltaResidente, persona:() => abrirPersona(), cargo:abrirCargo, centro:abrirCentro, planta:() => abrirPlanta()})[ab.dataset.abrir](); return; }
+  if (ab) { ({residente:abrirAltaResidente, persona:() => abrirPersona(), centro:abrirCentro, planta:() => abrirPlanta()})[ab.dataset.abrir](); return; }
   const co = t.closest('[data-corregir]'); if (co) { abrirCorreccion(location.hash.split('/')[1], co.dataset.corregir); return; }
   const ep = t.closest('[data-editar-persona]'); if (ep) { document.querySelectorAll('.menu-mini').forEach(m => m.dataset.abierto = 'false'); abrirPersona(ep.dataset.editarPersona); return; }
+  const gp = t.closest('[data-generar-pin]'); if (gp) { const f = $('#panelForm').elements.pin; f.value = pinNuevo(); delete document.querySelector('[data-campo=pin]').dataset.error; f.focus(); return; }
+  const pn = t.closest('[data-pin]'); if (pn) { abrirPin(pn.dataset.pin); return; }
   const pl = t.closest('[data-editar-planta]'); if (pl) { abrirPlanta(pl.dataset.editarPlanta); return; }
   const bj = t.closest('[data-baja]'); if (bj) { const [tipo, id] = bj.dataset.baja.split(':'); abrirBaja(tipo, id); return; }
   const fr = t.closest('[data-residente]'); if (fr) location.hash = '#residentes/' + fr.dataset.residente;
