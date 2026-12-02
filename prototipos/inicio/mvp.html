@@ -796,7 +796,7 @@ const pintarAlta = () => {
   const pie = '<p class="alta-pie">¿Ya tienes cuenta? <a href="#residentes">Entrar</a></p>';
   const cab = (num, t, sub) => `<p class="alta-paso-num">Paso ${num} de 4</p><h1 tabindex="-1">${t}</h1><p class="alta-sub">${sub}</p>`;
   let h = '';
-  if (n === 1) h = cab(1, 'Cuéntanos sobre tu residencia', 'Lo básico para identificar el centro.') + `<div class="alta-campos">
+  if (n === 1) h = cab(1, 'Cuéntanos todo sobre tu residencia', 'Lo básico para identificar el centro.') + `<div class="alta-campos">
       ${campoAlta('nombre', 'Nombre de la residencia', alta.centro.nombre, 'autocomplete="organization" placeholder="Residencia Los Almendros"')}
       ${campoAlta('direccion', 'Dirección del centro', alta.centro.direccion, 'autocomplete="street-address" placeholder="Calle, número, código postal y municipio"')}
       <div class="campos-2">${campoAlta('cif', 'CIF', alta.centro.cif, 'autocomplete="off" placeholder="B12345678" style="text-transform:uppercase"', {error:'Revisa el CIF: una letra y 8 caracteres.'})}${campoAlta('plazas', 'Plazas autorizadas', alta.centro.plazas, 'type="number" min="1" inputmode="numeric" placeholder="32"', {error:'Escribe cuántas plazas tiene.'})}</div></div>
